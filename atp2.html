@@ -324,12 +324,12 @@ new Chart(document.getElementById('chart3'), {
   var input=document.getElementById('pw-input'), btn=document.getElementById('pw-btn'),
       err=document.getElementById('pw-err'), card=document.getElementById('pw-card');
   function unlock(){
-    try{sessionStorage.setItem(KEY,'1');}catch(e){}
+    try{localStorage.setItem(KEY,'1');}catch(e){}
     gate.style.display='none';
     document.documentElement.classList.remove('pw-locked');
     document.body.classList.remove('pw-locked');
   }
-  try{ if(sessionStorage.getItem(KEY)==='1'){ gate.style.display='none'; return; } }catch(e){}
+  try{ if(localStorage.getItem(KEY)==='1'){ gate.style.display='none'; return; } }catch(e){}
   document.documentElement.classList.add('pw-locked');
   document.body.classList.add('pw-locked');
   function check(){
