@@ -92,6 +92,7 @@
   .ix-beat:nth-of-type(4){animation-delay:.36s}
   .ix-beat:nth-of-type(5){animation-delay:.48s}
   .ix-beat:nth-of-type(6){animation-delay:.6s}
+  .ix-beat:nth-of-type(7){animation-delay:.72s}
   @keyframes ix-draw{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
   .ix-spike .ix-dot{fill:var(--sheet);stroke:var(--trace);stroke-width:1.8;transition:fill .22s ease,r .22s ease}
   .ix-spike .ix-halo{fill:none;stroke:var(--trace);stroke-width:1.2;opacity:0;transform-origin:center;transition:opacity .3s ease}
@@ -99,7 +100,7 @@
   .ix-spike.is-lit .ix-halo{opacity:.5;animation:ix-pulse 1.1s ease-out}
   @keyframes ix-pulse{from{transform:scale(.55);opacity:.65}to{transform:scale(2.1);opacity:0}}
   .ix-ticks{
-    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+    display:grid;grid-template-columns:repeat(8,minmax(0,1fr));
     border-top:1px solid var(--rule);background:rgba(251,252,252,.82);
   }
   .ix-tick{
@@ -223,22 +224,22 @@
 
   <div class="ix-topbar">
     <div><b>CIED</b> &nbsp;/&nbsp; 资料索引</div>
-    <div class="ix-right"><span>07 份资料</span><span>内部使用</span></div>
+    <div class="ix-right"><span>08 份资料</span><span>内部使用</span></div>
   </div>
 
   <header class="ix-hero">
     <p class="ix-kicker">Cardiac Implantable Electronic Devices · Data Archive</p>
     <h1>心脏植入式电子器械<br>数据看板</h1>
-    <p class="ix-lede">7 份资料，按临床研究、市场价格、系统学习与现场行动归类。检索或按类别筛选后打开对应内容。</p>
+    <p class="ix-lede">8 份资料，按临床研究、市场价格、系统学习与现场行动归类。检索或按类别筛选后打开对应内容。</p>
   </header>
 
-  <!-- 标志性元素：7 个心动周期 = 7 份资料，卡片 hover 时对应 R 波点亮 -->
+  <!-- 标志性元素：8 个心动周期 = 8 份资料，卡片 hover 时对应 R 波点亮 -->
   <section class="ix-trace" aria-label="资料索引节律示意图">
     <div class="ix-trace-head">
       <span>Lead II &nbsp;·&nbsp; 25 mm/s &nbsp;·&nbsp; 10 mm/mV</span>
-      <span class="ix-live"><i></i>7 条记录</span>
+      <span class="ix-live"><i></i>8 条记录</span>
     </div>
-    <svg class="ix-ecg" viewBox="0 0 1400 120" role="img" aria-label="七个心动周期的心电图节律描记，分别对应七份资料">
+    <svg class="ix-ecg" viewBox="0 0 1600 120" role="img" aria-label="八个心动周期的心电图节律描记，分别对应八份资料">
       <!-- 单周期：等电位 → P 波 → PR 段 → QRS 波群 → ST 段 → T 波 -->
       <path class="ix-beat" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
       <path class="ix-beat" transform="translate(200,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
@@ -247,6 +248,7 @@
       <path class="ix-beat" transform="translate(800,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
       <path class="ix-beat" transform="translate(1000,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
       <path class="ix-beat" transform="translate(1200,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
+      <path class="ix-beat" transform="translate(1400,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
       <g class="ix-spike"><circle class="ix-halo" cx="96"  cy="26" r="9"/><circle class="ix-dot" cx="96"  cy="26" r="3.6"/></g>
       <g class="ix-spike"><circle class="ix-halo" cx="296" cy="26" r="9"/><circle class="ix-dot" cx="296" cy="26" r="3.6"/></g>
       <g class="ix-spike"><circle class="ix-halo" cx="496" cy="26" r="9"/><circle class="ix-dot" cx="496" cy="26" r="3.6"/></g>
@@ -254,15 +256,17 @@
       <g class="ix-spike"><circle class="ix-halo" cx="896" cy="26" r="9"/><circle class="ix-dot" cx="896" cy="26" r="3.6"/></g>
       <g class="ix-spike"><circle class="ix-halo" cx="1096" cy="26" r="9"/><circle class="ix-dot" cx="1096" cy="26" r="3.6"/></g>
       <g class="ix-spike"><circle class="ix-halo" cx="1296" cy="26" r="9"/><circle class="ix-dot" cx="1296" cy="26" r="3.6"/></g>
+      <g class="ix-spike"><circle class="ix-halo" cx="1496" cy="26" r="9"/><circle class="ix-dot" cx="1496" cy="26" r="3.6"/></g>
     </svg>
     <div class="ix-ticks">
-      <div class="ix-tick">ATP 研究</div>
       <div class="ix-tick">指标对比</div>
       <div class="ix-tick">价格分布</div>
       <div class="ix-tick">系统学习</div>
       <div class="ix-tick">现场 FAQ</div>
       <div class="ix-tick">LBBP RCT</div>
       <div class="ix-tick">螺旋自回退</div>
+      <div class="ix-tick">植入预测</div>
+      <div class="ix-tick">EV 考试</div>
     </div>
     <div class="ix-trace-note">节律为示意描记，每个 R 波对应下方一份资料；指向条目可定位。</div>
   </section>
@@ -274,28 +278,19 @@
       <kbd>/</kbd>
     </div>
     <div class="ix-chips" role="group" aria-label="按类别筛选">
-      <button class="ix-chip is-on" data-cat="all" aria-pressed="true">全部 <span>7</span></button>
+      <button class="ix-chip is-on" data-cat="all" aria-pressed="true">全部 <span>8</span></button>
       <button class="ix-chip" data-cat="clinical" aria-pressed="false">临床研究 <span>3</span></button>
       <button class="ix-chip" data-cat="market" aria-pressed="false">市场价格 <span>1</span></button>
-      <button class="ix-chip" data-cat="learning" aria-pressed="false">系统学习 <span>2</span></button>
+      <button class="ix-chip" data-cat="learning" aria-pressed="false">系统学习 <span>3</span></button>
       <button class="ix-chip" data-cat="field" aria-pressed="false">现场行动 <span>1</span></button>
     </div>
   </div>
 
-  <p class="ix-result">显示 <b id="ix-count">7</b> / 7 份资料</p>
+  <p class="ix-result">显示 <b id="ix-count">8</b> / 8 份资料</p>
 
   <main class="ix-grid" id="ix-grid">
-    <a class="ix-entry" href="atp.html" target="_blank" rel="noopener"
-       data-cat="clinical" data-peak="0"
-       data-search="ATP 临床研究 TV ICD S-ICD EV ICD PainFREE MADIT-RIT APPRAISE MODULAR PIVOTAL ENLIGHTEN 有效性 发作率 年化获益 SVG 柱状图">
-      <p class="ix-cat">临床研究 / Clinical</p>
-      <h2>ATP 临床研究数据可视化</h2>
-      <p class="ix-desc">6 项 ATP 关键研究的三项核心指标对比，覆盖 TV ICD、S-ICD、EV ICD 三类器械。</p>
-      <div class="ix-foot"><span class="ix-meta">6 项研究 · 3 类器械<br>SVG 静态图表</span><span class="ix-go">打开 ↗</span></div>
-    </a>
-
     <a class="ix-entry" href="atp2.html" target="_blank" rel="noopener"
-       data-cat="clinical" data-peak="1"
+       data-cat="clinical" data-peak="0"
        data-search="ATP 三项核心指标 对比 图表 数据卡片 MADIT-RIT 器械 交互 Chart.js">
       <p class="ix-cat">临床研究 / Clinical</p>
       <h2>ATP 三项核心指标对比</h2>
@@ -304,7 +299,7 @@
     </a>
 
     <a class="ix-entry" href="LBBP%E6%88%BF%E5%AE%A4%E9%98%BB%E6%BB%9E%E4%B8%A4RCT%E5%AF%B9%E6%AF%94%E5%88%86%E6%9E%90.html" target="_blank" rel="noopener"
-       data-cat="clinical" data-peak="5"
+       data-cat="clinical" data-peak="4"
        data-search="LBBP 左束支起搏 AVB 房室阻滞 LEAP-Block OptimPacing RCT JAMA NEJM 随机对照 森林图 资助披露">
       <p class="ix-cat">临床研究 / Clinical</p>
       <h2>LBBP vs RVP：两项 RCT 对比</h2>
@@ -313,7 +308,7 @@
     </a>
 
     <a class="ix-entry" href="price.html" target="_blank" rel="noopener"
-       data-cat="market" data-peak="2"
+       data-cat="market" data-peak="1"
        data-search="浙江 带量采购 价格分布 厂商 波科 BSC 美敦力 雅培 百多力 起搏器 ICD CRTD 品类 ECharts 交互">
       <p class="ix-cat">市场价格 / Market</p>
       <h2>浙江带量采购 · 价格分布</h2>
@@ -322,7 +317,7 @@
     </a>
 
     <a class="ix-entry" href="lcp_learning.html" target="_blank" rel="noopener"
-       data-cat="learning" data-peak="3"
+       data-cat="learning" data-peak="2"
        data-search="双腔无导线起搏器 AVEIR DR 通信丢失 交界性心律 机制 术语 病例 处理流程 自检题库 系统学习">
       <p class="ix-cat">系统学习 / Learning</p>
       <h2>双腔无导线起搏器通信丢失</h2>
@@ -331,7 +326,7 @@
     </a>
 
     <a class="ix-entry" href="accolade-smr6-faq-overview.html" target="_blank" rel="noopener"
-       data-cat="field" data-peak="4"
+       data-cat="field" data-peak="3"
        data-search="ACCOLADE SMR6 软件更新 现场行动 FAQ 安全模式 电池阻抗测试 ZIP 停用 Code-1003 寿命缩短 CRT-P DR-EL 波科 BSC">
       <p class="ix-cat">现场行动 / Field Action</p>
       <h2>ACCOLADE SMR6 现场行动 FAQ</h2>
@@ -340,12 +335,30 @@
     </a>
 
     <a class="ix-entry" href="INGEVITY%2B%E8%9E%BA%E6%97%8B%E8%87%AA%E5%9B%9E%E9%80%80_%E9%98%85%E8%AF%BB%E7%89%88.html" target="_blank" rel="noopener"
-       data-cat="learning" data-peak="6"
+       data-cat="learning" data-peak="5"
        data-search="INGEVITY+ 螺旋自回退 auto-retraction 主动固定导线 远端密封 扭矩 sweet-tipping 诱因 防范措施 IFU 医生沟通">
       <p class="ix-cat">系统学习 / Learning</p>
       <h2>INGEVITY+ 螺旋自回退</h2>
       <p class="ix-desc">机制、5 大诱因与 5 条现场防范建议，诱因与建议一一对照，PPT 原图呈现。</p>
       <div class="ix-foot"><span class="ix-meta">4 段结构 · 5 诱因/建议对照<br>单主题阅读页</span><span class="ix-go">打开 ↗</span></div>
+    </a>
+
+    <a class="ix-entry" href="recall.html" target="_blank" rel="noopener"
+       data-cat="clinical" data-peak="6"
+       data-search="起搏器 植入统计 风险预测 2027 2031 EL 大电池 累计满5年 7.6% 内阻升高 波科 数据分析">
+      <p class="ix-cat">临床研究 / Clinical</p>
+      <h2>起搏器植入统计与风险预测</h2>
+      <p class="ix-desc">2018–2026 植入量统计与 2027–2031 风险预测，聚焦 EL 大电池型号。</p>
+      <div class="ix-foot"><span class="ix-meta">11.5 万条记录 · 9 年数据<br>数据分析报告</span><span class="ix-go">打开 ↗</span></div>
+    </a>
+
+    <a class="ix-entry" href="evb.html" target="_blank" rel="noopener"
+       data-cat="learning" data-peak="7"
+       data-search="EV Blunting 利剑出鞘 考试结果 可视化 161 学员 南北中国 大区 得分 及格率 答题时长">
+      <p class="ix-cat">系统学习 / Learning</p>
+      <h2>EV Blunting 2026 考试结果</h2>
+      <p class="ix-desc">161 名学员考试结果可视化：南北对比、大区排行、题型得分与答题时长。</p>
+      <div class="ix-foot"><span class="ix-meta">161 名学员 · 多维对比<br>数据分析报告</span><span class="ix-go">打开 ↗</span></div>
     </a>
   </main>
 

@@ -59,6 +59,29 @@
   @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.grid2,.split{grid-template-columns:1fr}}
   @media print{body{background:#fff}.wrap{max-width:none;padding:0}header{box-shadow:none}.card,.fig,table{break-inside:avoid}}
 </style>
+
+<style id="pw-gate-css">
+/* PW_GATE_V1 */
+html.pw-locked, body.pw-locked{overflow:hidden !important}
+#pw-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#16293F 0%,#1E2761 52%,#2E4A8F 100%);
+  font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;padding:24px}
+#pw-gate .pw-card{width:min(420px,100%);background:#fff;border-radius:14px;padding:34px 32px 28px;
+  box-shadow:0 24px 70px rgba(0,0,0,.32);text-align:center}
+#pw-gate .pw-kicker{font-size:11px;letter-spacing:2.4px;color:#8A94A8;font-weight:700}
+#pw-gate h2{font-size:20px;color:#1E2761;margin:12px 0 6px}
+#pw-gate .pw-desc{font-size:13px;color:#5B6680;margin:0 0 20px;line-height:1.6}
+#pw-gate .pw-input{width:100%;height:44px;border:1px solid #D7DFEC;border-radius:8px;padding:0 14px;
+  font-size:15px;box-sizing:border-box;outline:none;text-align:center;letter-spacing:.5px;color:#1B2440}
+#pw-gate .pw-input:focus{border-color:#2E4A8F;box-shadow:0 0 0 3px rgba(46,74,143,.12)}
+#pw-gate .pw-btn{margin-top:12px;width:100%;height:44px;border:0;border-radius:8px;background:#1E2761;
+  color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+#pw-gate .pw-btn:hover{background:#2E4A8F}
+#pw-gate .pw-err{min-height:18px;margin-top:9px;font-size:12.5px;color:#C0392B}
+#pw-gate .pw-shake{animation:pw-shake .35s ease}
+@keyframes pw-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+</style>
+
 </head>
 <body>
 <div class="wrap">
@@ -321,5 +344,51 @@
 </footer>
 
 </div>
+
+<!-- PW_GATE_V1 -->
+<div id="pw-gate" role="dialog" aria-modal="true" aria-label="访问验证">
+  <div class="pw-card" id="pw-card">
+    <div class="pw-kicker">CIED DATA DASHBOARD</div>
+    <h2>访问验证</h2>
+    <p class="pw-desc">本页为内部资料，请输入访问口令后继续观看</p>
+    <input class="pw-input" id="pw-input" type="password" placeholder="请输入访问口令" autocomplete="off">
+    <button class="pw-btn" id="pw-btn" type="button">继续观看</button>
+    <div class="pw-err" id="pw-err"></div>
+  </div>
+</div>
+
+
+<script id="pw-gate-js">
+/* PW_GATE_V1 */
+(function(){
+  var KEY='cied_gate_ok', PW='boston';
+  var gate=document.getElementById('pw-gate');
+  if(!gate) return;
+  var input=document.getElementById('pw-input'), btn=document.getElementById('pw-btn'),
+      err=document.getElementById('pw-err'), card=document.getElementById('pw-card');
+  function unlock(){
+    try{sessionStorage.setItem(KEY,'1');}catch(e){}
+    gate.style.display='none';
+    document.documentElement.classList.remove('pw-locked');
+    document.body.classList.remove('pw-locked');
+  }
+  try{ if(sessionStorage.getItem(KEY)==='1'){ gate.style.display='none'; return; } }catch(e){}
+  document.documentElement.classList.add('pw-locked');
+  document.body.classList.add('pw-locked');
+  function check(){
+    var v=(input.value||'').trim().toLowerCase();
+    if(v===PW.toLowerCase()){ unlock(); }
+    else{
+      err.textContent='口令不正确，请重试';
+      card.classList.remove('pw-shake'); void card.offsetWidth; card.classList.add('pw-shake');
+      input.value=''; input.focus();
+    }
+  }
+  btn.addEventListener('click',check);
+  input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); check(); } });
+  setTimeout(function(){ input.focus(); },80);
+})();
+</script>
+
 </body>
 </html>
