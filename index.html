@@ -429,5 +429,35 @@
   document.getElementById('ix-clear').addEventListener('click',function(){ reset(); q.focus(); });
 })();
 </script>
+
+<script id="pw-relay">
+/* PW_RELAY_V1 - 首页记住解锁状态，给链接传递免验证标记 */
+(function(){
+  var KEY='cied_gate_ok';
+  var links=[].slice.call(document.querySelectorAll('a.ix-entry'));
+  var MARK='pwok=1';
+  function mark(){
+    links.forEach(function(a){
+      var h=a.getAttribute('href')||'';
+      if(h.indexOf(MARK)>=0) return;
+      a.setAttribute('href', h + (h.indexOf('?')>=0 ? '&' : '?') + MARK);
+    });
+  }
+  function localOk(){ try{ return localStorage.getItem(KEY)==='1'; }catch(e){ return false; } }
+  if(localOk()) mark();
+  window.addEventListener('message', function(e){
+    if(e && e.data==='PW_GATE_OK'){
+      try{ localStorage.setItem(KEY,'1'); }catch(err){}
+      mark();
+    }
+  });
+  // 同源下其它标签页写入 localStorage 时也能同步
+  window.addEventListener('storage', function(e){
+    if(e && e.key===KEY && e.newValue==='1') mark();
+  });
+  // 页面重新获得焦点时再检查一次
+  window.addEventListener('focus', function(){ if(localOk()) mark(); });
+})();
+</script>
 </body>
 </html>

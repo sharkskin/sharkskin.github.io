@@ -606,11 +606,15 @@ html.pw-locked, body.pw-locked{overflow:hidden !important}
       err=document.getElementById('pw-err'), card=document.getElementById('pw-card');
   function unlock(){
     try{localStorage.setItem(KEY,'1');}catch(e){}
+    try{if(window.opener){window.opener.postMessage('PW_GATE_OK','*');}}catch(e){}
     gate.style.display='none';
     document.documentElement.classList.remove('pw-locked');
     document.body.classList.remove('pw-locked');
   }
   try{ if(localStorage.getItem(KEY)==='1'){ gate.style.display='none'; return; } }catch(e){}
+  // PW_RELAY_V1: 首页传递的免验证标记
+  try{ if(/[?&]pwok=1(?:&|$)/.test(location.search)){ unlock(); return; } }catch(e){}
+
   document.documentElement.classList.add('pw-locked');
   document.body.classList.add('pw-locked');
   function check(){
