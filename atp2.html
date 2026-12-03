@@ -316,34 +316,38 @@ new Chart(document.getElementById('chart3'), {
 
 
 <script id="pw-gate-js">
-/* PW_GATE_V1 */
+/* PW_GATE_V2 - 会话级按页解锁：Cookie 存已解锁页清单，浏览器关闭即失效 */
 (function(){
-  var KEY='cied_gate_ok', PW='boston';
+  var PW='boston', KEY='pw_gate_pages';
+  var PAGE=location.pathname.split('/').pop().split('?')[0];
   var gate=document.getElementById('pw-gate');
   if(!gate) return;
   var input=document.getElementById('pw-input'), btn=document.getElementById('pw-btn'),
       err=document.getElementById('pw-err'), card=document.getElementById('pw-card');
-  function unlock(){
-    try{localStorage.setItem(KEY,'1');}catch(e){}
-    try{if(window.opener){window.opener.postMessage('PW_GATE_OK','*');}}catch(e){}
+  function unlockedList(){
+    var m=document.cookie.match(/(?:^|;\s*)pw_gate_pages=([^;]+)/);
+    if(!m) return [];
+    try{ return JSON.parse(decodeURIComponent(m[1])); }catch(e){ return []; }
+  }
+  function isOpen(){ return unlockedList().indexOf(PAGE)>=0; }
+  function markOpen(){
+    var a=unlockedList();
+    if(a.indexOf(PAGE)<0) a.push(PAGE);
+    document.cookie=KEY+'='+encodeURIComponent(JSON.stringify(a))+'; path=/; SameSite=Lax';
+  }
+  function show(){
     gate.style.display='none';
     document.documentElement.classList.remove('pw-locked');
     document.body.classList.remove('pw-locked');
   }
-  try{ if(localStorage.getItem(KEY)==='1'){ gate.style.display='none'; return; } }catch(e){}
-  // PW_RELAY_V1: 首页传递的免验证标记
-  try{ if(/[?&]pwok=1(?:&|$)/.test(location.search)){ unlock(); return; } }catch(e){}
-
+  function unlock(){ markOpen(); show(); }
+  if(isOpen()){ show(); return; }
   document.documentElement.classList.add('pw-locked');
   document.body.classList.add('pw-locked');
   function check(){
     var v=(input.value||'').trim().toLowerCase();
     if(v===PW.toLowerCase()){ unlock(); }
-    else{
-      err.textContent='口令不正确，请重试';
-      card.classList.remove('pw-shake'); void card.offsetWidth; card.classList.add('pw-shake');
-      input.value=''; input.focus();
-    }
+    else{ err.textContent='口令不正确，请重试'; card.classList.remove('pw-shake'); void card.offsetWidth; card.classList.add('pw-shake'); input.value=''; input.focus(); }
   }
   btn.addEventListener('click',check);
   input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); check(); } });
