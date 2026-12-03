@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>左束支起搏 vs 右室起搏：两项随机对照试验对比</title>
+<style>
+  :root{
+    --navy:#1E2761; --blue:#CADCFC; --light:#F4F7FC; --card:#FFFFFF;
+    --ink:#1A1A1A; --mid:#555; --green:#008A45; --greenbg:#E8F5EE;
+    --red:#C00000; --redbg:#FFF0F0; --line:#D8E1F0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--light);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;line-height:1.65;font-size:15px}
+  .wrap{max-width:1080px;margin:0 auto;padding:36px 28px 64px}
+  header{background:var(--navy);color:#fff;border-radius:14px;padding:32px 36px;margin-bottom:28px}
+  header h1{margin:0 0 10px;font-size:27px;line-height:1.35}
+  header p{margin:4px 0;color:#DCE6FA;font-size:14px}
+  .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+    padding:2px 10px;border-radius:20px;font-size:12px;margin:8px 8px 0 0}
+  h2{font-size:20px;color:var(--navy);margin:34px 0 14px;padding-left:12px;border-left:4px solid var(--navy)}
+  h3{font-size:16px;color:var(--navy);margin:22px 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:14px 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:780px){.grid2{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px;background:#fff}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#EDF2FA;color:var(--navy);font-weight:700}
+  tr:nth-child(even) td{background:#FBFCFF}
+  .kpi{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+  .kpi div{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .kpi b{display:block;font-size:21px;color:var(--navy)}
+  .kpi span{font-size:12px;color:var(--mid)}
+  .tag{display:inline-block;padding:1px 8px;border-radius:4px;font-size:12px;margin-right:6px}
+  .t-green{background:var(--greenbg);color:var(--green)}
+  .t-red{background:var(--redbg);color:var(--red)}
+  .t-blue{background:#EDF2FA;color:var(--navy)}
+  .note{background:#FFF9E8;border-left:4px solid #E0A500;padding:12px 16px;border-radius:6px;margin:12px 0;font-size:13.5px}
+  .good{background:var(--greenbg);border-left:4px solid var(--green);padding:12px 16px;border-radius:6px;margin:12px 0}
+  ul,ol{margin:8px 0 8px 20px;padding:0}
+  li{margin:5px 0}
+  .small{font-size:12.5px;color:var(--mid)}
+  .cite{font-size:12px;color:var(--mid);border-top:1px dashed var(--line);margin-top:30px;padding-top:14px}
+
+  /* ===== 可视化层 ===== */
+  .nav-chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 2px}
+  .nav-chips a{text-decoration:none;color:var(--navy);background:#fff;border:1px solid var(--line);
+    border-radius:20px;padding:5px 13px;font-size:12.5px;font-weight:600}
+  .nav-chips a:hover{background:#EDF2FA}
+  .viz{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+  .viz h4{margin:0 0 2px;font-size:14.5px;color:var(--navy)}
+  .viz .sub{font-size:12px;color:var(--mid);margin-bottom:10px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mid);margin:6px 0 12px}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .lg-lbbp{background:#0E7C86}.lg-rvp{background:#AEB6C2}.lg-leap{background:#1E2761}.lg-opt{background:#C2571A}
+  .bar-row{display:grid;grid-template-columns:112px 1fr 66px;align-items:center;gap:8px;margin:7px 0;font-size:12.5px}
+  .bar-track{height:18px;background:#F0F3F8;border-radius:9px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:9px;display:flex;align-items:center;justify-content:flex-end;
+    padding-right:7px;color:#fff;font-size:11px;font-weight:700;min-width:24px}
+  .fill-lbbp{background:linear-gradient(90deg,#14A3AE,#0E7C86)}
+  .fill-rvp{background:linear-gradient(90deg,#C3CAD4,#98A2B1)}
+  .fill-navy{background:linear-gradient(90deg,#3A4B9A,#1E2761)}
+  .fill-orange{background:linear-gradient(90deg,#E58A4A,#C2571A)}
+  .viz-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:860px){.viz-grid{grid-template-columns:1fr}}
+  .data-strip{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+  .data-strip div{flex:1;min-width:118px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#FAFCFF}
+  .data-strip b{font-size:17px;color:var(--navy);display:block}
+  .data-strip span{font-size:11.5px;color:var(--mid)}
+  .callout{background:#EDF7F7;border-left:4px solid #0E7C86;padding:9px 13px;border-radius:6px;font-size:12.5px;margin-top:10px}
+  .matrix{display:grid;grid-template-columns:104px 1fr 1fr;gap:6px;font-size:12px}
+  .matrix>div{border-radius:8px;padding:9px 11px;background:#F6F8FC;border:1px solid var(--line)}
+  .matrix .mh{background:var(--navy);color:#fff;font-weight:700;border-color:var(--navy)}
+  .matrix .ml{background:#EDF2FA;color:var(--navy);font-weight:700}
+  .donut-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .donut{width:96px;height:96px;border-radius:50%;flex:none;position:relative}
+  .donut::after{content:"";position:absolute;inset:19px;background:#fff;border-radius:50%}
+  .donut span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:16px;font-weight:800;color:var(--navy);z-index:1}
+  .tl-row{display:grid;grid-template-columns:92px 1fr;gap:10px;margin:10px 0;align-items:center}
+  .tl-label{font-size:11.5px;font-weight:700;color:var(--navy);text-align:right}
+  .tl-track{position:relative;height:30px;background:repeating-linear-gradient(90deg,#EDF2FA 0,#EDF2FA 1px,#fff 1px,#fff 20%);border:1px solid var(--line);border-radius:6px}
+  .tl-bar{position:absolute;top:4px;height:20px;border-radius:5px;color:#fff;font-size:10.5px;
+    display:flex;align-items:center;padding:0 6px;white-space:nowrap;overflow:hidden}
+  .tl-dot{position:absolute;top:1px;width:2px;height:26px;background:#C0392B}
+  .tl-dot::after{content:"";position:absolute;top:-4px;left:-3px;width:8px;height:8px;background:#C0392B;border-radius:50%}
+  .pair{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+  .pair>div{flex:1;min-width:190px;border:1px solid var(--line);border-radius:9px;padding:10px 13px;background:#FAFCFF}
+  .pair b{color:var(--navy);font-size:13px}
+  .pair p{margin:4px 0 0;font-size:12px;color:var(--mid)}
+  @media print{body{background:#fff}.wrap{max-width:none;padding:0}header{border-radius:0}.card,.viz{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>左束支（区域）起搏 vs 右室起搏<br>房室阻滞患者两项随机对照试验对比</h1>
+  <p><b>LEAP-Block</b>（JAMA，2026-10-28）· <b>OptimPacing</b>（NEJM，2026-11-08）</p>
+  <p>关注维度：参与中心与术者 / 临床设计与结果 / 关注点差异与未来方向</p>
+  <span class="badge">LBBAP = 左束支区域起搏</span>
+  <span class="badge">LBBP = 左束支起搏（狭义）</span>
+  <span class="badge">LVSP = 左室间隔起搏</span>
+  <span class="badge">PICM = 起搏诱导心肌病</span>
+</header>
+
+<div class="nav-chips">
+  <a href="#viz-core">① 核心结果一览</a>
+  <a href="#viz-leap">② LEAP-Block 数据图</a>
+  <a href="#viz-opt">③ OptimPacing 数据图</a>
+  <a href="#viz-centers">④ 中心分布图</a>
+  <a href="#viz-focus">⑤ 关注点矩阵</a>
+  <a href="#viz-timeline">⑥ 研究时间轴</a>
+  <a href="#viz-funding">⑦ 资助与披露</a>
+</div>
+
+<h2>一、速览对比</h2>
+<div class="card">
+<table>
+<tr><th style="width:18%">维度</th><th>LEAP-Block（JAMA）</th><th>OptimPacing（NEJM）</th></tr>
+<tr><td>牵头/通讯</td><td>Xiaohan Fan、Yan Yao（阜外医院心律失常中心）</td><td>Jiangang Zou（南京医科大学第一附属医院）、Xingbin Liu（四川大学华西医院）</td></tr>
+<tr><td>中心与地域</td><td>14 家医院，全部中国大陆</td><td>17 个中心，中国大陆 + 中国香港 + 波兰 + 英国 + 美国</td></tr>
+<tr><td>设计</td><td>前瞻、多中心、随机、对照、优效性试验；<b>终点盲法判定</b></td><td>研究者发起、国际、<b>开放标签</b>、随机对照；预设中期分析后提前终止</td></tr>
+<tr><td>人群</td><td>AVB、LVEF ≥50%、预计心室起搏负荷 <b>&gt;40%</b>；均为窦性心律</td><td>AVB（含慢室率房颤 12.7%）、预计心室起搏负荷 <b>≥20%</b>；LVEF 63% 左右</td></tr>
+<tr><td>样本量</td><td>随机 499，主要分析 482（242 / 240）</td><td>随机 702，mITT 685（342 / 343）</td></tr>
+<tr><td>随访</td><td>24 个月（固定时点）</td><td>中位 <b>35.1 个月</b>（IQR 23.6–40.7），报告 4 年累积发生率</td></tr>
+<tr><td>主要终点</td><td>全因死亡 / 心衰事件 / <b>升级双室起搏（BiVP-CRT）</b> 复合</td><td>全因死亡 / 心衰住院 / <b>PICM</b> 复合</td></tr>
+<tr><td>主要结果</td><td>2.4% vs 12.5%；RD −10.1%；HR 0.37（0.19–0.73），P=.004</td><td>8.5% vs 19.2%（4 年）；HR 0.41（0.23–0.75），P=.003</td></tr>
+<tr><td>获益驱动</td><td>主要由<b>心衰事件减少</b>驱动（3.4% vs 11.3%）</td><td>主要由 <b>PICM（0 vs 19 例）</b> 与心衰住院减少驱动</td></tr>
+<tr><td>注册号</td><td>NCT04730921</td><td>NCT04624763</td></tr>
+</table>
+</div>
+
+<div class="viz" id="viz-core">
+  <h4>核心结果一屏览：主要终点发生率与效应量</h4>
+  <div class="sub">两研究随访时点不同（24 个月 vs 4 年），柱长仅在同一研究内比较；HR 森林图可直接横向比较。</div>
+  <div class="legend">
+    <span><i class="lg-lbbp"></i>LBBP / LBBAP 组</span>
+    <span><i class="lg-rvp"></i>RVP 组</span>
+    <span><i class="lg-leap"></i>LEAP-Block（JAMA）</span>
+    <span><i class="lg-opt"></i>OptimPacing（NEJM）</span>
+  </div>
+  <div class="viz-grid">
+    <div>
+      <div style="font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:6px">LEAP-Block · 24 个月复合终点</div>
+      <div class="bar-row"><span>LBBAP</span><div class="bar-track"><div class="bar-fill fill-lbbp" style="width:19%">2.4%</div></div><span>242 例</span></div>
+      <div class="bar-row"><span>RVP</span><div class="bar-track"><div class="bar-fill fill-rvp" style="width:96%">12.5%</div></div><span>240 例</span></div>
+      <div class="callout">绝对风险差 <b>−10.1%</b>；24 月 KM 5.0% vs 13.2%</div>
+    </div>
+    <div>
+      <div style="font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:6px">OptimPacing · 4 年复合终点</div>
+      <div class="bar-row"><span>LBBP</span><div class="bar-track"><div class="bar-fill fill-lbbp" style="width:44%">8.5%</div></div><span>342 例</span></div>
+      <div class="bar-row"><span>RVP</span><div class="bar-track"><div class="bar-fill fill-rvp" style="width:100%">19.2%</div></div><span>343 例</span></div>
+      <div class="callout">主要终点事件 <b>16 vs 35 例</b>；中位随访 35.1 个月</div>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;font-size:12.5px;font-weight:700;color:var(--navy)">HR 森林图（LBBP 优于 RVP 方向一致）</div>
+  <svg viewBox="0 0 680 158" width="100%" role="img" aria-label="两项随机对照试验主要终点风险比森林图" style="display:block">
+    <rect x="0" y="0" width="680" height="158" fill="#fff"/>
+    <g stroke="#D8E1F0" stroke-width="1">
+      <line x1="115" y1="18" x2="115" y2="122"/><line x1="227.5" y1="18" x2="227.5" y2="122"/>
+      <line x1="340" y1="18" x2="340" y2="122"/><line x1="452.5" y1="18" x2="452.5" y2="122"/>
+      <line x1="565" y1="18" x2="565" y2="122" stroke="#C0392B" stroke-dasharray="4 3"/>
+      <line x1="655" y1="18" x2="655" y2="122"/>
+    </g>
+    <g fill="#555" font-size="10" text-anchor="middle" font-family="Arial">
+      <text x="115" y="138">0</text><text x="227.5" y="138">0.25</text><text x="340" y="138">0.50</text>
+      <text x="452.5" y="138">0.75</text><text x="565" y="138" fill="#C0392B">1.00</text><text x="655" y="138">1.20</text>
+    </g>
+    <text x="385" y="154" fill="#777" font-size="10" text-anchor="middle" font-family="Arial">HR（95% CI）</text>
+    <!-- LEAP-Block -->
+    <text x="108" y="52" fill="#1E2761" font-size="11.5" text-anchor="end" font-weight="bold">LEAP-Block</text>
+    <line x1="200.5" y1="46" x2="443.5" y2="46" stroke="#1E2761" stroke-width="2"/>
+    <line x1="200.5" y1="40" x2="200.5" y2="52" stroke="#1E2761" stroke-width="2"/>
+    <line x1="443.5" y1="40" x2="443.5" y2="52" stroke="#1E2761" stroke-width="2"/>
+    <rect x="273.5" y="38" width="16" height="16" fill="#1E2761"/>
+    <text x="456" y="50" fill="#1E2761" font-size="11.5" font-weight="bold">0.37 (0.19–0.73)  P=.004</text>
+    <!-- OptimPacing -->
+    <text x="108" y="100" fill="#C2571A" font-size="11.5" text-anchor="end" font-weight="bold">OptimPacing</text>
+    <line x1="218.5" y1="94" x2="452.5" y2="94" stroke="#C2571A" stroke-width="2"/>
+    <line x1="218.5" y1="88" x2="218.5" y2="100" stroke="#C2571A" stroke-width="2"/>
+    <line x1="452.5" y1="88" x2="452.5" y2="100" stroke="#C2571A" stroke-width="2"/>
+    <circle cx="299.5" cy="94" r="8" fill="#C2571A"/>
+    <text x="465" y="98" fill="#C2571A" font-size="11.5" font-weight="bold">0.41 (0.23–0.75)  P=.003</text>
+    <text x="115" y="16" fill="#C0392B" font-size="10" font-family="Arial">虚线 = HR 1（无差异）</text>
+  </svg>
+</div>
+
+<h2>二、文章一：LEAP-Block（JAMA 2026）</h2>
+<div class="card">
+<h3>参与中心与医生</h3>
+<ul>
+<li><b>14 家中国医院</b>，由阜外医院牵头；全部术者为具备经验的电生理/起搏医生。入组要求术者本人 <b>&gt;50 例成功 LBBAP</b> 且 <b>&gt;5 年 RVP 植入经验</b>；全研究共 <b>21 名植入者</b>（LBBAP 经验 2–4 年）。</li>
+<li><b>参与的中国中心共 14 家（全部中国大陆），明细见下表</b>。表内研究者姓名按论文原文列出，机构中文名为英文机构名的对应译名；缩写已按文首作者全名还原。</li>
+<li>独立 adjudication：<b>起搏核心实验室</b>（3 名专家独立判读 12 导联心电图、心内电图、高/低输出起搏图形及影像，不采用术者自报结果）+ 临床事件委员会；数据管理与统计由国家心血管病中心医学研究统计中心承担。国际共同作者含 Michael R. Gold（MUSC）与 Kenneth A. Ellenbogen（VCU）。</li>
+</ul>
+
+<h3>参与的中国中心明细（14 家）</h3>
+<table>
+<tr><th style="width:4%">#</th><th style="width:32%">机构（原文）</th><th style="width:13%">城市</th><th>作者/研究者（原文姓名）</th></tr>
+<tr><td>1</td><td>Cardiac Arrhythmia Center, Fuwai Hospital, National Center for Cardiovascular Diseases, CAMS &amp; PUMC（阜外医院心律失常中心）</td><td>北京</td><td>Xiaofei Li; Zhimin Liu; Haojie Zhu; Zhao Wang; Chen He; Yan Yao; Xiaohan Fan</td></tr>
+<tr><td>2</td><td>Department of Cardiology, Shanxi Cardiovascular Hospital（山西省心血管病医院）</td><td>太原</td><td>Haixiong Wang; Xiaoming Li</td></tr>
+<tr><td>3</td><td>Department of Cardiology, Tianjin Medical University General Hospital（天津医科大学总医院）</td><td>天津</td><td>Wenjuan Zhang</td></tr>
+<tr><td>4</td><td>Department of Cardiology, The Second Hospital of Hebei Medical University（河北医科大学第二医院）</td><td>石家庄</td><td>Ling You</td></tr>
+<tr><td>5</td><td>Department of Cardiovascular Medicine, The First Affiliated Hospital of Zhengzhou University（郑州大学第一附属医院）</td><td>郑州</td><td>Chunguang Qiu</td></tr>
+<tr><td>6</td><td>Department of Cardiology, The First Affiliated Hospital of Chongqing Medical University（重庆医科大学附属第一医院）</td><td>重庆</td><td>Fengpeng Jia</td></tr>
+<tr><td>7</td><td>Affiliated Wuxi People's Hospital of Nanjing Medical University / Wuxi People's Hospital（南京医科大学附属无锡人民医院）</td><td>无锡</td><td>Ruxing Wang</td></tr>
+<tr><td>8</td><td>Department of Cardiology, Peking Union Medical College Hospital, CAMS &amp; PUMC（北京协和医院）</td><td>北京</td><td>Taibo Chen; Kang'an Cheng</td></tr>
+<tr><td>9</td><td>First Department of Cardiology, TEDA International Cardiovascular Hospital（泰达国际心血管病医院）</td><td>天津</td><td>Wenhua Lin</td></tr>
+<tr><td>10</td><td>Division of Cardiology, Qinghai University Affiliated Hospital（青海大学附属医院）</td><td>西宁</td><td>Ming Ren</td></tr>
+<tr><td>11</td><td>Cardiovascular Center, Beijing Friendship Hospital, Capital Medical University（北京友谊医院）</td><td>北京</td><td>Hui Peng; Zhijun Sun</td></tr>
+<tr><td>12</td><td>Department of Cardiology, Peking University First Hospital（北京大学第一医院）</td><td>北京</td><td>Jing Zhou; Songyun Chu</td></tr>
+<tr><td>13</td><td>Heart Centre of Henan Provincial People's Hospital / Fuwai Central China Cardiovascular Hospital（河南省人民医院·阜外华中医院）</td><td>郑州</td><td>Haitao Yang</td></tr>
+<tr><td>14</td><td>Department of Cardiology, Beijing Anzhen Hospital, Capital Medical University（北京安贞医院）</td><td>北京</td><td>Yongquan Wu</td></tr>
+</table>
+<p class="small">另：国家心血管病中心医学研究与生物统计中心（北京）承担数据管理与统计（Yang Wang、Wei Li、Yanyan Zhao）；临床事件委员会 5 人（Jun Zhu、Ping Qing、Yan Liang、Xiaofeng Zhuang、Changhong Zou，均阜外医院）；DSMB 含 Jielin Pu（上海东方医院）、Fujian Duan（阜外医院）等。完整研究者名单见 Supplement 4，参与中心图示见 eFigure 1（Supplement 3）。</p>
+
+<h3>临床设计</h3>
+<ul>
+<li>前瞻、多中心、随机、对照、<b>优效性</b>设计，终点盲法评估；2021 年 1 月—2023 年 6 月入组，末次随访 2025-06-03。</li>
+<li>入选：18–90 岁，AVB 起搏指征（三度、二度 II 型、间歇性高度、症状性一度 PR≥250 ms），预计心室起搏负荷 &gt;40%，LVEF ≥50%；经中心化网络系统按中心分层区组随机 1:1。</li>
+<li>全部植入双腔起搏器；LBBAP 组统一使用 <b>C315 His 鞘 + 3830 无导线电极（Medtronic）</b>；成功标准为解剖 + 心电图双重标准（V1 呈右束支阻滞样图形，V5 RWPT ≤90 ms，高/低输出形态转换）。</li>
+<li>主要终点：24 个月全因死亡、心衰事件或升级 BiVP-CRT 复合；次要终点含 PICM 与器械相关并发症。</li>
+</ul>
+
+<h3>主要结果</h3>
+<div class="kpi">
+  <div><b>97.9% vs 99.6%</b><span>急性手术成功率（P=.22，无差异）</span></div>
+  <div><b>2.4% vs 12.5%</b><span>主要终点（RD −10.1%，P=.003）</span></div>
+  <div><b>HR 0.37</b><span>24 月 KM 5.0% vs 13.2%（P=.004）</span></div>
+  <div><b>79.7%</b><span>其中真正 LBBP 比例（188/236；LVSP 20.3%）</span></div>
+</div>
+
+<div class="viz" id="viz-leap">
+  <h4>LEAP-Block 数据拆解</h4>
+  <div class="sub">同一尺度（0–13%）下的终点与事件率对比；数值取自论文正文。</div>
+  <div class="legend"><span><i class="lg-lbbp"></i>LBBAP 组</span><span><i class="lg-rvp"></i>RVP 组</span></div>
+  <div class="viz-grid">
+    <div>
+      <div style="font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:7px">主要终点与分项事件率（%）</div>
+      <div style="font-size:11.5px;color:var(--mid);margin-bottom:3px">主要终点（复合）</div>
+      <div class="bar-row"><span>LBBAP</span><div class="bar-track"><div class="bar-fill fill-lbbp" style="width:18%">2.4%</div></div><span>—</span></div>
+      <div class="bar-row"><span>RVP</span><div class="bar-track"><div class="bar-fill fill-rvp" style="width:96%">12.5%</div></div><span>—</span></div>
+      <div style="font-size:11.5px;color:var(--mid);margin:8px 0 3px">心衰事件</div>
+      <div class="bar-row"><span>LBBAP</span><div class="bar-track"><div class="bar-fill fill-lbbp" style="width:26%">3.4%</div></div><span>—</span></div>
+      <div class="bar-row"><span>RVP</span><div class="bar-track"><div class="bar-fill fill-rvp" style="width:87%">11.3%</div></div><span>—</span></div>
+      <div style="font-size:11.5px;color:var(--mid);margin:8px 0 3px">PICM</div>
+      <div class="bar-row"><span>LBBAP</span><div class="bar-track"><div class="bar-fill fill-lbbp" style="width:26%">3.4%</div></div><span>—</span></div>
+      <div class="bar-row"><span>RVP</span><div class="bar-track"><div class="bar-fill fill-rvp" style="width:57%">7.4%</div></div><span>—</span></div>
+      <div style="font-size:11.5px;color:var(--mid);margin:8px 0 3px">全因死亡 / 升级 BiVP</div>
+      <div class="bar-row"><span>LBBAP</span><div class="bar-track"><div class="bar-fill fill-lbbp" style="width:13%">1.7%</div></div><span>0</span></div>
+      <div class="bar-row"><span>RVP</span><div class="bar-track"><div class="bar-fill fill-rvp" style="width:19%">2.5%</div></div><span>0.4%</span></div>
+      <div class="callout">获益主要由<b>心衰事件减少</b>驱动（RD −7.9%，95%CI −13.0~−2.8）；死亡、PICM、升级 BiVP 均无显著差异。</div>
+    </div>
+    <div>
+      <div style="font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:7px">捕获类型构成与心衰事件</div>
+      <div class="donut-wrap">
+        <div class="donut" style="background:conic-gradient(#0E7C86 0 79.7%,#AEB6C2 79.7% 100%)"><span>79.7%</span></div>
+        <div style="font-size:12px;line-height:1.9">
+          <b style="color:#0E7C86">LBBP 188/236</b>（真正左束支捕获）<br>
+          <b style="color:#98A2B1">LVSP 48/236</b>（单纯左室间隔捕获）<br>
+          <span class="small">LBB 电位记录率仅 35.2%</span>
+        </div>
+      </div>
+      <div style="font-size:11.5px;color:var(--mid);margin:14px 0 3px">按捕获类型划分的心衰事件率</div>
+      <div class="bar-row"><span>LBBP</span><div class="bar-track"><div class="bar-fill fill-lbbp" style="width:15%">1.6%</div></div><span>—</span></div>
+      <div class="bar-row"><span>LVSP</span><div class="bar-track"><div class="bar-fill fill-rvp" style="width:100%">10.4%</div></div><span>—</span></div>
+      <div class="callout">两组心衰事件率相差约 <b>6.5 倍</b>；研究未按捕获类型分层随机，需专门试验验证。</div>
+      <div style="font-size:11.5px;color:var(--mid);margin:14px 0 3px">手术效率（分钟）</div>
+      <div class="bar-row"><span>手术时间</span><div class="bar-track"><div class="bar-fill fill-lbbp" style="width:86%">12</div></div><span>LBBAP</span></div>
+      <div class="bar-row"><span>手术时间</span><div class="bar-track"><div class="bar-fill fill-rvp" style="width:50%">7</div></div><span>RVP</span></div>
+      <div class="bar-row"><span>透视时间</span><div class="bar-track"><div class="bar-fill fill-lbbp" style="width:100%">4</div></div><span>LBBAP</span></div>
+      <div class="bar-row"><span>透视时间</span><div class="bar-track"><div class="bar-fill fill-rvp" style="width:50%">2</div></div><span>RVP</span></div>
+      <div class="small">手术与透视时间均 P&lt;.001；急性成功率 97.9% vs 99.6%（P=.22）；器械并发症 6 vs 5 例（P=.51）。</div>
+    </div>
+  </div>
+</div>
+<ul>
+<li>心衰事件 3.4% vs 11.3%（RD −7.9%，95%CI −13.0~−2.8）；全因死亡（1.7% vs 2.5%）、升级 BiVP（0 vs 0.4%）、PICM（3.4% vs 7.4%）、器械相关并发症（6 vs 5 例，P=.51）均无显著差异。</li>
+<li>所有预设亚组（年龄、性别、基础心脏病、基线 QRS、起搏负荷）获益一致。LBBAP 组起搏 QRS 更窄，但 <b>手术时间与透视时间更长</b>（12 vs 7 min；4 vs 2 min，均 P&lt;.001）。</li>
+<li>安全性：围手术期并发症 3 例（LBBAP 1 例气胸后导线脱位；RVP 2 例导线脱位）；术中室间隔穿孔（无后遗症）按方案未计入并发症。</li>
+</ul>
+
+<h3>局限与未来方向</h3>
+<ul>
+<li><b>局限</b>：样本量与 24 个月随访不足以对单个终点（尤其死亡）检出差异；仅使用无导线电极（lumenless），结果能否外推至<b>钢丝驱动电极</b>未知；随机后少量剔除（7 vs 10 例），可能存在轻微选择偏倚。</li>
+<li><b>未来方向</b>：研究未按 LBBP 与 LVSP 分层设计，但两组心衰事件差异明显（LBBP 1.6% vs LVSP 10.4%），<b>两种捕获类型的临床意义需专门研究</b>；LBB 电位记录率仅 35.2%（与完全性 AVB 比例高、未常规记录 His 电极、各中心电生理系统差异有关），LBB 电位是支持而非必须标准。</li>
+</ul>
+</div>
+
+<h2>三、文章二：OptimPacing（NEJM 2026）</h2>
+<div class="card">
+<h3>参与中心与医生</h3>
+<ul>
+<li><b>17 个中心</b>，覆盖中国大陆、中国香港、波兰、英国、美国；研究者发起试验。共同通讯：Jiangang Zou（南京医科大学第一附属医院）、Xingbin Liu（四川大学华西医院）；Zhiyong Qian、Lingyun Jiang、Xiaofeng Hou 共同第一作者。</li>
+<li><b>中国中心明细见下表</b>：论文标注 17 个中心，作者机构编号 1–22 中可确认 13 个中国大陆中心 + 1 个中国香港中心；完整 17 中心名单见 Supplementary Appendix Table S1。机构中文名为英文机构名的对应译名，作者姓名按论文原文列出。</li>
+<li>治理架构：指导委员会 + 独立数据监查委员会 + 安全审查委员会；<b>复旦大学附属中山医院为超声核心实验室</b>，各中心超声医师须先通过核心实验室培训与认证。</li>
+</ul>
+
+<h3>参与的中国中心明细（作者机构可确认 14 家）</h3>
+<table>
+<tr><th style="width:5%">编号</th><th style="width:35%">机构（原文）</th><th style="width:11%">城市/地区</th><th>作者/研究者（原文姓名）</th></tr>
+<tr><td>1</td><td>Department of Cardiology, First Affiliated Hospital, Nanjing Medical University（南京医科大学第一附属医院）</td><td>南京</td><td>Jiangang Zou（共同通讯）; Zhiyong Qian; Xiaofeng Hou; Yuanning Xu; Yao Wang</td></tr>
+<tr><td>2</td><td>Department of Cardiology, West China Hospital, Sichuan University（四川大学华西医院）</td><td>成都</td><td>Xingbin Liu（共同通讯）; Lingyun Jiang</td></tr>
+<tr><td>3</td><td>First Affiliated Hospital, Xi'an Jiaotong University（西安交通大学第一附属医院）</td><td>西安</td><td>Xiaolin Xue</td></tr>
+<tr><td>4</td><td>Xijing Hospital, Fourth Military Medical University（空军军医大学西京医院）</td><td>西安</td><td>Min Shen</td></tr>
+<tr><td>5</td><td>Zhongshan Hospital, Fudan University（复旦大学附属中山医院）</td><td>上海</td><td>Yangang Su; Xianhong Shu; Haiyan Chen —— <b>超声核心实验室</b></td></tr>
+<tr><td>6</td><td>Sun Yat-sen Memorial Hospital, Sun Yat-sen University（中山大学孙逸仙纪念医院）</td><td>广州</td><td>Yangxin Chen</td></tr>
+<tr><td>7</td><td>Xiamen Cardiovascular Hospital, Xiamen University（厦门大学附属心血管病医院）</td><td>厦门</td><td>Binni Cai</td></tr>
+<tr><td>8</td><td>Zhejiang Greentown Cardiovascular Hospital（浙江绿城心血管病医院）</td><td>杭州</td><td>Lang He</td></tr>
+<tr><td>9</td><td>First People's Hospital of Yunnan Province / Affiliated Hospital of Kunming University of Science and Technology（云南省第一人民医院）</td><td>昆明</td><td>Jie Fan</td></tr>
+<tr><td>10</td><td>Union Hospital, Fujian Medical University（福建医科大学附属协和医院）</td><td>福州</td><td>Fayuan Fu</td></tr>
+<tr><td>12</td><td>Beijing Chao Yang Hospital, Capital Medical University（首都医科大学附属北京朝阳医院）</td><td>北京</td><td>Shengwen Yang</td></tr>
+<tr><td>13</td><td>Prince of Wales Hospital, Chinese University of Hong Kong（香港中文大学威尔士亲王医院）</td><td>中国香港</td><td>Joseph Yat-Sun Chan</td></tr>
+<tr><td>14</td><td>First Affiliated Hospital, Wenzhou Medical University（温州医科大学附属第一医院）</td><td>温州</td><td>Weijian Huang</td></tr>
+<tr><td>16</td><td>Sir Run Run Shaw Hospital, Zhejiang University（浙江大学医学院附属邵逸夫医院）</td><td>杭州</td><td>Xia Sheng</td></tr>
+</table>
+<p class="small">编号对应论文 Author Information 的上标序号（缺 11、15、17–20 系海外机构：11 波兰雅盖隆大学、15 英国帝国理工 Hammersmith 医院、17 美国 Baylor/Texas Heart Institute、18 Montefiore、19 VCU、20 MUSC）；编号 21 为北京大学公共卫生学院（统计，Yongyue Wei），22 为南京医科大学靶向干预重点实验室（平台，Jiangang Zou），均非植入中心。共同第一作者：Zhiyong Qian、Lingyun Jiang、Xiaofeng Hou。完整 17 中心名单见 Supplementary Appendix Table S1。</p>
+
+<h3>临床设计</h3>
+<ul>
+<li>研究者发起、国际、<b>开放标签</b>、随机对照试验；2021 年 6 月—2025 年 1 月入组。</li>
+<li>入选：≥19 岁，AVB 永久起搏 I 类指征（二度/三度 AVB，或慢室率房颤伴症状），预计心室起搏负荷 <b>≥20%</b>；按慢室率房颤、LVEF（≤50% / &gt;50%）、中心分层随机 1:1。</li>
+<li>LBBP 组使用 3830 电极 + C315-His 鞘，测量 V5/V6 心内起搏信号至 R 波峰的 LVAT；RVP 组导线置于右室间隔或心尖（术者决定）。起搏器下限 60 bpm，DDD 初始 AV 间期 150/120 ms。</li>
+<li>主要终点：全因死亡、心衰住院或 PICM 复合（首次事件分析）。PICM 定义：LVEF 下降 ≥10% 且 &lt;50%，无其他病因。样本量按 5 年事件率 25% vs 15% 估算，预设一次 O'Brien–Fleming 中期分析。</li>
+</ul>
+
+<h3>主要结果</h3>
+<div class="kpi">
+  <div><b>331/342 (96.8%)</b><span>LBBP 植入成功；LBB 捕获 290/331 (87.6%)</span></div>
+  <div><b>8.5% vs 19.2%</b><span>4 年 KM 主要终点累积发生率</span></div>
+  <div><b>HR 0.41</b><span>95%CI 0.23–0.75，P=.003</span></div>
+  <div><b>124 vs 152 ms</b><span>起搏 QRS 时限（LBBP vs RVP）</span></div>
+</div>
+
+<div class="viz" id="viz-opt">
+  <h4>OptimPacing 数据拆解</h4>
+  <div class="sub">左侧为 4 年 Kaplan–Meier 累积发生率与事件例数；右侧为捕获、电学参数与安全性。</div>
+  <div class="legend"><span><i class="lg-lbbp"></i>LBBP 组</span><span><i class="lg-rvp"></i>RVP 组</span></div>
+  <div class="viz-grid">
+    <div>
+      <div style="font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:7px">4 年主要终点累积发生率（%）</div>
+      <div class="bar-row"><span>LBBP</span><div class="bar-track"><div class="bar-fill fill-lbbp" style="width:44%">8.5%</div></div><span>16 例</span></div>
+      <div class="bar-row"><span>RVP</span><div class="bar-track"><div class="bar-fill fill-rvp" style="width:100%">19.2%</div></div><span>35 例</span></div>
+      <div style="font-size:11.5px;color:var(--mid);margin:12px 0 3px">分项事件数（例）</div>
+      <div style="font-size:11px;color:var(--mid)">PICM（首次事件）</div>
+      <div class="bar-row"><span>LBBP</span><div class="bar-track"><div class="bar-fill fill-lbbp" style="width:2%">0</div></div><span>0</span></div>
+      <div class="bar-row"><span>RVP</span><div class="bar-track"><div class="bar-fill fill-rvp" style="width:54%">19</div></div><span>11.7%*</span></div>
+      <div style="font-size:11px;color:var(--mid);margin-top:6px">心衰住院</div>
+      <div class="bar-row"><span>LBBP</span><div class="bar-track"><div class="bar-fill fill-lbbp" style="width:6%">2</div></div><span>1.5%</span></div>
+      <div class="bar-row"><span>RVP</span><div class="bar-track"><div class="bar-fill fill-rvp" style="width:20%">7</div></div><span>2.9%</span></div>
+      <div style="font-size:11px;color:var(--mid);margin-top:6px">全因死亡</div>
+      <div class="bar-row"><span>LBBP</span><div class="bar-track"><div class="bar-fill fill-lbbp" style="width:43%">15</div></div><span>7.4%</span></div>
+      <div class="bar-row"><span>RVP</span><div class="bar-track"><div class="bar-fill fill-rvp" style="width:37%">13</div></div><span>7.7%</span></div>
+      <div class="small">* 4 年累积发生率。51 例主要终点事件、中位随访 35.1 个月时因 LBBP 优效提前终止。</div>
+    </div>
+    <div>
+      <div style="font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:7px">植入与电学表现</div>
+      <div class="donut-wrap">
+        <div class="donut" style="background:conic-gradient(#0E7C86 0 96.8%,#E8ECF3 96.8% 100%)"><span>96.8%</span></div>
+        <div style="font-size:12px;line-height:1.9">
+          <b>331 / 342 例</b>植入成功<br>
+          <span class="small">11 例交叉至 RVP：固定失败 8、穿孔 1、感染 1、紧急 RVP 1</span>
+        </div>
+      </div>
+      <div class="donut-wrap" style="margin-top:12px">
+        <div class="donut" style="background:conic-gradient(#14A3AE 0 87.6%,#E8ECF3 87.6% 100%)"><span>87.6%</span></div>
+        <div style="font-size:12px;line-height:1.9">
+          <b>290 / 331 例</b>达到 LBB 捕获<br>
+          <span class="small">以 V5/V6 LVAT 判定；未直接比较 LBBP 与 LVSP</span>
+        </div>
+      </div>
+      <div style="font-size:11.5px;color:var(--mid);margin:14px 0 3px">起搏 QRS 时限（ms）</div>
+      <div class="bar-row"><span>LBBP</span><div class="bar-track"><div class="bar-fill fill-lbbp" style="width:82%">124</div></div><span>—</span></div>
+      <div class="bar-row"><span>RVP</span><div class="bar-track"><div class="bar-fill fill-rvp" style="width:100%">152</div></div><span>—</span></div>
+      <div style="font-size:11.5px;color:var(--mid);margin:12px 0 3px">末次随访起搏阈值（n=264）</div>
+      <div class="bar-row"><span>&lt;2.0 V</span><div class="bar-track"><div class="bar-fill fill-lbbp" style="width:98%">258</div></div><span>97.7%</span></div>
+      <div class="bar-row"><span>2.0–4.0 V</span><div class="bar-track"><div class="bar-fill fill-rvp" style="width:3%">6</div></div><span>2.3%</span></div>
+      <div class="small">器械相关并发症 3.8% vs 3.2%（P=.68）；非植入相关严重不良事件 11.8% vs 9.3%（P=.32）。</div>
+    </div>
+  </div>
+</div>
+<ul>
+<li>2026 年 7 月，在发生 51 例主要终点事件、中位随访 35.1 个月时，数据监查委员会建议<b>因 LBBP 优效提前终止</b>。LBBP 组 16 例 vs RVP 组 35 例发生主要终点。</li>
+<li>分项：PICM 首次事件 <b>0 vs 19 例</b>（4 年累积 0 vs 11.7%）；心衰住院 2 vs 7 例（1.5% vs 2.9%）；全因死亡 15 vs 13 例（7.4% vs 7.7%，无差异）。</li>
+<li>安全性：器械相关并发症 3.8% vs 3.2%（P=.68）；非植入相关严重不良事件 11.8% vs 9.3%（P=.32）；末次随访 264 例中 258 例起搏阈值 &lt;2.0 V/0.4 ms，仅 6 例升至 2.0–4.0 V。11 例 LBBP 交叉至 RVP（8 例导线固定失败、1 例急性穿孔、1 例感染、1 例紧急 RVP）。</li>
+</ul>
+
+<h3>局限与未来方向</h3>
+<ul>
+<li><b>局限</b>：预设中期分析后提前终止，可能高估效应、降低估计精度（虽按预设标准执行）；部分超声图像缺失（3–4 年完成率 93.0%）；<b>绝大多数患者 LVEF 正常</b>（LVEF ≤50% 仅 10 例，亚组无法可靠估计）；人群主要来自中国，需在不同人群与不同术者经验水平中验证；主要终点未按 RVP 起搏部位分层，也未直接比较 LBBP 与 LVSP；超声判读无法完全盲法。</li>
+<li><b>未来方向</b>：在 <b>LVEF 降低的心衰人群</b>中验证 LBBP 是否能减轻心衰；在更多地域、不同术者经验水平中重复；明确 RVP 部位与 LVSP 对同步性和预后的影响。</li>
+</ul>
+</div>
+
+<h2>四、两篇文章的关注点比较</h2>
+
+<div class="viz" id="viz-centers">
+  <h4>参与中心分布图</h4>
+  <div class="sub">LEAP-Block 全部 14 家中国大陆中心；OptimPacing 作者机构可确认 14 家，论文标注 17 个中心（含海外）。</div>
+  <div class="viz-grid">
+    <div>
+      <div style="font-size:12.5px;font-weight:700;color:#1E2761;margin-bottom:7px">LEAP-Block · 14 家中心（按城市）</div>
+      <div class="bar-row"><span>北京</span><div class="bar-track"><div class="bar-fill fill-navy" style="width:100%">5</div></div><span>36%</span></div>
+      <div class="bar-row"><span>天津</span><div class="bar-track"><div class="bar-fill fill-navy" style="width:40%">2</div></div><span>14%</span></div>
+      <div class="bar-row"><span>郑州</span><div class="bar-track"><div class="bar-fill fill-navy" style="width:40%">2</div></div><span>14%</span></div>
+      <div class="bar-row"><span>太原 / 石家庄</span><div class="bar-track"><div class="bar-fill fill-navy" style="width:20%">1+1</div></div><span>14%</span></div>
+      <div class="bar-row"><span>重庆 / 无锡</span><div class="bar-track"><div class="bar-fill fill-navy" style="width:20%">1+1</div></div><span>14%</span></div>
+      <div class="bar-row"><span>西宁</span><div class="bar-track"><div class="bar-fill fill-navy" style="width:20%">1</div></div><span>7%</span></div>
+      <div class="small">21 名植入者；术者门槛 &gt;50 例 LBBAP + &gt;5 年 RVP 经验。</div>
+    </div>
+    <div>
+      <div style="font-size:12.5px;font-weight:700;color:#C2571A;margin-bottom:7px">OptimPacing · 可确认 14 家（按城市）</div>
+      <div class="bar-row"><span>杭州</span><div class="bar-track"><div class="bar-fill fill-orange" style="width:100%">2</div></div><span>14%</span></div>
+      <div class="bar-row"><span>西安</span><div class="bar-track"><div class="bar-fill fill-orange" style="width:100%">2</div></div><span>14%</span></div>
+      <div class="bar-row"><span>南京 / 成都</span><div class="bar-track"><div class="bar-fill fill-orange" style="width:50%">1+1</div></div><span>14%</span></div>
+      <div class="bar-row"><span>上海 / 广州</span><div class="bar-track"><div class="bar-fill fill-orange" style="width:50%">1+1</div></div><span>14%</span></div>
+      <div class="bar-row"><span>厦门 / 昆明</span><div class="bar-track"><div class="bar-fill fill-orange" style="width:50%">1+1</div></div><span>14%</span></div>
+      <div class="bar-row"><span>福州 / 北京 / 温州 / 香港</span><div class="bar-track"><div class="bar-fill fill-orange" style="width:50%">各 1</div></div><span>29%</span></div>
+      <div class="small">17 个中心含波兰、英国、美国；复旦大学附属中山医院为超声核心实验室。</div>
+    </div>
+  </div>
+  <div style="margin-top:16px;font-size:12.5px;font-weight:700;color:var(--navy)">地域构成（论文标注中心数）</div>
+  <div class="bar-row"><span>LEAP-Block</span><div class="bar-track" style="display:flex"><div class="bar-fill fill-navy" style="width:100%;border-radius:9px 0 0 9px">中国大陆 14 / 14</div></div><span>100%</span></div>
+  <div class="bar-row"><span>OptimPacing</span><div class="bar-track" style="display:flex"><div class="bar-fill fill-navy" style="width:76.5%;border-radius:9px 0 0 9px">大陆 13</div><div class="bar-fill fill-orange" style="width:5.9%;border-radius:0;min-width:22px">1</div><div class="bar-fill fill-rvp" style="width:17.6%;border-radius:0 9px 9px 0">海外 3</div></div><span>17 中心</span></div>
+  <div class="small">OptimPacing 橙色段为中国香港 1 家（香港中文大学威尔士亲王医院）；海外 3 家为波兰、英国、美国机构。</div>
+</div>
+
+<div class="viz" id="viz-focus">
+  <h4>关注点差异矩阵</h4>
+  <div class="sub">从六个维度看两项试验的设计取向：一个聚焦机制验证，一个聚焦真实世界可推广性。</div>
+  <div class="matrix">
+    <div class="mh">维度</div><div class="mh">LEAP-Block（JAMA）</div><div class="mh">OptimPacing（NEJM）</div>
+    <div class="ml">科学问题</div><div>低危、心功能保留但高负荷 → 挑战"RVP 标准"</div><div>宽泛 AVB（含慢室率房颤）→ 硬终点 + PICM</div>
+    <div class="ml">人群门槛</div><div>LVEF ≥50%、负荷 &gt;40%、均为窦性心律</div><div>负荷 ≥20%、含房颤、LVEF 跨度大（均值约 63%）</div>
+    <div class="ml">终点设计</div><div>死亡 / 心衰 / <b>升级 BiVP</b>；刻意<b>不含 PICM</b></div><div>死亡 / 心衰住院 / <b>PICM</b>；不设升级终点</div>
+    <div class="ml">方法学</div><div>起搏核心实验室盲法判读捕获类型（RWPT + 高低输出）</div><div>超声核心实验室统一认证 + 事件驱动；开放标签</div>
+    <div class="ml">术者资质</div><div>&gt;50 例 LBBAP + &gt;5 年 RVP；21 名植入者 → 熟练条件下验证</div><div>多国多中心、经验不一 → 可推广性验证</div>
+    <div class="ml">结果解读</div><div>心衰事件减少驱动；排除 PICM 后获益仍成立</div><div>PICM 完全消失（0 vs 19 例）驱动；提前终止可能高估</div>
+  </div>
+</div>
+
+<div class="card">
+<table>
+<tr><th style="width:16%">比较点</th><th>LEAP-Block（JAMA）</th><th>OptimPacing（NEJM）</th></tr>
+<tr><td>核心科学问题</td><td>在<b>低危、心功能保留</b>但需高起搏负荷的人群中，LBBAP 能否降低临床终点？即对现有指南"RVP 为标准"发起挑战。</td><td>在更宽泛的 AVB 人群（含慢室率房颤）中，LBBP 能否降低硬终点 + <b>PICM</b>？强调事件驱动、临床实用性。</td></tr>
+<tr><td>人群门槛</td><td>LVEF ≥50%、起搏负荷 &gt;40%、窦性心律——高度同质化，聚焦"高负荷但低危"。</td><td>起搏负荷仅 ≥20%、含房颤、LVEF 跨度更大——更接近真实世界，异质性更高。</td></tr>
+<tr><td>终点设计</td><td>纳入"升级 BiVP-CRT"作为终点成分，反映对<b>治疗升级需求</b>的关注；<b>刻意不含 PICM</b>，意在证明获益超越 PICM 预防。</td><td>直接把 <b>PICM</b> 纳入主要终点，紧扣 RVP 导致心功能恶化的核心机制；不设升级终点。</td></tr>
+<tr><td>方法学侧重</td><td>强调<b>严格的捕获类型判定</b>：中心化起搏核心实验室独立 adjudication、高/低输出转换 + RWPT 标准，反映对"LBBP vs LVSP 如何界定"的重视。</td><td>强调<b>超声核心实验室与事件驱动设计</b>：统一培训认证、Simpson 双平面法、混合效应模型、tip-point 敏感性分析；但开放标签、无法盲法判读超声。</td></tr>
+<tr><td>术者资质</td><td>设置明确高门槛（&gt;50 例 LBBAP + &gt;5 年 RVP），21 名植入者——更偏"熟练术者条件下"的疗效验证。</td><td>多国多中心、术者经验不一，作者自己把"不同术者经验"列为待验证方向——更偏"可推广性"验证。</td></tr>
+<tr><td>结果解读</td><td>获益主要由<b>心衰事件减少</b>驱动，且排除 PICM 后仍成立；手术/透视时间更长但安全性相当。</td><td>获益主要由 <b>PICM 完全消失</b>（0 vs 19 例）驱动；提前终止，效应量可能偏高。</td></tr>
+</table>
+<div class="good"><b>共同结论：</b>两项试验从两个不同角度（低危高负荷 / 宽泛真实世界）得出一致方向——在 AVB 需心室起搏的患者中，左束支（区域）起搏优于右室起搏，主要缩短心衰相关事件，而手术成功率与安全性不劣于 RVP。两文均为 2026 年发表，可能推动指南从"RVP 标准"向"生理性起搏优先"调整。</div>
+</div>
+
+<div class="viz" id="viz-timeline">
+  <h4>研究时间轴：入组 → 随访 → 发表</h4>
+  <div class="sub">红点标记关键决策/发表时间节点；横轴为 2021—2027 年。</div>
+  <div class="legend"><span><i class="lg-leap"></i>LEAP-Block 入组</span><span><i class="lg-rvp"></i>随访 / 观察期</span><span><i class="lg-opt"></i>OptimPacing 入组</span><span style="color:#C0392B">● 发表 / 提前终止</span></div>
+  <svg viewBox="0 0 900 200" width="100%" role="img" aria-label="两项研究按真实日期定位的时间轴" style="display:block">
+    <rect x="0" y="0" width="900" height="200" fill="#fff"/>
+    <g stroke="#E6EBF3" stroke-width="1">
+      <line x1="130" y1="20" x2="130" y2="150"/><line x1="253.3" y1="20" x2="253.3" y2="150"/>
+      <line x1="376.7" y1="20" x2="376.7" y2="150"/><line x1="500" y1="20" x2="500" y2="150"/>
+      <line x1="623.3" y1="20" x2="623.3" y2="150"/><line x1="746.7" y1="20" x2="746.7" y2="150"/>
+      <line x1="870" y1="20" x2="870" y2="150"/>
+    </g>
+    <g fill="#777" font-size="11" text-anchor="middle" font-family="Arial">
+      <text x="130" y="179">2021</text><text x="253.3" y="179">2022</text><text x="376.7" y="179">2023</text>
+      <text x="500" y="179">2024</text><text x="623.3" y="179">2025</text><text x="746.7" y="179">2026</text><text x="870" y="179">2027</text>
+    </g>
+    <text x="120" y="58" text-anchor="end" fill="#1E2761" font-size="12" font-weight="bold">LEAP-Block</text>
+    <rect x="130" y="40" width="298.1" height="30" rx="6" fill="#1E2761"/>
+    <text x="141" y="59" fill="#fff" font-size="11">入组 2021.01–2023.06</text>
+    <rect x="428.1" y="40" width="246.6" height="30" rx="6" fill="#B8C1CE"/>
+    <text x="439" y="59" fill="#fff" font-size="11">随访至 2025.06</text>
+    <line x1="839.2" y1="32" x2="839.2" y2="72" stroke="#C0392B" stroke-width="2"/>
+    <circle cx="839.2" cy="32" r="4" fill="#C0392B"/>
+    <text x="839.2" y="26" fill="#C0392B" font-size="10.5" text-anchor="middle">2026.10 JAMA</text>
+    <text x="120" y="122" text-anchor="end" fill="#C2571A" font-size="12" font-weight="bold">OptimPacing</text>
+    <rect x="181.4" y="104" width="441.9" height="30" rx="6" fill="#C2571A"/>
+    <text x="192" y="123" fill="#fff" font-size="11">入组 2021.06–2025.01</text>
+    <line x1="808.3" y1="96" x2="808.3" y2="134" stroke="#C0392B" stroke-width="2"/>
+    <circle cx="808.3" cy="96" r="4" fill="#C0392B"/>
+    <text x="808.3" y="90" fill="#C0392B" font-size="10.5" text-anchor="middle">2026.07 提前终止</text>
+    <line x1="849.4" y1="104" x2="849.4" y2="134" stroke="#C0392B" stroke-width="2"/>
+    <circle cx="849.4" cy="104" r="4" fill="#C0392B"/>
+    <text x="849.4" y="158" fill="#C0392B" font-size="10.5" text-anchor="middle">2026.11 NEJM</text>
+  </svg>
+  <div class="callout">LEAP-Block：末次随访 2025-06-03，24 个月固定时点分析，2026-10-28 JAMA 在线发表；OptimPacing：2026 年 7 月在 51 例终点事件、中位随访 35.1 个月时提前终止，2026-11-08 NEJM 发表。</div>
+</div>
+
+<h2>五、未来方向：汇总与建议</h2>
+
+<div class="viz">
+  <h4>证据缺口路线图：从分层验证到长期硬终点</h4>
+  <div class="sub">按优先级与验证时序排列，综合两项试验的局限与作者提出的未来方向。</div>
+  <div class="pair">
+    <div><b>① 近期 · 分层验证</b><p>按捕获类型（LBBP / LVSP）分层随机；明确 LBB 电位记录率偏低对判读的影响；验证钢丝驱动电极与 3830 无导线电极的可比性。</p></div>
+    <div><b>② 中期 · 外推性</b><p>在 LVEF &lt;50% 的心衰人群中验证；跨地域、跨术者经验水平重复；RVP 部位（间隔 vs 心尖）分层及与 LVSP 头对头比较。</p></div>
+    <div><b>③ 长期 · 硬终点</b><p>5 年以上随访检验死亡率差异；持续观察心衰住院与升级治疗需求；不同鞘管/电极组合的长期阈值与安全性。</p></div>
+  </div>
+  <div class="callout"><b>临床含义：</b>AVB 且预计高起搏负荷者，LBBAP 已从"可选"走向"优先考虑"；术者须掌握捕获判定（V1 形态、V5/V6 RWPT、高/低输出转换），并认识 LBBP 与单纯 LVSP 可能存在预后差异。</div>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <h3>两文共同指向</h3>
+    <ul>
+      <li><b>LBBP 与 LVSP 的区分</b>：两文均把"捕获类型"列为未解决问题。LEAP-Block 中 LVSP 组心衰事件率数值上远高于 LBBP 组（10.4% vs 1.6%），OptimPacing 则根本未做该比较。需要以捕获类型分层的专门试验。</li>
+      <li><b>电极/工具平台</b>：LEAP-Block 只用无导线 3830 电极，钢丝驱动电极（stylet-driven）数据缺乏；不同鞘管与电极组合的可比性待验证。</li>
+      <li><b>更长期随访</b>：24 个月与 35 个月均不足以检验死亡率差异；需要 5 年以上硬终点数据。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>各自延伸方向</h3>
+    <ul>
+      <li><b>LEAP-Block</b>：在保留 LVEF 人群中验证"超越 PICM 预防"的机制；优化手术流程以缩短其较长的手术与透视时间；明确 LBB 电位记录率偏低对判读的影响。</li>
+      <li><b>OptimPacing</b>：在 LVEF 降低（&lt;50%）的心衰人群中验证；跨地域、跨术者经验水平的外推；RVP 部位（间隔 vs 心尖）分层及与 LVSP 的头对头比较。</li>
+    </ul>
+  </div>
+</div>
+<div class="note"><b>对临床的直接含义：</b>对于 AVB 且预计高起搏负荷的患者，LBBAP 已从"可选"走向"应优先考虑"；但术者需具备明确的捕获判定能力（V1 形态、V5/V6 RWPT、高/低输出转换），并认识 LBBP 与单纯 LVSP 可能存在预后差异。</div>
+
+<h2>六、资助与利益冲突披露</h2>
+<div class="viz" id="viz-funding">
+  <h4>是否有厂家赞助？——两项试验均无器械厂家作为试验资助方</h4>
+  <div class="sub">经费来自学会、政府基金与医院项目；器械（Medtronic 3830 电极 / C315 His 鞘）为研究所用器械，论文未将其厂家列为试验资助方。部分作者在本研究之外与器械厂家存在个人报酬关系。</div>
+  <div class="viz-grid">
+    <div>
+      <div style="font-size:12.5px;font-weight:700;color:#1E2761;margin-bottom:6px">LEAP-Block（JAMA）</div>
+      <ul>
+        <li><b>试验资助</b>：中华医学会心血管病学分会（CSCF2020A01）；中国医学科学院医学与健康科技创新工程（CIFMS，2023-I2M-C&amp;T-A-007，支持 Fan 医生）。</li>
+        <li><b>资助方角色</b>：中华医学会心血管病学分会未参与研究设计、实施、数据收集/管理/分析/解释、稿件准备/审阅/批准及投稿决策。</li>
+        <li><b>所用器械</b>：C315 His 鞘 + 3830 无导线电极（Medtronic），非试验资助方。</li>
+        <li><b>作者披露</b>：Michael R. Gold 在本工作之外接受 Boston Scientific 与 Medtronic 个人费用；Kenneth A. Ellenbogen 接受 Medtronic、Abbott、Biotronik 个人费用及 Boston Scientific 研究经费。其余作者无披露。</li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-size:12.5px;font-weight:700;color:#C2571A;margin-bottom:6px">OptimPacing（NEJM）</div>
+      <ul>
+        <li><b>试验资助</b>：江苏省科技厅新技术项目（JX233C202103）、江苏省人民医院临床能力提升项目（JSPH-MA-2020-3）、国家自然科学基金（82070521、82470529）、华西医院 135 工程学科卓越临床研究孵化项目（19HXFH08）。</li>
+        <li><b>所用器械</b>：SelectSecure 3830 电极 + C315-HIS 固定弯鞘（Medtronic），非试验资助方。</li>
+        <li><b>作者披露</b>：Mihail G. Chelu 接受 Impulse Dynamics、Abbott、VDI Technologies 研究经费及 Impulse Dynamics 讲课费；Zachary I. Whinnett 接受 Medtronic 讲课/顾问费、Boston Scientific 顾问/讲课费、Biotronik 讲课费；Marek Jastrzębski 接受 Medtronic、Abbott、Biotronik、Boston Scientific 讲课与顾问费；Kenneth A. Ellenbogen 接受 Medtronic、Boston Scientific、Biotronik、Abbott 讲课费；Michael R. Gold 接受 Boston Scientific 讲课与顾问费、Medtronic 与 Impulse Dynamics 顾问费。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><b>归纳：</b>两项试验的设计与经费均来自学术机构/政府基金，未见器械厂家作为试验赞助方；Boston Scientific、Medtronic、Abbott、Biotronik 等的关系均为个别作者在提交工作之外的个人报酬/研究经费，不等同于试验被厂家赞助。</div>
+  <div class="small">依据：LEAP-Block 文末 Funding/Support、Role of the Funder/Sponsor、Conflict of Interest Disclosures；OptimPacing 文末 Supported by 与作者 Disclosure 段落。</div>
+</div>
+
+<div class="cite">
+<b>来源：</b><br>
+1. Li X, Wang H, Zhang W, et al; for the LEAP-Block Investigators. Left Bundle-Branch Area Pacing vs Right Ventricular Pacing for Atrioventricular Block and Preserved Left Ventricular Function: The LEAP-Block Randomized Clinical Trial. <i>JAMA</i>. Published online October 28, 2026. doi:10.1001/jama.2026.18146. ClinicalTrials.gov: NCT04730921.<br>
+2. Qian Z, Jiang L, Hou X, et al; for the OptimPacing Investigators. Left Bundle-Branch Pacing versus Right Ventricular Pacing for Atrioventricular Block. <i>N Engl J Med</i>. Published November 8, 2026. doi:10.1056/NEJMoa2612972. ClinicalTrials.gov: NCT04624763.<br>
+<span class="small">本材料依据 PDF 全文整理；数字与原文核对。研究者姓名一律保留论文原文英文拼写（未作音译），机构中文名为对应英文机构名的直译。LEAP-Block 完整中心图示见 eFigure 1（Supplement 3）、研究者名单见 Supplement 4；OptimPacing 完整 17 中心名单见 Supplementary Appendix Table S1、研究者名单见 Supplementary Appendix。</span>
+</div>
+
+</div>
+</body>
+</html>
