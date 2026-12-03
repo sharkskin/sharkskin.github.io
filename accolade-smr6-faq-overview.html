@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACCOLADE SMR6 现场行动 FAQ｜阅读版</title>
+<style>
+  :root{
+    --ink:#1B2440; --sub:#5B6680; --line:#DCE3EE; --bg:#F5F7FB;
+    --blue:#1E2761; --blue2:#2E4A8F; --risk:#C0392B; --riskbg:#FDF0EE;
+    --ok:#0E7C72; --okbg:#EAF6F3; --card:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;line-height:1.72;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:0 auto;padding:32px 24px 64px}
+  header{background:linear-gradient(120deg,#1E2761,#2E4A8F);color:#fff;border-radius:14px;padding:30px 34px;box-shadow:0 8px 24px rgba(30,39,97,.18)}
+  header .kicker{font-size:12px;letter-spacing:2px;opacity:.82;text-transform:uppercase}
+  header h1{margin:8px 0 6px;font-size:29px;line-height:1.3}
+  header .sub{font-size:15px;opacity:.92}
+  header .meta{margin-top:14px;font-size:12px;opacity:.78;border-top:1px solid rgba(255,255,255,.28);padding-top:10px}
+  .lead{background:#fff;border-left:5px solid var(--blue2);border-radius:8px;padding:16px 20px;margin:22px 0 26px;box-shadow:0 2px 10px rgba(30,39,97,.06)}
+  .lead b{color:var(--blue)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:30px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 14px;text-align:center}
+  .stat .n{font-size:25px;font-weight:800;color:var(--blue);letter-spacing:-.5px}
+  .stat .n small{font-size:14px}
+  .stat .t{font-size:12px;color:var(--sub);margin-top:4px}
+  .stat.risk .n{color:var(--risk)}
+  h2{font-size:20px;margin:34px 0 14px;padding-left:12px;border-left:4px solid var(--blue2)}
+  h2 .no{color:var(--blue2);font-size:14px;margin-right:8px;font-weight:700}
+  h3{font-size:15px;margin:20px 0 8px;color:var(--blue)}
+  p{margin:8px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:12px 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .note{font-size:13px;color:var(--sub);background:#F0F4FA;border-radius:8px;padding:12px 16px;margin-top:12px}
+  .risk{color:var(--risk)} .ok{color:var(--ok)}
+  .tag{display:inline-block;background:var(--blue);color:#fff;border-radius:4px;padding:1px 7px;font-size:12px;margin-right:6px}
+  .tag.r{background:var(--risk)} .tag.o{background:var(--ok)}
+  .fig{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0;text-align:center}
+  .fig svg{max-width:100%;height:auto;display:block;margin:0 auto}
+  .fig figcaption{font-size:12px;color:var(--sub);margin-top:6px}
+  ul,ol{margin:8px 0;padding-left:22px} li{margin:4px 0}
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px;margin:10px 0}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#EEF2F9;color:var(--blue);font-weight:700;font-size:12.5px}
+  tr:nth-child(even) td{background:#FAFBFE}
+  .flow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin:14px 0}
+  .flow .step{flex:1;min-width:110px;background:#EEF2F9;border-radius:8px;padding:11px 9px;text-align:center;font-size:12px}
+  .flow .step b{display:block;color:var(--blue);font-size:12.5px;margin-bottom:3px}
+  .flow .step.hot{background:var(--riskbg)} .flow .step.hot b{color:var(--risk)}
+  .flow .sep{align-self:center;color:var(--blue2);font-weight:700;font-size:16px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .split .box{border-radius:8px;padding:14px 16px;border:1px solid var(--line)}
+  .split .bad{background:var(--riskbg);border-color:#F1CFC9}
+  .split .good{background:var(--okbg);border-color:#BFE3DC}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .chip{background:#EEF2F9;border:1px solid var(--line);border-radius:14px;padding:3px 11px;font-size:12px;color:var(--blue)}
+  footer{margin-top:36px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--sub)}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.grid2,.split{grid-template-columns:1fr}}
+  @media print{body{background:#fff}.wrap{max-width:none;padding:0}header{box-shadow:none}.card,.fig,table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Boston Scientific · Cardiac Rhythm Management · Field Action</div>
+  <h1>ACCOLADE SMR6 现场行动 FAQ</h1>
+  <div class="sub">用软件阻断一类风险，如何接受另一类代价</div>
+  <div class="meta">内部阅读版 · 依据：20260319_AccoladeHiBatt_FAQ_SMR6postSMR5-CN_中文翻译.docx</div>
+</header>
+
+<div class="lead"><b>一句话总论：</b>SMR6 的价值不在于消灭风险，而在于把一种不可见的风险换成一种可见、可量化、可处置的风险——代价是部分设备会更早到达更换点。</div>
+
+<div class="stats">
+  <div class="stat"><div class="n">7.6%</div><div class="t">CRT-P / DR-EL 经历寿命缩短的比例</div></div>
+  <div class="stat risk"><div class="n">11%</div><div class="t">上述设备平均寿命缩短幅度</div></div>
+  <div class="stat"><div class="n">1%</div><div class="t">综合加权后整体寿命缩短</div></div>
+  <div class="stat risk"><div class="n">3.7%</div><div class="t">ACCOLADE 最易感人群终生安全模式发生率</div></div>
+</div>
+
+<h2><span class="no">01</span>风险从哪里来：根因与机制链</h2>
+
+<div class="card">
+  <h3>两类根因的根本差异</h3>
+  <table>
+    <thead><tr><th>机型</th><th>根因性质</th><th>机制</th><th>发生率</th></tr></thead>
+    <tbody>
+      <tr><td><b>ACCOLADE</b></td><td>制造相关</td><td>特定锂盐（LiOH）浓度促进迟发电解液吸收，电池内阻随寿命升高</td><td>最易感人群终生至多 <b>3.7%</b></td></tr>
+      <tr><td><b>INGENIO EL</b></td><td>设计相关</td><td>电解质被吸收的量超过预期（SL 电池不受影响）</td><td>11 年时至多 <b>49%</b></td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13px;color:var(--sub)">ACCOLADE 电池由波士顿科学自行生产，SL 与 EL 两种皆是。ICD 与 CRT-D 不受本次警示影响（电池化学体系为 LiMnO₂，且已监测充电时间）。</p>
+</div>
+
+<div class="card">
+  <h3>从高阻抗到安全模式的物理路径</h3>
+  <div class="flow">
+    <div class="step"><b>锂盐残留</b>制造环节阴极残留</div><div class="sep">→</div>
+    <div class="step"><b>高电池阻抗</b>寿命后期内阻升高</div><div class="sep">→</div>
+    <div class="step hot"><b>ZIP 高功率负载</b>电压暂降 → 复位</div><div class="sep">→</div>
+    <div class="step hot"><b>48 小时内 3 次复位</b>进入安全模式</div>
+  </div>
+  <ul>
+    <li>无线 ZIP 遥测是该家族中功率最高的操作；高阻抗状态下激活 ZIP 电路会形成瞬时高功率负载，随电池耗尽导致电压下降至设备无法完成操作，发生复位。</li>
+    <li>ACCOLADE 已确认的安全模式中 <b>71% 与高电池阻抗相关</b>，并非全部。</li>
+    <li>安全模式激活后：<b>无程控功能可用、ZIP 不可用、磁铁响应禁用</b>，仅能有线遥测查询；LATITUDE 通信器收到消息后停止尝试与设备通信。</li>
+    <li>设计约束：不依赖存储的设备设置，采用单极配置，感知灵敏度固定 AGC 0.25 mV，以避免心室颤动波漏感知。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>伤害数据（n=1,596）</h3>
+  <p>已有 <b class="risk">4 例患者死亡</b>。伤害分布：更换 100.0%、肌肉刺激 10.3%、无需干预的晕厥 8.9%、先兆晕厥/头晕 5.0%、心衰相关症状 4.6%、需临时起搏或药物支持 2.9%、晕厥造成伤害 1.5%、延长起搏暂停伤害致死 0.2%、更换手术并发症致死 0.1%。</p>
+  <p style="font-size:13px;color:var(--sub)">安全模式终生发生率：2024 年 12 月警示人群约 3.7%（CRT-P 122 个月 / DR-EL 165 个月），其他设备约 1.2%；DR SL 0.8% vs 0.2%。该率描述的是无 SMR5/SMR6 器械的发生率。</p>
+</div>
+
+<h2><span class="no">02</span>SMR6 做了什么：电池阻抗测试与纠正</h2>
+
+<div class="card">
+  <h3>测试原理与两级判定</h3>
+  <p>设备每天极短时间激活无线 ZIP 遥测电路，在<b>电池带负载时记录电压</b>——不同于无负载的开路电压测试。所有电压测量存储在设备内部，不向用户报告。</p>
+  <table>
+    <thead><tr><th>判定</th><th>条件</th><th>后果</th></tr></thead>
+    <tbody>
+      <tr><td><b>ELEVATED</b></td><td>连续 5 天中 4 天电压偏低</td><td>触发 Code-1003 警报</td></tr>
+      <tr><td><b>HIGH</b></td><td>单次 &lt; 2.1 V</td><td>停用无线 ZIP，仅有线遥测可用于程控仪查询；约 14 天后进入 LATITUDE NXT 未监测名单</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>Code-1003</b> 是与多种电压异常相关的<b>通用警报</b>，并非高阻抗专用（也用于氢致电池提前耗竭）。选择它是为了让 Model 3120 ZOOM 与 LATITUDE NXT 无需额外更新即可显示。</div>
+</div>
+
+<div class="card">
+  <h3>SMR6 纠正了 SMR5 的哪些非预期行为</h3>
+  <table>
+    <thead><tr><th>SMR5 的非预期行为</th><th>SMR6 的处理</th></tr></thead>
+    <tbody>
+      <tr><td>未完全停用无线 ZIP：高阻抗设备仍会 ZIP 唤醒，可能在环境中诱发安全模式，故要求高风险患者一周后回院</td><td>高阻抗时设计上完全停用无线 ZIP，阻止环境中的安全模式，<b>不推荐一周后回院</b></td></tr>
+      <tr><td>磁铁假阳性：测试中检测到磁铁即误判高阻抗并停用 ZIP（约 200 名患者，单独信函处理）</td><td>纠正该误判；重新启用 ZIP 发生在程控仪查询升级到 SMR6 时，恢复远程监测还需更换通信器</td></tr>
+      <tr><td>冻结的电池状态：电池阻抗测试与遥测后电池恢复过程时序交互，使开路测量暂停、电池状态与剩余寿命数据冻结（约 13 例）</td><td>纠正并预防；仅对接近 ERI/取出的设备构成风险</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13px;color:var(--sub)">未接收 SMR5 的设备可直接升级到 SMR6，但 Model 3300 程控仪必须先升级到 <b>Enhanced Connectivity</b>。SMR6 只能安装在 Model 3300 上，不能安装在 Model 3120 ZOOM 上。</p>
+</div>
+
+<div class="card">
+  <h3>代价：ZIP 过早停用</h3>
+  <div class="split">
+    <div class="box bad"><b class="risk">阻断危害</b><p style="font-size:13px;margin:4px 0 0">安装前通过电池阻抗测试停用无线 ZIP，可阻断环境中的安全模式。</p></div>
+    <div class="box bad"><b class="risk">带来代价</b><p style="font-size:13px;margin:4px 0 0">测试特异性不足，部分本不会进入安全模式的设备也被停用 ZIP，导致寿命缩短。</p></div>
+  </div>
+  <div class="note">ZIP 停用后不应继续使用至 ERI：电池阻抗会继续推进，有线遥测最终仍可能诱发安全模式。从 ZIP 遥测停用到可能进入安全模式，工程分析显示约有 <b>2 个月窗口</b>。</div>
+</div>
+
+<h2><span class="no">03</span>代价有多大：三种寿命口径与建议人群</h2>
+
+<div class="card">
+  <h3>寿命影响必须说清口径</h3>
+  <figure class="fig" style="border:none;padding:0;margin:6px 0">
+    <svg viewBox="0 0 820 150" width="820" role="img" aria-label="7.6%的设备经历平均11%寿命缩短，92.4%不受影响，综合加权整体缩短1%">
+      <rect width="820" height="150" fill="#fff"/>
+      <text x="12" y="22" font-family="Arial" font-size="13" font-weight="bold" fill="#1E2761">CRT-P / DR-EL 寿命影响分层</text>
+      <rect x="20" y="40" width="170" height="56" rx="8" fill="#FDF0EE" stroke="#C0392B"/>
+      <text x="105" y="64" font-family="Arial" font-size="20" font-weight="bold" text-anchor="middle" fill="#C0392B">7.6%</text>
+      <text x="105" y="85" font-family="Arial" font-size="11.5" text-anchor="middle" fill="#1B2440">经历寿命缩短</text>
+      <path d="M195 68 L235 68" stroke="#2E4A8F" stroke-width="2" marker-end="url(#ar2)"/>
+      <rect x="240" y="40" width="170" height="56" rx="8" fill="#FDF0EE" stroke="#C0392B"/>
+      <text x="325" y="64" font-family="Arial" font-size="20" font-weight="bold" text-anchor="middle" fill="#C0392B">平均 11%</text>
+      <text x="325" y="85" font-family="Arial" font-size="11.5" text-anchor="middle" fill="#1B2440">寿命缩短幅度</text>
+      <rect x="440" y="40" width="170" height="56" rx="8" fill="#EAF6F3" stroke="#0E7C72"/>
+      <text x="525" y="64" font-family="Arial" font-size="20" font-weight="bold" text-anchor="middle" fill="#0E7C72">92.4%</text>
+      <text x="525" y="85" font-family="Arial" font-size="11.5" text-anchor="middle" fill="#1B2440">不受影响</text>
+      <rect x="640" y="40" width="160" height="56" rx="8" fill="#EEF2F9" stroke="#2E4A8F"/>
+      <text x="720" y="64" font-family="Arial" font-size="20" font-weight="bold" text-anchor="middle" fill="#1E2761">整体 1%</text>
+      <text x="720" y="85" font-family="Arial" font-size="11.5" text-anchor="middle" fill="#1B2440">综合加权</text>
+      <text x="410" y="126" font-family="Arial" font-size="12" text-anchor="middle" fill="#5B6680">标准寿命设备（SR-SL、DR-SL）表现符合寿命预期，建议人群边界不变</text>
+      <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2E4A8F"/></marker></defs>
+    </svg>
+  </figure>
+  <p style="font-size:13px;color:var(--sub)">截至 2026 年 3 月，全球约 1,610,000 台植入、美国约 488,000 台植入纳入警示人群。</p>
+</div>
+
+<div class="card">
+  <h3>建议人群的双层划分</h3>
+  <table>
+    <thead><tr><th>人群</th><th>是否纳入</th><th>理由</th></tr></thead>
+    <tbody>
+      <tr><td><b>全部 CRT-P 与 DR-EL</b></td><td class="risk"><b>纳入</b></td><td>因寿命风险——ZIP 停用导致提前更换超出预期</td></tr>
+      <tr><td><b>SR-SL / DR-SL 中 UBD ≤ 2025-06-30</b></td><td class="risk"><b>纳入</b></td><td>为纠正 SMR5 的非预期行为，但不承担 CRT-P/DR-EL 的寿命缩短风险</td></tr>
+      <tr><td>其余 SL</td><td class="ok">不纳入</td><td>SL 电池更不易发生高阻抗，且 ZIP 停用更换率未超出预期</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>两次扩大理由不同：</b>2025 年 8 月建议植入满两年及以上的设备升级 SMR5，以缓解环境安全模式的严重或危及生命的伤害；2026 年 3 月则是因 CRT-P/DR-EL 提前更换超预期而扩大人群。<b>警示一旦纳入即不可解除</b>，SMR7 不会取消既有警示。</div>
+</div>
+
+<h2><span class="no">04</span>患者怎么管：随访策略与报警处置</h2>
+
+<div class="card">
+  <h3>两条建议，分别对应两种遥测模态</h3>
+  <div class="grid2">
+    <div class="box good" style="border-radius:8px;padding:14px 16px;border:1px solid #BFE3DC;background:var(--okbg)">
+      <b class="ok">① 安装前：阻断无线风险</b>
+      <p style="font-size:13px">对存在安全模式伤害风险的患者，在<b>剩余寿命不足 4 年</b>时、安装 SMR5/6 之前到诊所，通过电池阻抗测试阻止无线 ZIP 诱发环境安全模式。</p>
+    </div>
+    <div class="box good" style="border-radius:8px;padding:14px 16px;border:1px solid #BFE3DC;background:var(--okbg)">
+      <b class="ok">② 安装后：捕获有线风险</b>
+      <p style="font-size:13px">非 LATITUDE 的起搏器依赖 CRT-P/DR-EL 患者，在 SMR6 安装后<b>剩余寿命不足 3 年</b>时改为 6 个月随访，缓解有线遥测诱发临床安全模式的风险。</p>
+    </div>
+  </div>
+  <p style="font-size:13px;color:var(--sub)">远程监测患者可继续正常随访间隔；BSC 在远程监测上的立场未变：对所有 CIED 接受者是 I 级推荐、A 级证据。</p>
+</div>
+
+<div class="card">
+  <h3>风险量化与服务三档处置</h3>
+  <ul>
+    <li>截至 2026 年 3 月，配备 SMR5/SMR6 的设备中<b>零例</b>确认的有线诱发安全模式事件。</li>
+    <li>按建议随访的 SMR6 设备，最后 4 年剩余寿命内 ZIP 停用后有线诱发安全模式的最大概率：需复苏约 <b>0.001%</b>（1/100,000），需临时起搏导线约 <b>0.006%</b>（1/16,000）。</li>
+  </ul>
+  <table>
+    <thead><tr><th>情形</th><th>技术服务处置</th></tr></thead>
+    <tbody>
+      <tr><td>阻抗升高但尚未临近 ZIP 停用阈值</td><td><b>继续监测</b>；安全模式伤害风险且未远程监测者建议 3 或 6 个月强化随访</td></tr>
+      <tr><td>阻抗接近从升高到高的过渡并随后 ZIP 停用</td><td>提供<b>更换间隔</b>（阻抗越高间隔越短，具体由技术服务部个案给出）</td></tr>
+      <tr><td><b>ZIP 已停用</b></td><td><b>更换设备</b>，避免诊所内有线诱发安全模式</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>Code-1003 事件</b>：基于 123,050 台美国 ACCOLADE 设备的 LATITUDE 数据，合计 850 例，触发时中位剩余寿命 0.5–6.5 年（表注不含随后停用 ZIP 的 23 例）。2024 年 12 月人群年龄更大，CRT-P 中位剩余寿命 2.5 年 vs 其他 CRT-P 3.5 年。</div>
+  <div class="note"><b>全程约束：</b>除非技术服务部确认高电池阻抗，否则不建议预防性更换。</div>
+</div>
+
+<h2><span class="no">05</span>远程监测中断：排查与纠正</h2>
+
+<div class="card">
+  <h3>ZIP 停用后的三层表现</h3>
+  <table>
+    <thead><tr><th>端</th><th>表现</th></tr></thead>
+    <tbody>
+      <tr><td>LATITUDE NXT</td><td>SMR5 固件（3.10）：RMD 警报且 ERI/取出日期无效；SMR6 固件（3.24）：约 14 天后患者进入未监测页面</td></tr>
+      <tr><td>LATITUDE 通信器</td><td>不再能查询起搏器读取患者数据</td></tr>
+      <tr><td>MyLATITUDE 应用</td><td>黄色提示条提示通信器可能工作异常</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13px">平台<b class="risk">不设专门的 ZIP 停用警报</b>——禁用本身正是设计目的。</p>
+  <div class="split">
+    <div class="box"><b>通信器到服务器连接完整</b><p style="font-size:13px;margin:4px 0 0">网站显示「未找到植入式器械」，不会有提示 ZIP 被停用的信息。</p></div>
+    <div class="box"><b>通信器无法连接服务器</b><p style="font-size:13px;margin:4px 0 0">通信器显示黄色「联系医生」图标，网站显示「通信器未连接」；连接解决后更新为「未找到植入式器械」。</p></div>
+  </div>
+  <div class="note"><b>排查顺序：</b>患者出现在未监测页面时，先让患者联系 RhythmCARE 排查连接；若未能解决，再转诊诊所做院内器械检查。<span style="color:var(--risk)">中国无 LATITUDE 平台，此部分为原文平台表现说明。</span></div>
+</div>
+
+<div class="card">
+  <h3>磁铁假阳性：必须两步依次完成</h3>
+  <div class="flow">
+    <div class="step"><b>① 升级固件</b>程控仪查询升级至 SMR6，重新启用无线 ZIP</div><div class="sep">→</div>
+    <div class="step"><b>② 更换通信器</b>换为另一台分配的通信器，恢复远程监测</div>
+  </div>
+  <p style="font-size:13px;color:var(--sub)">该行为影响约 200 名患者与少数诊所，以单独信函而非产品警示处理。</p>
+</div>
+
+<h2><span class="no">06</span>现场行动与沟通</h2>
+
+<div class="card">
+  <h3>时间线（2026 年 3 月）</h3>
+  <div class="flow">
+    <div class="step"><b>3/18 晚</b>对 -X09 的 CRT-P/DR-EL 发出 QN/停止发货</div><div class="sep">→</div>
+    <div class="step"><b>3/19 上午</b>Model 3869 v2.05 软件发布，现场行动开始</div><div class="sep">→</div>
+    <div class="step"><b>同日</b>查询工具更新、产品警示、2026 PPR 第一版发布</div>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <h3>QN 的性质</h3>
+    <p style="font-size:13px">本次 QN 是<b class="risk">停止发货</b>（停止发货），<b>不是召回移除</b>。目的是过渡到含包装插页的 -X11 配置，插页说明 CRT-P/DR-EL 可能存在寿命缩短。</p>
+    <p style="font-size:13px">含插页的设备可通过部件号末三位（dash 号）识别：<b>-X09 不含插页，-X11 含插页</b>。</p>
+  </div>
+  <div class="card">
+    <h3>库存处置</h3>
+    <p style="font-size:13px">SRAI 与医院库存<b>不退回、可继续使用</b>，可转移给自己的或其他团队成员的 SRAI，疑问联系库存分析师。</p>
+    <p style="font-size:13px">在植入现场<b class="risk">必须告知</b>植入者 ZIP 停用导致寿命缩短的潜在风险，直到现有库存消耗完毕。SR-SL 与 DR-SL 不在扩大范围内，可用于调换。</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>销售专业人员的四项行动</h3>
+  <ol>
+    <li>学习本次现场行动的相关培训材料。</li>
+    <li>制定本地沟通计划，通知辖区内所有客户，鼓励完成并回传确认回执给 BSC。</li>
+    <li>及时升级程控仪，或敦促客户在 <b>2026 年 6 月 19 日</b>截止日期前充分提前完成升级。</li>
+    <li>按投诉处理流程，及时向 BSC 技术服务部报告所有电池阻抗测试警报与更换事件。</li>
+  </ol>
+  <div class="note"><b>确认回执不可省：</b>物流签收只能证明信函到达地址，无法得知是否被预期接收人阅读；确认回执才能证明本人收到。没有计划直接面向患者的沟通，另有一封患者信可供医生分发。不得在社交媒体上讨论这些话题。</div>
+</div>
+
+<div class="card">
+  <h3>异议处理要点</h3>
+  <ul>
+    <li><b>算法改进信心来源：</b>截至 2026 年 2 月，LATITUDE 中最多 20 万台设备升级到 SMR5，并有最多 6 个月的体内系统数据用于指导算法改进。</li>
+    <li><b>为什么继续销售 CRT-P/DR-EL：</b>BSC 对这些设备的安全有信心；尽管 ZIP 停用可能缩短寿命，该家族拥有最大电池容量，预计比其他公司器械寿命更长（Defaye P, Boveda S, CIED Longevity, Sep 2025）。</li>
+    <li><b>SMR7：</b>预计 2027 年上半年提交监管机构、下半年在美国与 CE 标志国家获批；不能取消既有警示。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>程控仪与固件对照</h3>
+  <table>
+    <thead><tr><th>软件版本</th><th>Model 3869</th><th>器械补丁</th><th>要点</th></tr></thead>
+    <tbody>
+      <tr><td>SMR6</td><td>v2.05</td><td>3.24</td><td>完全停用无线 ZIP；仅 Model 3300 可安装（需先升 Enhanced Connectivity）</td></tr>
+      <tr><td>SMR5</td><td>v2.04</td><td>3.10</td><td>首次引入电池阻抗测试；三项非预期行为</td></tr>
+      <tr><td>SMR4</td><td>v2.02 / v2.03</td><td>2.01</td><td>新增 Code-1003 检测氢致加速耗竭</td></tr>
+      <tr><td>SMR3</td><td>v1.05</td><td>1.10</td><td>新增 SAM 处理 MV 传感器过感知</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13px;color:var(--sub)">环境温度会影响测量：低于室温时测试可能导致 ZIP 被误禁用。未植入器械不应出现 Code-1003；若出现，按标签不植入并联系技术服务。</p>
+</div>
+
+<footer>
+  <b>来源：</b>20260319_AccoladeHiBatt_FAQ_SMR6postSMR5-CN_中文翻译.docx（ACCOLADE SMR6 Launch and CRT-P/DR-EL Expansion FAQ – CN）。<br>
+  <b>口径：</b>本页为内部阅读版，仅整理 FAQ 中的事实、判断与处置口径；个体化更换间隔由技术服务部给出。
+</footer>
+
+</div>
+</body>
+</html>
