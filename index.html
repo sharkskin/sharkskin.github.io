@@ -78,42 +78,16 @@
     color:var(--ink-3);text-transform:uppercase;
   }
   .ix-trace-head .ix-live{display:flex;align-items:center;gap:8px;color:var(--trace)}
-  .ix-live i{width:6px;height:6px;border-radius:50%;background:var(--trace);display:block}
+  .ix-live i{width:6px;height:6px;border-radius:50%;background:var(--trace);display:block;animation:ix-blink 1.8s ease-in-out infinite}
+  @keyframes ix-blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.78)}}
   .ix-ecg{display:block;width:100%;height:auto}
-  .ix-beat{
-    fill:none;stroke:var(--trace);stroke-width:1.9;
-    stroke-linecap:round;stroke-linejoin:round;
-    /* 基础态=完整可见；动画只作入场描线，禁用动画/时序异常也不会留空白 */
-    stroke-dasharray:400;stroke-dashoffset:0;
-    animation:ix-draw 1.4s cubic-bezier(.32,.72,.35,1) backwards;
-  }
-  .ix-beat:nth-of-type(2){animation-delay:.12s}
-  .ix-beat:nth-of-type(3){animation-delay:.24s}
-  .ix-beat:nth-of-type(4){animation-delay:.36s}
-  .ix-beat:nth-of-type(5){animation-delay:.48s}
-  .ix-beat:nth-of-type(6){animation-delay:.6s}
-  .ix-beat:nth-of-type(7){animation-delay:.72s}
-  @keyframes ix-draw{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
-  .ix-spike .ix-dot{fill:var(--sheet);stroke:var(--trace);stroke-width:1.8;transition:fill .22s ease,r .22s ease}
-  .ix-spike .ix-halo{fill:none;stroke:var(--trace);stroke-width:1.2;opacity:0;transform-origin:center;transition:opacity .3s ease}
-  .ix-spike.is-lit .ix-dot{fill:var(--trace);r:4.6}
-  .ix-spike.is-lit .ix-halo{opacity:.5;animation:ix-pulse 1.1s ease-out}
-  @keyframes ix-pulse{from{transform:scale(.55);opacity:.65}to{transform:scale(2.1);opacity:0}}
-  .ix-ticks{
-    display:grid;grid-template-columns:repeat(8,minmax(0,1fr));
-    border-top:1px solid var(--rule);background:rgba(251,252,252,.82);
-  }
-  .ix-tick{
-    padding:10px 4px 12px;text-align:center;min-width:0;overflow-wrap:anywhere;
-    font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;
-    color:var(--ink-3);transition:color .22s ease,background .22s ease;
-  }
-  .ix-tick + .ix-tick{border-left:1px solid var(--rule)}
-  .ix-tick.is-lit{color:var(--trace);background:var(--trace-soft);font-weight:600}
-  .ix-trace-note{
-    padding:9px 18px;border-top:1px solid var(--rule);
-    font-size:11.5px;color:var(--ink-3);background:rgba(251,252,252,.82);
-  }
+  /* 心电图：纯装饰。底图整条淡显，扫描带自左向右循环刷新出高亮段。 */
+  .ix-beat{fill:none;stroke:var(--trace);stroke-linecap:round;stroke-linejoin:round}
+  .ix-ecg-base{stroke-width:1.9;opacity:.3}
+  .ix-ecg-hot{stroke-width:2.5}
+  /* 扫描带：7s 从左到右循环，扫到右端回到起点 */
+  .ix-scan-band{animation:ix-sweep 7s linear infinite}
+  @keyframes ix-sweep{from{transform:translateX(0)}to{transform:translateX(1800px)}}
 
   /* ── 工具栏：检索 + 分类 ────────────────────────── */
   .ix-toolbar{
@@ -210,12 +184,13 @@
     .ix-search{max-width:none;flex-basis:auto;width:100%}
     .ix-chips{min-width:0;width:100%}
     .ix-chip{flex:0 1 auto}
-    .ix-tick{font-size:9px;letter-spacing:0;padding:8px 2px 10px}
-    .ix-trace-note{font-size:11px}
   }
   @media(prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-    .ix-beat{stroke-dashoffset:0}
+    /* 减速偏好下不做扫描，直接完整显示底图 */
+    .ix-ecg-hot{display:none}
+    .ix-ecg-base{opacity:.85}
+    .ix-live i{animation:none}
   }
 </style>
 </head>
@@ -224,51 +199,46 @@
 
   <div class="ix-topbar">
     <div><b>CIED</b> &nbsp;/&nbsp; 资料索引</div>
-    <div class="ix-right"><span>08 份资料</span><span>内部使用</span></div>
+    <div class="ix-right"><span>09 份资料</span><span>内部使用</span></div>
   </div>
 
   <header class="ix-hero">
     <p class="ix-kicker">Cardiac Implantable Electronic Devices · Data Archive</p>
     <h1>心脏植入式电子器械<br>数据看板</h1>
-    <p class="ix-lede">8 份资料，按临床研究、市场价格、系统学习与现场行动归类。检索或按类别筛选后打开对应内容。</p>
+    <p class="ix-lede">9 份资料，按临床研究、市场价格、系统学习与现场行动归类。检索或按类别筛选后打开对应内容。</p>
   </header>
 
-  <!-- 标志性元素：8 个心动周期 = 8 份资料，卡片 hover 时对应 R 波点亮 -->
-  <section class="ix-trace" aria-label="资料索引节律示意图">
+  <!-- 装饰性心电节律：扫描带自左向右循环刷新，与下方资料数量、顺序无关 -->
+  <section class="ix-trace" aria-label="心电节律装饰动画">
     <div class="ix-trace-head">
       <span>Lead II &nbsp;·&nbsp; 25 mm/s &nbsp;·&nbsp; 10 mm/mV</span>
-      <span class="ix-live"><i></i>8 条记录</span>
+      <span class="ix-live"><i></i>连续描记</span>
     </div>
-    <svg class="ix-ecg" viewBox="0 0 1600 120" role="img" aria-label="八个心动周期的心电图节律描记，分别对应八份资料">
-      <!-- 单周期：等电位 → P 波 → PR 段 → QRS 波群 → ST 段 → T 波 -->
-      <path class="ix-beat" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
-      <path class="ix-beat" transform="translate(200,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
-      <path class="ix-beat" transform="translate(400,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
-      <path class="ix-beat" transform="translate(600,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
-      <path class="ix-beat" transform="translate(800,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
-      <path class="ix-beat" transform="translate(1000,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
-      <path class="ix-beat" transform="translate(1200,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
-      <path class="ix-beat" transform="translate(1400,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
-      <g class="ix-spike"><circle class="ix-halo" cx="96"  cy="26" r="9"/><circle class="ix-dot" cx="96"  cy="26" r="3.6"/></g>
-      <g class="ix-spike"><circle class="ix-halo" cx="296" cy="26" r="9"/><circle class="ix-dot" cx="296" cy="26" r="3.6"/></g>
-      <g class="ix-spike"><circle class="ix-halo" cx="496" cy="26" r="9"/><circle class="ix-dot" cx="496" cy="26" r="3.6"/></g>
-      <g class="ix-spike"><circle class="ix-halo" cx="696" cy="26" r="9"/><circle class="ix-dot" cx="696" cy="26" r="3.6"/></g>
-      <g class="ix-spike"><circle class="ix-halo" cx="896" cy="26" r="9"/><circle class="ix-dot" cx="896" cy="26" r="3.6"/></g>
-      <g class="ix-spike"><circle class="ix-halo" cx="1096" cy="26" r="9"/><circle class="ix-dot" cx="1096" cy="26" r="3.6"/></g>
-      <g class="ix-spike"><circle class="ix-halo" cx="1296" cy="26" r="9"/><circle class="ix-dot" cx="1296" cy="26" r="3.6"/></g>
-      <g class="ix-spike"><circle class="ix-halo" cx="1496" cy="26" r="9"/><circle class="ix-dot" cx="1496" cy="26" r="3.6"/></g>
+    <svg class="ix-ecg" viewBox="0 0 1800 120" role="img" aria-label="持续自左向右扫描刷新的心电节律示意图，仅作装饰">
+      <defs>
+        <g id="ixWave">
+          <path d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
+          <path transform="translate(200,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
+          <path transform="translate(400,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
+          <path transform="translate(600,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
+          <path transform="translate(800,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
+          <path transform="translate(1000,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
+          <path transform="translate(1200,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
+          <path transform="translate(1400,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
+          <path transform="translate(1600,0)" d="M0,70 L28,70 Q40,54 52,70 L82,70 L88,74 L96,26 L104,84 L110,70 L132,70 Q152,44 172,70 L200,70"/>
+        </g>
+        <linearGradient id="ixScanGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0"  stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".35" stop-color="#fff" stop-opacity="1"/>
+          <stop offset="1"  stop-color="#fff" stop-opacity="1"/>
+        </linearGradient>
+        <mask id="ixScanMask" maskUnits="userSpaceOnUse" x="-40" y="0" width="1880" height="120">
+          <rect class="ix-scan-band" x="0" y="0" width="320" height="120" fill="url(#ixScanGrad)"/>
+        </mask>
+      </defs>
+      <use href="#ixWave" class="ix-beat ix-ecg-base"/>
+      <use href="#ixWave" class="ix-beat ix-ecg-hot" mask="url(#ixScanMask)"/>
     </svg>
-    <div class="ix-ticks">
-      <div class="ix-tick">指标对比</div>
-      <div class="ix-tick">价格分布</div>
-      <div class="ix-tick">系统学习</div>
-      <div class="ix-tick">现场 FAQ</div>
-      <div class="ix-tick">LBBP RCT</div>
-      <div class="ix-tick">螺旋自回退</div>
-      <div class="ix-tick">植入预测</div>
-      <div class="ix-tick">EV 考试</div>
-    </div>
-    <div class="ix-trace-note">节律为示意描记，每个 R 波对应下方一份资料；指向条目可定位。</div>
   </section>
 
   <div class="ix-toolbar">
@@ -278,19 +248,19 @@
       <kbd>/</kbd>
     </div>
     <div class="ix-chips" role="group" aria-label="按类别筛选">
-      <button class="ix-chip is-on" data-cat="all" aria-pressed="true">全部 <span>8</span></button>
+      <button class="ix-chip is-on" data-cat="all" aria-pressed="true">全部 <span>9</span></button>
       <button class="ix-chip" data-cat="clinical" aria-pressed="false">临床研究 <span>3</span></button>
       <button class="ix-chip" data-cat="market" aria-pressed="false">市场价格 <span>1</span></button>
-      <button class="ix-chip" data-cat="learning" aria-pressed="false">系统学习 <span>3</span></button>
+      <button class="ix-chip" data-cat="learning" aria-pressed="false">系统学习 <span>4</span></button>
       <button class="ix-chip" data-cat="field" aria-pressed="false">现场行动 <span>1</span></button>
     </div>
   </div>
 
-  <p class="ix-result">显示 <b id="ix-count">8</b> / 8 份资料</p>
+  <p class="ix-result">显示 <b id="ix-count">9</b> / 9 份资料</p>
 
   <main class="ix-grid" id="ix-grid">
     <a class="ix-entry" href="atp2.html" target="_blank" rel="noopener"
-       data-cat="clinical" data-peak="0"
+       data-cat="clinical"
        data-search="ATP 三项核心指标 对比 图表 数据卡片 MADIT-RIT 器械 交互 Chart.js">
       <p class="ix-cat">临床研究 / Clinical</p>
       <h2>ATP 三项核心指标对比</h2>
@@ -299,7 +269,7 @@
     </a>
 
     <a class="ix-entry" href="LBBP%E6%88%BF%E5%AE%A4%E9%98%BB%E6%BB%9E%E4%B8%A4RCT%E5%AF%B9%E6%AF%94%E5%88%86%E6%9E%90.html" target="_blank" rel="noopener"
-       data-cat="clinical" data-peak="4"
+       data-cat="clinical"
        data-search="LBBP 左束支起搏 AVB 房室阻滞 LEAP-Block OptimPacing RCT JAMA NEJM 随机对照 森林图 资助披露">
       <p class="ix-cat">临床研究 / Clinical</p>
       <h2>LBBP vs RVP：两项 RCT 对比</h2>
@@ -308,7 +278,7 @@
     </a>
 
     <a class="ix-entry" href="price.html" target="_blank" rel="noopener"
-       data-cat="market" data-peak="1"
+       data-cat="market"
        data-search="浙江 带量采购 价格分布 厂商 波科 BSC 美敦力 雅培 百多力 起搏器 ICD CRTD 品类 ECharts 交互">
       <p class="ix-cat">市场价格 / Market</p>
       <h2>浙江带量采购 · 价格分布</h2>
@@ -317,7 +287,7 @@
     </a>
 
     <a class="ix-entry" href="lcp_learning.html" target="_blank" rel="noopener"
-       data-cat="learning" data-peak="2"
+       data-cat="learning"
        data-search="双腔无导线起搏器 AVEIR DR 通信丢失 交界性心律 机制 术语 病例 处理流程 自检题库 系统学习">
       <p class="ix-cat">系统学习 / Learning</p>
       <h2>双腔无导线起搏器通信丢失</h2>
@@ -326,7 +296,7 @@
     </a>
 
     <a class="ix-entry" href="accolade-smr6-faq-overview.html" target="_blank" rel="noopener"
-       data-cat="field" data-peak="3"
+       data-cat="field"
        data-search="ACCOLADE SMR6 软件更新 现场行动 FAQ 安全模式 电池阻抗测试 ZIP 停用 Code-1003 寿命缩短 CRT-P DR-EL 波科 BSC">
       <p class="ix-cat">现场行动 / Field Action</p>
       <h2>ACCOLADE SMR6 现场行动 FAQ</h2>
@@ -335,7 +305,7 @@
     </a>
 
     <a class="ix-entry" href="INGEVITY%2B%E8%9E%BA%E6%97%8B%E8%87%AA%E5%9B%9E%E9%80%80_%E9%98%85%E8%AF%BB%E7%89%88.html" target="_blank" rel="noopener"
-       data-cat="learning" data-peak="5"
+       data-cat="learning"
        data-search="INGEVITY+ 螺旋自回退 auto-retraction 主动固定导线 远端密封 扭矩 sweet-tipping 诱因 防范措施 IFU 医生沟通">
       <p class="ix-cat">系统学习 / Learning</p>
       <h2>INGEVITY+ 螺旋自回退</h2>
@@ -344,7 +314,7 @@
     </a>
 
     <a class="ix-entry" href="recall.html" target="_blank" rel="noopener"
-       data-cat="clinical" data-peak="6"
+       data-cat="clinical"
        data-search="起搏器 植入统计 风险预测 2027 2031 EL 大电池 累计满5年 7.6% 内阻升高 波科 数据分析">
       <p class="ix-cat">临床研究 / Clinical</p>
       <h2>起搏器植入统计与风险预测</h2>
@@ -353,12 +323,21 @@
     </a>
 
     <a class="ix-entry" href="evb.html" target="_blank" rel="noopener"
-       data-cat="learning" data-peak="7"
+       data-cat="learning"
        data-search="EV Blunting 利剑出鞘 考试结果 可视化 161 学员 南北中国 大区 得分 及格率 答题时长">
       <p class="ix-cat">系统学习 / Learning</p>
       <h2>EV Blunting 2026 考试结果</h2>
       <p class="ix-desc">161 名学员考试结果可视化：南北对比、大区排行、题型得分与答题时长。</p>
       <div class="ix-foot"><span class="ix-meta">161 名学员 · 多维对比<br>数据分析报告</span><span class="ix-go">打开 ↗</span></div>
+    </a>
+
+    <a class="ix-entry" href="SmartWinnr%E4%BA%94%E5%B9%B4%E4%B8%AA%E4%BA%BA%E6%83%85%E5%86%B5%E7%BB%9F%E8%AE%A1%E6%8A%A5%E5%91%8A_2022-2026.html" target="_blank" rel="noopener"
+       data-cat="learning"
+       data-search="SmartWinnr 参与度 成绩 答题时长 答题时间 速度 每题秒数 五年 2022 2026 在职人员 169 参与率 加权均分 满分 进步 退步 区域 个人明细 培训 考核">
+      <p class="ix-cat">系统学习 / Learning</p>
+      <h2>SmartWinnr 五年参与与成绩</h2>
+      <p class="ix-desc">只统计 2026 年 11 月在职的 169 人：五年参与率、均分、个人进步与退步、答题速度（每题秒数）与全员明细。</p>
+      <div class="ix-foot"><span class="ix-meta">169 人 · 5 年 59 期 · 5,862 次计时<br>数据分析报告</span><span class="ix-go">打开 ↗</span></div>
     </a>
   </main>
 
@@ -375,8 +354,6 @@
   var q     = document.getElementById('ix-q');
   var chips = [].slice.call(document.querySelectorAll('.ix-chip'));
   var cards = [].slice.call(document.querySelectorAll('.ix-entry'));
-  var spikes= [].slice.call(document.querySelectorAll('.ix-spike'));
-  var ticks = [].slice.call(document.querySelectorAll('.ix-tick'));
   var empty = document.getElementById('ix-empty');
   var grid  = document.getElementById('ix-grid');
   var count = document.getElementById('ix-count');
@@ -395,10 +372,6 @@
     grid.hidden  = n === 0;
     count.textContent = n;
   }
-  function light(i,on){
-    if(spikes[i]) spikes[i].classList.toggle('is-lit',on);
-    if(ticks[i])  ticks[i].classList.toggle('is-lit',on);
-  }
   function reset(){
     q.value=''; cat='all';
     chips.forEach(function(x,k){
@@ -415,11 +388,6 @@
       b.classList.add('is-on'); b.setAttribute('aria-pressed','true');
       cat = b.getAttribute('data-cat'); apply();
     });
-  });
-  cards.forEach(function(c){
-    var i = Number(c.getAttribute('data-peak'));
-    ['mouseenter','focus'].forEach(function(e){ c.addEventListener(e,function(){ light(i,true); }); });
-    ['mouseleave','blur'].forEach(function(e){ c.addEventListener(e,function(){ light(i,false); }); });
   });
   document.addEventListener('keydown',function(e){
     var t = e.target.tagName;
