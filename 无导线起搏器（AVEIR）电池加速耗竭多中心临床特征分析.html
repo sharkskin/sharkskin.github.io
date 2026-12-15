@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>无导线起搏器电池加速耗竭：多中心病例系列与取出更换策略</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 FontAwesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入 Google Fonts: Noto Sans SC & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        alert: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自定义微妙背景纹理与平滑过渡 */
+        body {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
+            background-size: 20px 20px;
+        }
+        .card-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+        }
+        /* 自定义进度条动画 */
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(244, 63, 94, 0.4); }
+            50% { border-color: rgba(244, 63, 94, 0.9); }
+        }
+        .alert-pulse {
+            animation: pulse-border 2.5s infinite;
+        }
+    </style>
+<style id="pw-gate-css">
+/* PW_GATE_V1 */
+html.pw-locked, body.pw-locked{overflow:hidden !important}
+#pw-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#16293F 0%,#1E2761 52%,#2E4A8F 100%);
+  font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;padding:24px}
+#pw-gate .pw-card{width:min(420px,100%);background:#fff;border-radius:14px;padding:34px 32px 28px;
+  box-shadow:0 24px 70px rgba(0,0,0,.32);text-align:center}
+#pw-gate .pw-kicker{font-size:11px;letter-spacing:2.4px;color:#8A94A8;font-weight:700}
+#pw-gate h2{font-size:20px;color:#1E2761;margin:12px 0 6px}
+#pw-gate .pw-desc{font-size:13px;color:#5B6680;margin:0 0 20px;line-height:1.6}
+#pw-gate .pw-input{width:100%;height:44px;border:1px solid #D7DFEC;border-radius:8px;padding:0 14px;
+  font-size:15px;box-sizing:border-box;outline:none;text-align:center;letter-spacing:.5px;color:#1B2440}
+#pw-gate .pw-input:focus{border-color:#2E4A8F;box-shadow:0 0 0 3px rgba(46,74,143,.12)}
+#pw-gate .pw-btn{margin-top:12px;width:100%;height:44px;border:0;border-radius:8px;background:#1E2761;
+  color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+#pw-gate .pw-btn:hover{background:#2E4A8F}
+#pw-gate .pw-err{min-height:18px;margin-top:9px;font-size:12.5px;color:#C0392B}
+#pw-gate .pw-shake{animation:pw-shake .35s ease}
+@keyframes pw-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+</style>
+
+</head>
+<body class="text-slate-800 antialiased selection:bg-medical-500 selection:text-white pb-12">
+
+    <!-- 顶部学术期刊横幅 & 标题区 -->
+    <header class="bg-gradient-to-r from-slate-900 via-medical-900 to-slate-900 text-white shadow-xl border-b-4 border-alert-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex items-center space-x-2">
+                    <span class="bg-alert-600 text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                        PACE 2026 · 临床电生理前沿
+                    </span>
+                    <span class="bg-white/10 text-medical-100 text-xs font-medium px-3 py-1 rounded-full backdrop-blur-sm">
+                        国际多中心病例系列 (UAE · USA · Italy)
+                    </span>
+                </div>
+                <span class="text-xs text-slate-300 font-mono">DOI: 10.1111/pace.70525</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-tight mb-3">
+                无导线起搏器（AVEIR）电池加速耗竭：
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-rose-300">
+                    多中心临床特征、机制分析与取出更换策略
+                </span>
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base max-w-4xl leading-relaxed">
+                <strong>核心警示：</strong>当代无导线起搏器出现意外的电池过早耗竭（RRT/EOS）时，<strong>感知、阻抗及起搏阈值等常规电学参数均可完全正常</strong>。预估电池寿命的纵向变化趋势是独立且关键的“生命体征”。
+            </p>
+        </div>
+    </header>
+
+    <!-- 主体内容容器 -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 space-y-8">
+
+        <!-- 第一部分：4大核心发现概览卡片 -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- 卡片 1 -->
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 card-hover flex flex-col justify-between">
+                <div>
+                    <div class="w-11 h-11 rounded-xl bg-rose-50 text-alert-600 flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-battery-quarter"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base mb-1">电学参数“正常假象”</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        三例患者在触发建议更换时间（RRT）或电池耗竭（EOS）时，<strong>起搏阈值（0.25–0.75V）、感知与阻抗均保持稳定满意</strong>，无法提前预警。
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-alert-600">
+                    <span>常规检测盲区</span>
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+            </div>
+
+            <!-- 卡片 2 -->
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 card-hover flex flex-col justify-between">
+                <div>
+                    <div class="w-11 h-11 rounded-xl bg-sky-50 text-medical-600 flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base mb-1">跨越心房与心室型号</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        不仅发生于心室型 <strong>AVEIR VR</strong>（2例），也见于心房型 <strong>AVEIR AR</strong>（1例），且与起搏比例高低（25% 至 >99%）无必然关联。
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-medical-600">
+                    <span>多适应症均可能发生</span>
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+            </div>
+
+            <!-- 卡片 3 -->
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 card-hover flex flex-col justify-between">
+                <div>
+                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base mb-1">内部混合电路异常</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        厂商对阿联酋及美国取出设备的工程学分析均证实为过早耗竭，指向<strong>内部电路组件金属异常（漏电流升高）或混合电路（Hybrid）异常</strong>。
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-amber-600">
+                    <span>厂家拆解分析证实</span>
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                </div>
+            </div>
+
+            <!-- 卡片 4 -->
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 card-hover flex flex-col justify-between">
+                <div>
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base mb-1">双路径安全取出与更换</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        慢性期取出均获成功且无急性并发症：包括<strong>常规股静脉路径</strong>，以及股静脉严重纤维化受阻后的<strong>右颈内静脉补救路径</strong>。
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-emerald-600">
+                    <span>100% 手术技术成功</span>
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第二部分：三例国际病例全景对比 (Table 1 & Table 2 整合可视化) -->
+        <section class="bg-white rounded-3xl shadow-lg border border-slate-200/80 overflow-hidden">
+            <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center space-x-2.5">
+                    <i class="fa-solid fa-globe text-sky-400 text-lg"></i>
+                    <h2 class="text-lg sm:text-xl font-bold">三例国际多中心病例特征与手术策略全景对比</h2>
+                </div>
+                <span class="text-xs text-slate-400">数据来源：Al Qassimi医院(阿联酋) · Baptist Health(美国) · Vito Fazzi医院(意大利)</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+                
+                <!-- 病例 1：阿联酋 (UAE) -->
+                <div class="p-6 flex flex-col justify-between bg-gradient-to-b from-white to-slate-50/60">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+                                🇦🇪 病例 1 · 阿联酋 (UAE)
+                            </span>
+                            <span class="text-xs font-mono font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded">AVEIR VR (LSP112V)</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-1">76岁女性 · 渐进式寿命断崖下跌</h3>
+                        <p class="text-xs text-slate-500 mb-4">
+                            <strong>基础病史：</strong>永久性房颤伴慢心室率、CKD、糖尿病、重度肥胖、HFpEF、TAVI术后。
+                        </p>
+
+                        <!-- 衰减模式标签 -->
+                        <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 mb-4">
+                            <div class="text-xs font-bold text-alert-700 mb-1 flex items-center justify-between">
+                                <span><i class="fa-solid fa-arrow-trend-down mr-1"></i> 渐进式衰减轨迹 (29个月达RRT)</span>
+                                <span class="bg-alert-600 text-white px-1.5 py-0.5 rounded text-[10px]">RRT 电压 2.6V</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs font-bold text-slate-700 mt-2 bg-white p-2 rounded-lg shadow-xs">
+                                <span class="text-emerald-600">12.2年</span>
+                                <i class="fa-solid fa-arrow-right text-slate-400 text-[10px]"></i>
+                                <span class="text-amber-600">5.2年</span>
+                                <i class="fa-solid fa-arrow-right text-slate-400 text-[10px]"></i>
+                                <span class="text-orange-600">2.3年</span>
+                                <i class="fa-solid fa-arrow-right text-slate-400 text-[10px]"></i>
+                                <span class="text-alert-600">RRT</span>
+                            </div>
+                        </div>
+
+                        <!-- 耗竭时电学参数 -->
+                        <div class="mb-4">
+                            <div class="text-xs font-bold text-slate-700 mb-1.5">RRT 触发时常规电学参数（完全正常）：</div>
+                            <div class="grid grid-cols-3 gap-2 text-center">
+                                <div class="bg-slate-100 rounded-lg p-2">
+                                    <div class="text-[10px] text-slate-500">起搏阈值</div>
+                                    <div class="text-xs font-bold text-slate-800">0.25V@0.5ms</div>
+                                </div>
+                                <div class="bg-slate-100 rounded-lg p-2">
+                                    <div class="text-[10px] text-slate-500">R波感知</div>
+                                    <div class="text-xs font-bold text-slate-800">14.0 mV</div>
+                                </div>
+                                <div class="bg-slate-100 rounded-lg p-2">
+                                    <div class="text-[10px] text-slate-500">阻抗/起搏比</div>
+                                    <div class="text-xs font-bold text-slate-800">550Ω / 25%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 手术策略与厂商发现 -->
+                    <div class="space-y-2.5 pt-3 border-t border-slate-200 text-xs">
+                        <div class="bg-sky-50/80 p-2.5 rounded-lg border border-sky-100">
+                            <span class="font-bold text-medical-800 block mb-0.5"><i class="fa-solid fa-user-doctor mr-1"></i> 手术与路径策略：</span>
+                            <span class="text-slate-700">股静脉因严重纤维化及血管畸形无法通过大鞘，果断改行<strong>右颈内静脉路径（22F鞘）</strong>成功旋出旧起搏器，并原位植入 <strong>Micra AV2</strong>。</span>
+                        </div>
+                        <div class="bg-amber-50/80 p-2.5 rounded-lg border border-amber-100">
+                            <span class="font-bold text-amber-800 block mb-0.5"><i class="fa-solid fa-microscope mr-1"></i> 厂商拆解结论：</span>
+                            <span class="text-slate-700">内部电路组件发现<strong>金属异常（Metallic anomaly）</strong>，导致漏电流升高。</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 病例 2：美国 (USA) -->
+                <div class="p-6 flex flex-col justify-between bg-gradient-to-b from-white to-slate-50/60">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">
+                                🇺🇸 病例 2 · 美国 (USA)
+                            </span>
+                            <span class="text-xs font-mono font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded">AVEIR AR (LSP201A)</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-1">89岁女性 · 心房起搏器突发性耗竭</h3>
+                        <p class="text-xs text-slate-500 mb-4">
+                            <strong>基础病史：</strong>IV-B期滤泡性淋巴瘤化疗后并发窦房结功能障碍（SND），房室传导正常，窦性停搏达5秒。
+                        </p>
+
+                        <!-- 衰减模式标签 -->
+                        <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 mb-4">
+                            <div class="text-xs font-bold text-alert-700 mb-1 flex items-center justify-between">
+                                <span><i class="fa-solid fa-bolt mr-1"></i> 断崖式突发性耗竭 (仅4个月达EOS)</span>
+                                <span class="bg-alert-600 text-white px-1.5 py-0.5 rounded text-[10px]">RRT后7天即EOS</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs font-bold text-slate-700 mt-2 bg-white p-2 rounded-lg shadow-xs">
+                                <span class="text-emerald-600">15.2年 (2周)</span>
+                                <i class="fa-solid fa-arrow-right text-slate-400 text-[10px]"></i>
+                                <span class="text-amber-600">RRT (3.5月)</span>
+                                <i class="fa-solid fa-arrow-right text-slate-400 text-[10px]"></i>
+                                <span class="text-alert-600">EOS (4个月)</span>
+                            </div>
+                        </div>
+
+                        <!-- 耗竭时电学参数 -->
+                        <div class="mb-4">
+                            <div class="text-xs font-bold text-slate-700 mb-1.5">早期随访及耗竭前电学参数（良好）：</div>
+                            <div class="grid grid-cols-3 gap-2 text-center">
+                                <div class="bg-slate-100 rounded-lg p-2">
+                                    <div class="text-[10px] text-slate-500">2周阈值</div>
+                                    <div class="text-xs font-bold text-slate-800">0.75V@0.2ms</div>
+                                </div>
+                                <div class="bg-slate-100 rounded-lg p-2">
+                                    <div class="text-[10px] text-slate-500">植入P波感知</div>
+                                    <div class="text-xs font-bold text-slate-800">1.1 mV</div>
+                                </div>
+                                <div class="bg-slate-100 rounded-lg p-2">
+                                    <div class="text-[10px] text-slate-500">植入阻抗</div>
+                                    <div class="text-xs font-bold text-slate-800">510 Ω</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 手术策略与厂商发现 -->
+                    <div class="space-y-2.5 pt-3 border-t border-slate-200 text-xs">
+                        <div class="bg-sky-50/80 p-2.5 rounded-lg border border-sky-100">
+                            <span class="font-bold text-medical-800 block mb-0.5"><i class="fa-solid fa-user-doctor mr-1"></i> 手术与路径策略：</span>
+                            <span class="text-slate-700">无外界重置诱因（如电复律/消融）。同台手术成功取出心房故障起搏器，并重新植入一枚新的 <strong>AVEIR AR</strong>。</span>
+                        </div>
+                        <div class="bg-amber-50/80 p-2.5 rounded-lg border border-amber-100">
+                            <span class="font-bold text-amber-800 block mb-0.5"><i class="fa-solid fa-microscope mr-1"></i> 厂商拆解结论：</span>
+                            <span class="text-slate-700">工程审查证实电压异常下降，符合<strong>混合电路（Hybrid circuitry）异常</strong>特征。</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 病例 3：意大利 (Italy) -->
+                <div class="p-6 flex flex-col justify-between bg-gradient-to-b from-white to-slate-50/60">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                                🇮🇹 病例 3 · 意大利 (Italy)
+                            </span>
+                            <span class="text-xs font-mono font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded">AVEIR VR (LSP112V)</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-1">79岁女性 · 起搏依赖患者先植后取</h3>
+                        <p class="text-xs text-slate-500 mb-4">
+                            <strong>基础病史：</strong>既往双腔起搏器囊袋感染拔除后植入AVEIR；2025年底行TAVI后并发完全性房室传导阻滞（高度依赖）。
+                        </p>
+
+                        <!-- 衰减模式标签 -->
+                        <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 mb-4">
+                            <div class="text-xs font-bold text-alert-700 mb-1 flex items-center justify-between">
+                                <span><i class="fa-solid fa-chart-line mr-1"></i> 骤降达RRT (21个月达RRT)</span>
+                                <span class="bg-alert-600 text-white px-1.5 py-0.5 rounded text-[10px]">RRT 电压 2.5V</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs font-bold text-slate-700 mt-2 bg-white p-2 rounded-lg shadow-xs">
+                                <span class="text-emerald-600">&gt;11年 (7个月)</span>
+                                <i class="fa-solid fa-arrow-right text-slate-400 text-[10px]"></i>
+                                <span class="text-amber-600">电压骤降</span>
+                                <i class="fa-solid fa-arrow-right text-slate-400 text-[10px]"></i>
+                                <span class="text-alert-600">RRT (21个月)</span>
+                            </div>
+                        </div>
+
+                        <!-- 耗竭时电学参数 -->
+                        <div class="mb-4">
+                            <div class="text-xs font-bold text-slate-700 mb-1.5">RRT 触发时常规电学参数（完全正常）：</div>
+                            <div class="grid grid-cols-3 gap-2 text-center">
+                                <div class="bg-slate-100 rounded-lg p-2">
+                                    <div class="text-[10px] text-slate-500">起搏阈值</div>
+                                    <div class="text-xs font-bold text-slate-800">0.75V@0.2ms</div>
+                                </div>
+                                <div class="bg-slate-100 rounded-lg p-2">
+                                    <div class="text-[10px] text-slate-500">R波感知</div>
+                                    <div class="text-xs font-bold text-slate-800">6.2 mV</div>
+                                </div>
+                                <div class="bg-slate-100 rounded-lg p-2">
+                                    <div class="text-[10px] text-slate-500">阻抗/起搏比</div>
+                                    <div class="text-xs font-bold text-slate-800">540Ω / >99%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 手术策略与厂商发现 -->
+                    <div class="space-y-2.5 pt-3 border-t border-slate-200 text-xs">
+                        <div class="bg-sky-50/80 p-2.5 rounded-lg border border-sky-100">
+                            <span class="font-bold text-medical-800 block mb-0.5"><i class="fa-solid fa-user-doctor mr-1"></i> “先植后取”保护策略：</span>
+                            <span class="text-slate-700">因完全起搏依赖，先经右股静脉植入 <strong>Micra AV2</strong>（恢复VDD同步），再交换大鞘多体位透视避开新设备，成功旋出旧 AVEIR（无明显纤维包裹）。</span>
+                        </div>
+                        <div class="bg-slate-100 p-2.5 rounded-lg border border-slate-200">
+                            <span class="font-bold text-slate-700 block mb-0.5"><i class="fa-solid fa-clock-rotate-left mr-1"></i> 厂商技术评估：</span>
+                            <span class="text-slate-600">技术分析已证实为过早耗竭（电池电流 2.4 μA），最终硬件拆解报告尚在等待中。</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 第三部分：电池寿命与电压衰减曲线可视化（复刻论文 Figure 1 & Figure 3 核心数据） -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- 图表 1：阿联酋病例预估寿命衰减曲线 (Figure 1) -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-200/80">
+                <div class="flex items-start justify-between mb-4">
+                    <div>
+                        <span class="text-xs font-bold text-medical-600 uppercase tracking-wider">Figure 1 数据重现 · 渐进型</span>
+                        <h3 class="text-lg font-bold text-slate-900">阿联酋病例：AVEIR VR 预估寿命断崖式下滑</h3>
+                        <p class="text-xs text-slate-500">阈值全程维持 0.25V@0.5ms，起搏比例仅 25%~26%，但寿命在29个月内归零</p>
+                    </div>
+                    <span class="bg-rose-100 text-alert-700 text-xs font-bold px-2.5 py-1 rounded-lg">29个月达 RRT</span>
+                </div>
+
+                <!-- 响应式 SVG 折线图 -->
+                <div class="w-full bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                    <svg viewBox="0 0 500 220" class="w-full h-auto overflow-visible">
+                        <!-- 背景网格线 -->
+                        <line x1="50" y1="20" x2="470" y2="20" stroke="#e2e8f0" stroke-dasharray="4"/>
+                        <line x1="50" y1="60" x2="470" y2="60" stroke="#e2e8f0" stroke-dasharray="4"/>
+                        <line x1="50" y1="100" x2="470" y2="100" stroke="#e2e8f0" stroke-dasharray="4"/>
+                        <line x1="50" y1="140" x2="470" y2="140" stroke="#e2e8f0" stroke-dasharray="4"/>
+                        <line x1="50" y1="180" x2="470" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+                        <line x1="50" y1="20" x2="50" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+
+                        <!-- Y轴标签 (预估剩余寿命: 年) -->
+                        <text x="40" y="24" text-anchor="end" class="text-[11px] fill-slate-500 font-mono">14年</text>
+                        <text x="40" y="64" text-anchor="end" class="text-[11px] fill-slate-500 font-mono">10年</text>
+                        <text x="40" y="104" text-anchor="end" class="text-[11px] fill-slate-500 font-mono">6年</text>
+                        <text x="40" y="144" text-anchor="end" class="text-[11px] fill-slate-500 font-mono">2年</text>
+                        <text x="40" y="184" text-anchor="end" class="text-[11px] fill-alert-600 font-bold font-mono">0(RRT)</text>
+
+                        <!-- 面积渐变填充 -->
+                        <defs>
+                            <linearGradient id="uaeGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#0284c7" stop-opacity="0.25"/>
+                                <stop offset="100%" stop-color="#e11d48" stop-opacity="0.05"/>
+                            </linearGradient>
+                        </defs>
+                        <polygon points="75,38 290,108 375,137 450,180 75,180" fill="url(#uaeGrad)"/>
+
+                        <!-- 折线路径: 12.2y -> 5.2y -> 2.3y -> RRT(0) -->
+                        <polyline fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"
+                                  points="75,38 290,108 375,137"/>
+                        <line x1="375" y1="137" x2="450" y2="180" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round"/>
+
+                        <!-- 数据点与标注 -->
+                        <!-- 点1: 2024-05 (12.2年) -->
+                        <circle cx="75" cy="38" r="6" fill="#0284c7" stroke="#fff" stroke-width="2"/>
+                        <rect x="45" y="10" width="62" height="20" rx="4" fill="#0f172a"/>
+                        <text x="76" y="24" text-anchor="middle" class="text-[11px] fill-white font-bold">12.2 年</text>
+                        <text x="75" y="198" text-anchor="middle" class="text-[10px] fill-slate-600 font-mono">2024-05</text>
+
+                        <!-- 点2: 2025-10 (5.2年) -->
+                        <circle cx="290" cy="108" r="6" fill="#0284c7" stroke="#fff" stroke-width="2"/>
+                        <rect x="262" y="80" width="56" height="20" rx="4" fill="#0369a1"/>
+                        <text x="290" y="94" text-anchor="middle" class="text-[11px] fill-white font-bold">5.2 年</text>
+                        <text x="290" y="198" text-anchor="middle" class="text-[10px] fill-slate-600 font-mono">2025-10</text>
+
+                        <!-- 点3: 2026-01 (2.3年) -->
+                        <circle cx="375" cy="137" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+                        <rect x="347" y="109" width="56" height="20" rx="4" fill="#d97706"/>
+                        <text x="375" y="123" text-anchor="middle" class="text-[11px] fill-white font-bold">2.3 年</text>
+                        <text x="375" y="198" text-anchor="middle" class="text-[10px] fill-slate-600 font-mono">2026-01</text>
+
+                        <!-- 点4: 2026-04 (RRT 2.6V) -->
+                        <circle cx="450" cy="180" r="7" fill="#e11d48" stroke="#fff" stroke-width="2"/>
+                        <rect x="415" y="150" width="68" height="22" rx="4" fill="#e11d48"/>
+                        <text x="449" y="165" text-anchor="middle" class="text-[11px] fill-white font-bold">RRT (2.6V)</text>
+                        <text x="450" y="198" text-anchor="middle" class="text-[10px] fill-alert-700 font-bold font-mono">2026-04</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 图表 2：意大利病例电池电压俯冲曲线 (Figure 3) -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-200/80">
+                <div class="flex items-start justify-between mb-4">
+                    <div>
+                        <span class="text-xs font-bold text-alert-600 uppercase tracking-wider">Figure 3 数据重现 · 骤降型</span>
+                        <h3 class="text-lg font-bold text-slate-900">意大利病例：电池电压曲线后期陡峭俯冲</h3>
+                        <p class="text-xs text-slate-500">2025年3月预估寿命仍 &gt;11年，但随后电压迅速跌破 2.7V RRT 警戒线至 2.5V</p>
+                    </div>
+                    <span class="bg-rose-100 text-alert-700 text-xs font-bold px-2.5 py-1 rounded-lg">实测电压 2.5V</span>
+                </div>
+
+                <!-- 响应式 SVG 电压曲线图 -->
+                <div class="w-full bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                    <svg viewBox="0 0 500 220" class="w-full h-auto overflow-visible">
+                        <!-- Y轴网格 -->
+                        <line x1="50" y1="20" x2="470" y2="20" stroke="#e2e8f0" stroke-dasharray="4"/>
+                        <line x1="50" y1="60" x2="470" y2="60" stroke="#e2e8f0" stroke-dasharray="4"/>
+                        <!-- RRT 阈值线 (2.7V) -->
+                        <line x1="50" y1="100" x2="470" y2="100" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,3"/>
+                        <!-- EOS 阈值线 (2.2V) -->
+                        <line x1="50" y1="175" x2="470" y2="175" stroke="#e11d48" stroke-width="2" stroke-dasharray="6,3"/>
+                        <line x1="50" y1="20" x2="50" y2="185" stroke="#94a3b8" stroke-width="1.5"/>
+
+                        <!-- Y轴标签 (电压 V) -->
+                        <text x="42" y="24" text-anchor="end" class="text-[11px] fill-slate-500 font-mono">3.1V</text>
+                        <text x="42" y="64" text-anchor="end" class="text-[11px] fill-slate-500 font-mono">2.9V</text>
+                        <text x="42" y="104" text-anchor="end" class="text-[11px] fill-amber-600 font-bold font-mono">2.7V</text>
+                        <text x="42" y="144" text-anchor="end" class="text-[11px] fill-slate-500 font-mono">2.5V</text>
+                        <text x="42" y="179" text-anchor="end" class="text-[11px] fill-alert-600 font-bold font-mono">2.2V</text>
+
+                        <!-- RRT/EOS 警戒线文字 -->
+                        <text x="465" y="95" text-anchor="end" class="text-[10px] fill-amber-600 font-bold">RRT 警戒线 (2.7V)</text>
+                        <text x="465" y="170" text-anchor="end" class="text-[10px] fill-alert-600 font-bold">EOS 耗竭线 (2.2V)</text>
+
+                        <!-- 电压衰减曲线 (2024-08 3.1V -> 2025-03 2.98V -> 2026-01 2.85V -> 2026-05 2.5V) -->
+                        <path d="M 75,22 Q 190,42 260,65 T 340,108 L 365,138" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+
+                        <!-- 数据点 -->
+                        <circle cx="75" cy="22" r="5" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
+                        <text x="75" y="198" text-anchor="middle" class="text-[10px] fill-slate-600 font-mono">2024-08(植入)</text>
+
+                        <circle cx="205" cy="48" r="5" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
+                        <rect x="165" y="22" width="80" height="19" rx="4" fill="#059669"/>
+                        <text x="205" y="35" text-anchor="middle" class="text-[10px] fill-white font-bold">预估 &gt;11年</text>
+                        <text x="205" y="198" text-anchor="middle" class="text-[10px] fill-slate-600 font-mono">2025-03</text>
+
+                        <circle cx="332" cy="100" r="5.5" fill="#f59e0b" stroke="#fff" stroke-width="1.5"/>
+                        <circle cx="365" cy="138" r="7" fill="#e11d48" stroke="#fff" stroke-width="2"/>
+                        <rect x="376" y="124" width="88" height="24" rx="5" fill="#e11d48"/>
+                        <text x="420" y="140" text-anchor="middle" class="text-[11px] fill-white font-bold">2.5V (达RRT)</text>
+                        <text x="365" y="198" text-anchor="middle" class="text-[10px] fill-alert-700 font-bold font-mono">2026-05</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第四部分：慢性取出与更换手术核心技术决策路径 -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200/80">
+            <div class="mb-6">
+                <span class="text-xs font-bold text-medical-600 uppercase tracking-wider">临床手术决策与技术要点</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">慢性期 AVEIR 取出与更换的个体化决策矩阵</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                    不同于传统起搏器仅需切开囊袋更换脉冲发生器，无导线起搏器耗竭需权衡<strong>“原位遗弃+新植入”</strong>、<strong>“大鞘旋出+原位更换”</strong>或<strong>“转为经静脉系统”</strong>。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- 策略 1：起搏依赖保护顺序 -->
+                <div class="rounded-2xl bg-slate-50 p-5 border border-slate-200 relative">
+                    <div class="w-8 h-8 rounded-lg bg-medical-600 text-white font-bold flex items-center justify-center text-sm mb-3">1</div>
+                    <h3 class="font-bold text-slate-900 text-base mb-2">起搏依赖患者的“先植后取”</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        对于高度起搏依赖患者（如意大利病例，起搏比 &gt;99%），保障不间断起搏支持是首要任务：
+                    </p>
+                    <ul class="text-xs text-slate-700 space-y-1.5">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-medical-600 mt-0.5 mr-2"></i><span><strong>第一步：</strong>先在间隔部稍高位植入新起搏器（如 Micra AV2），确认参数优良。</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-medical-600 mt-0.5 mr-2"></i><span><strong>第二步：</strong>交换 AVEIR 专用回收大鞘，多体位透视下小心对接尾部抓取钮，避免碰撞新设备。</span></li>
+                    </ul>
+                </div>
+
+                <!-- 策略 2：入路受阻时的颈内静脉补救 -->
+                <div class="rounded-2xl bg-slate-50 p-5 border border-slate-200 relative">
+                    <div class="w-8 h-8 rounded-lg bg-amber-600 text-white font-bold flex items-center justify-center text-sm mb-3">2</div>
+                    <h3 class="font-bold text-slate-900 text-base mb-2">股静脉受阻时的“颈内静脉路径”</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        大鞘管（22F）通过困难是经股静脉取出的常见限制因素（如阿联酋病例因严重纤维化失败）：
+                    </p>
+                    <ul class="text-xs text-slate-700 space-y-1.5">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-amber-600 mt-0.5 mr-2"></i><span><strong>替代入路：</strong>迅速切换至<strong>右颈内静脉</strong>，从 9F 逐级扩张至 22F。</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-amber-600 mt-0.5 mr-2"></i><span><strong>解剖优势：</strong>上方入路往往能提供更直接、同轴的器械走形，利于精准锁定尾部并逆时针旋出螺旋固定头。</span></li>
+                    </ul>
+                </div>
+
+                <!-- 策略 3：取出 vs 遗弃的个体化权衡 -->
+                <div class="rounded-2xl bg-slate-50 p-5 border border-slate-200 relative">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center text-sm mb-3">3</div>
+                    <h3 class="font-bold text-slate-900 text-base mb-2">取出（Retrieval）的获益与风险平衡</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        AVEIR 专为可回收设计（具备近端对接钮与主动螺旋），但慢性期取出仍需评估潜在并发症：
+                    </p>
+                    <ul class="text-xs text-slate-700 space-y-1.5">
+                        <li class="flex items-start"><i class="fa-solid fa-plus text-emerald-600 mt-0.5 mr-2"></i><span><strong>推荐取出：</strong>较年轻患者、未来可能多次更换、心腔空间受限或需返厂排查故障机制者。</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-shield-halved text-rose-500 mt-0.5 mr-2"></i><span><strong>风险防控：</strong>需警惕血管损伤、心脏穿孔/填塞、三尖瓣损伤及设备栓塞，建议在双平面透视及经验丰富的中心开展。</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第五部分：临床随访“四步分级响应流程”（Clinical Action Plan） -->
+        <section class="bg-gradient-to-br from-slate-900 to-medical-950 rounded-3xl p-6 sm:p-8 text-white shadow-xl border-2 alert-pulse">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div>
+                    <span class="bg-alert-500/20 text-rose-300 border border-rose-500/40 text-xs font-bold px-3 py-1 rounded-full">
+                        CLINICAL SURVEILLANCE PROTOCOL
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-bold mt-2">
+                        将“预估电池寿命”视为独立生命体征：临床四步分级响应流程
+                    </h2>
+                </div>
+                <p class="text-xs text-slate-300 max-w-md">
+                    切勿因单次随访的阈值、感知、阻抗正常而放松警惕；当发现电池预估寿命出现与植入时间、起搏比例不成比例的下降时，应立即启动以下流程：
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Step 1 -->
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-black text-sky-300">STEP 01</span>
+                        <i class="fa-solid fa-rotate text-sky-300"></i>
+                    </div>
+                    <h4 class="font-bold text-base mb-1.5">重复程控与纵向比对</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        立即重复程控检测以排除瞬时算法波动，并将当前电池电压与预估寿命与患者历次随访基线进行<strong>纵向轨迹对比</strong>。
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-black text-sky-300">STEP 02</span>
+                        <i class="fa-solid fa-sliders text-sky-300"></i>
+                    </div>
+                    <h4 class="font-bold text-base mb-1.5">核查能耗与参数变更</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        全面核对起搏百分比、程控输出电压/脉宽、阈值变化趋势以及近期是否进行过参数调整，评估功耗是否合理。
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-black text-amber-300">STEP 03</span>
+                        <i class="fa-solid fa-bolt-lightning text-amber-300"></i>
+                    </div>
+                    <h4 class="font-bold text-base mb-1.5">排查外部瞬时干扰事件</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        询问并排查近期是否接受过<strong>体外电复律、导管消融（如脉冲场消融PFA）</strong>或强磁场暴露等可能触发电池诊断重置的事件。
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-alert-600/30 backdrop-blur-md rounded-2xl p-4 border border-rose-400/50">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-black text-rose-300">STEP 04</span>
+                        <i class="fa-solid fa-headset text-rose-300"></i>
+                    </div>
+                    <h4 class="font-bold text-base mb-1.5">早期厂家介入与加密随访</h4>
+                    <p class="text-xs text-rose-100 leading-relaxed">
+                        若衰减与能耗明显不符，<strong>第一时间联系厂商技术支持</strong>分析内部诊断数据，缩短随访间隔，针对起搏依赖者提前制定更换预案。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 底部文献引用与声明 -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 text-center sm:text-left">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>
+                <strong>参考文献：</strong>Magdy M, Verma S, Coluccia G, et al. Accelerated Battery Depletion in Leadless Pacemakers: A Multicenter Case Series With Retrieval & Replacement Strategies. <em>Pacing Clin Electrophysiol.</em> 2026;0:1-9.
+            </div>
+            <div class="text-slate-400 shrink-0">
+                仅供医学学术交流与临床参考
+            </div>
+        </div>
+    </footer>
+
+<!-- PW_GATE_V1 -->
+<div id="pw-gate" role="dialog" aria-modal="true" aria-label="访问验证">
+  <div class="pw-card" id="pw-card">
+    <div class="pw-kicker">CIED DATA DASHBOARD</div>
+    <h2>访问验证</h2>
+    <p class="pw-desc">本页为内部资料，请输入访问口令后继续观看</p>
+    <input class="pw-input" id="pw-input" type="password" placeholder="请输入访问口令" autocomplete="off">
+    <button class="pw-btn" id="pw-btn" type="button">继续观看</button>
+    <div class="pw-err" id="pw-err"></div>
+  </div>
+</div>
+
+<script id="pw-gate-js">
+/* PW_GATE_V2 - 会话级按页解锁：Cookie 存已解锁页清单，浏览器关闭即失效 */
+(function(){
+  var PW='boston', KEY='pw_gate_pages';
+  var PAGE=location.pathname.split('/').pop().split('?')[0];
+  var gate=document.getElementById('pw-gate');
+  if(!gate) return;
+  var input=document.getElementById('pw-input'), btn=document.getElementById('pw-btn'),
+      err=document.getElementById('pw-err'), card=document.getElementById('pw-card');
+  function unlockedList(){
+    var m=document.cookie.match(/(?:^|;\s*)pw_gate_pages=([^;]+)/);
+    if(!m) return [];
+    try{ return JSON.parse(decodeURIComponent(m[1])); }catch(e){ return []; }
+  }
+  function isOpen(){ return unlockedList().indexOf(PAGE)>=0; }
+  function markOpen(){
+    var a=unlockedList();
+    if(a.indexOf(PAGE)<0) a.push(PAGE);
+    document.cookie=KEY+'='+encodeURIComponent(JSON.stringify(a))+'; path=/; SameSite=Lax';
+  }
+  function show(){
+    gate.style.display='none';
+    document.documentElement.classList.remove('pw-locked');
+    document.body.classList.remove('pw-locked');
+  }
+  function unlock(){ markOpen(); show(); }
+  if(isOpen()){ show(); return; }
+  document.documentElement.classList.add('pw-locked');
+  document.body.classList.add('pw-locked');
+  function check(){
+    var v=(input.value||'').trim().toLowerCase();
+    if(v===PW.toLowerCase()){ unlock(); }
+    else{ err.textContent='口令不正确，请重试'; card.classList.remove('pw-shake'); void card.offsetWidth; card.classList.add('pw-shake'); input.value=''; input.focus(); }
+  }
+  btn.addEventListener('click',check);
+  input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); check(); } });
+  setTimeout(function(){ input.focus(); },80);
+})();
+</script>
+
+</body>
+</html>
