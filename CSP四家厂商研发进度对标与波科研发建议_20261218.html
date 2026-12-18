@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>传导系统起搏（CSP）四家厂商研发进度对标与波科研发建议</title>
+<style>
+  :root{
+    --navy:#00205B; --blue:#0057B8; --cyan:#00A3E0; --ink:#16202E; --muted:#5B6B7F;
+    --line:#DCE3EC; --bg:#F4F7FB; --warn:#D9480F; --ok:#0B7A5A; --amber:#B26A00;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+    font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased;}
+  .page{max-width:1080px;margin:0 auto;background:#fff;box-shadow:0 2px 24px rgba(0,32,91,.08);}
+  header{background:linear-gradient(135deg,#00205B 0%,#0A3A86 62%,#0057B8 100%);color:#fff;padding:44px 56px 34px;position:relative;overflow:hidden;}
+  header::after{content:"";position:absolute;right:-80px;top:-90px;width:330px;height:330px;border-radius:50%;
+    background:radial-gradient(circle,rgba(0,163,224,.35),rgba(0,163,224,0) 68%);}
+  .kicker{font-size:12px;letter-spacing:.22em;color:#8FD3FF;text-transform:uppercase;margin-bottom:14px;}
+  h1{font-size:30px;line-height:1.35;margin:0 0 10px;font-weight:700;letter-spacing:.01em;}
+  header .sub{font-size:14px;color:#C9DEF7;max-width:760px;}
+  .badges{margin-top:20px;display:flex;gap:8px;flex-wrap:wrap;}
+  .badge{font-size:11.5px;padding:4px 10px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#E6F2FF;background:rgba(255,255,255,.08);}
+  main{padding:38px 56px 54px;}
+  section{margin-bottom:38px;}
+  h2{font-size:20px;margin:0 0 14px;padding-left:12px;border-left:4px solid var(--blue);line-height:1.3;}
+  h2 .n{color:var(--cyan);font-weight:700;margin-right:8px;font-size:15px;vertical-align:2px;}
+  h3{font-size:15px;margin:18px 0 8px;color:var(--navy);}
+  p{margin:8px 0;}
+  .lead{font-size:15px;color:#22324A;background:#F2F7FE;border:1px solid #D6E6FA;border-left:4px solid var(--cyan);padding:14px 16px;border-radius:0 6px 6px 0;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:#fff;}
+  .card .t{font-weight:700;color:var(--navy);font-size:14px;margin-bottom:6px;}
+  .card p{margin:4px 0;font-size:13.2px;color:#2D3B4E;}
+  table{width:100%;border-collapse:collapse;font-size:12.8px;}
+  th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;}
+  thead th{background:var(--navy);color:#fff;font-weight:600;border-color:#12397A;font-size:12.6px;}
+  tbody tr:nth-child(even) td{background:#F7FAFE;}
+  td.dim{font-weight:600;color:var(--navy);background:#EEF4FB !important;width:132px;}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;margin:1px 3px 1px 0;white-space:nowrap;}
+  .tag.b{background:#E1EEFF;color:#0B3F8F;}
+  .tag.o{background:#FFE9D9;color:#A33A00;}
+  .tag.g{background:#DFF5EC;color:#0B6B4F;}
+  .tag.r{background:#FDE2E1;color:#A31515;}
+  figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;}
+  figcaption{font-size:12px;color:var(--muted);padding:9px 14px;border-top:1px dashed var(--line);background:#FAFCFF;}
+  figcaption b{color:var(--navy);}
+  .fig-title{font-size:13.5px;font-weight:700;color:var(--navy);padding:12px 16px 6px;display:flex;justify-content:space-between;align-items:baseline;}
+  .fig-title span{font-weight:400;font-size:11.5px;color:var(--muted);}
+  /* timeline */
+  .tlwrap{padding:8px 16px 10px;}
+  .tl-row{display:flex;align-items:stretch;border-top:1px solid #EDF1F6;}
+  .tl-row:first-child{border-top:0;}
+  .tl-name{width:112px;flex:0 0 112px;display:flex;flex-direction:column;justify-content:center;padding:8px 6px 8px 0;border-right:2px solid #EEF2F7;}
+  .tl-name b{font-size:13px;color:var(--navy);}
+  .tl-name small{color:var(--muted);font-size:10.5px;line-height:1.3;}
+  .yearrow{display:flex;margin-left:112px;border-bottom:1px solid var(--line);padding:2px 0 4px;}
+  .yearrow div{flex:1;font-size:11px;color:var(--muted);text-align:left;padding-left:6px;border-left:1px dashed #E3EAF3;line-height:1.4;}
+  .yearrow div:first-child{border-left:0;}
+  .lane{position:relative;flex:1;min-width:0;min-height:80px;
+    background-image:linear-gradient(to right,#EDF2F8 1px,transparent 1px);background-size:calc(100%/6) 100%;}
+  .ev{position:relative;margin:6px 8px;font-size:10.4px;line-height:1.36;padding:4px 6px 5px;border-radius:5px;
+    background:#F8FBFF;border:1px solid #C9DCF4;border-left:3px solid var(--dot,#0057B8);color:#1C2B3F;box-shadow:0 1px 2px rgba(0,32,91,.07);box-sizing:border-box;}
+  .ev b{display:block;font-size:10px;color:var(--blue);font-weight:700;letter-spacing:.02em;margin-bottom:1px;}
+  .ev::before{content:"";position:absolute;top:15px;left:-7px;width:7px;height:7px;border-radius:50%;background:var(--dot,#0057B8);box-shadow:0 0 0 2px #fff;}
+  .ev.flip::before{left:auto;right:-7px;}
+  .lane.md{--dot:#1F4E9C;} .lane.bt{--dot:#00857C;} .lane.bt .ev b{color:#006B64;}
+  .lane.ab{--dot:#7A3E9D;} .lane.ab .ev b{color:#63318A;}
+  .lane.bs{--dot:#00A3E0;} .lane.bs .ev b{color:#0077AD;}
+  /* heatmap */
+  .heat{padding:10px 16px 14px;}
+  .heat table{font-size:12px;}
+  .heat th{background:#F0F5FB;color:var(--navy);font-weight:600;border-color:#E1E9F2;}
+  .heat th.c{text-align:center;width:118px;}
+  .heat td.c{text-align:center;font-weight:700;border-color:#fff;font-size:13px;}
+  .heat td.rowh{font-weight:600;color:#1C2B3F;background:#F8FAFD;width:190px;font-size:12.2px;}
+  .legend{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);padding:2px 2px 8px;}
+  .legend i{display:inline-block;width:22px;height:12px;border-radius:2px;}
+  /* gantt */
+  .gantt{padding:6px 16px 14px;}
+  .g-axis{position:relative;margin-left:250px;height:20px;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);}
+  .g-axis span{position:absolute;top:2px;padding-left:4px;border-left:1px dashed #E3EAF3;line-height:15px;}
+  .g-axis span:last-child{border-left:0;transform:translateX(-100%);padding-left:0;padding-right:2px;}
+  .g-row{display:flex;align-items:center;border-bottom:1px solid #F0F4F9;min-height:38px;}
+  .g-label{width:250px;flex:0 0 250px;font-size:12px;color:#1C2B3F;padding:5px 10px 5px 0;line-height:1.35;}
+  .g-label span{display:inline-block;font-size:10px;font-weight:700;border-radius:3px;padding:0 5px;margin-right:5px;color:#fff;}
+  .g-track{position:relative;flex:1;height:38px;
+    background-image:repeating-linear-gradient(to right, #EDF2F8 0 1px, transparent 1px calc(100%/6));}
+  .bar{position:absolute;top:11px;height:16px;border-radius:4px;color:#fff;font-size:10px;line-height:16px;padding:0 6px;white-space:nowrap;overflow:hidden;box-shadow:0 1px 2px rgba(0,32,91,.15);}
+  .p0{background:var(--navy);} .p1{background:var(--blue);} .p2{background:#3AA6D8;}
+  /* stack */
+  .stack{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px 16px 14px;}
+  .layer{border-radius:8px;padding:10px 10px 9px;border:1px solid var(--line);position:relative;background:#fff;min-height:150px;}
+  .layer .no{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--muted);}
+  .layer .nm{font-size:12.5px;font-weight:700;margin:2px 0 5px;color:var(--navy);line-height:1.3;}
+  .layer .st{font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px;display:inline-block;margin-bottom:5px;}
+  .layer .txt{font-size:10.8px;color:#33445A;line-height:1.45;}
+  .layer.s1{background:#EDF9F2;border-color:#BFE7D4;} .layer.s1 .st{background:#D5F1E3;color:#0B6B4F;}
+  .layer.s2{background:#EDF8F2;border-color:#BFE7D4;} .layer.s2 .st{background:#D5F1E3;color:#0B6B4F;}
+  .layer.s3{background:#EDF4FE;border-color:#C7DCF8;} .layer.s3 .st{background:#D9E8FC;color:#0B3F8F;}
+  .layer.s4{background:#FFF3EA;border-color:#F7D3B8;} .layer.s4 .st{background:#FADFC8;color:#8F3A00;}
+  .layer.s5{background:#F0F8FD;border-color:#C6E1F3;} .layer.s5 .st{background:#D8ECF9;color:#005E8A;}
+  .arrow{position:absolute;right:-11px;top:50%;transform:translateY(-50%);width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:10px;line-height:14px;text-align:center;color:var(--muted);z-index:2;}
+  .rec{border:1px solid var(--line);border-radius:8px;margin-bottom:12px;overflow:hidden;}
+  .rec .hd{display:flex;align-items:center;gap:10px;padding:9px 14px;background:#F5F9FE;border-bottom:1px solid var(--line);}
+  .rec .hd .pl{font-size:10.5px;font-weight:700;color:#fff;padding:2px 8px;border-radius:4px;}
+  .rec .hd .ti{font-weight:700;color:var(--navy);font-size:13.4px;}
+  .rec .bd{padding:10px 14px;display:grid;grid-template-columns:104px 1fr;gap:6px 12px;font-size:12.6px;}
+  .rec .bd .k{color:var(--muted);font-weight:600;}
+  .note{font-size:11.5px;color:var(--muted);line-height:1.65;}
+  .foot{margin-top:30px;border-top:1px solid var(--line);padding-top:16px;font-size:11.5px;color:var(--muted);}
+  .foot ol{margin:6px 0 0 18px;padding:0;}
+  .foot li{margin:2px 0;word-break:break-all;}
+  @media print{
+    body{background:#fff;} .page{box-shadow:none;max-width:none;}
+    header{padding:26px 30px 20px;} main{padding:22px 30px 30px;}
+    section{break-inside:avoid;} figure{break-inside:avoid;}
+    @page{size:A4;margin:10mm;}
+  }
+  @media (max-width:900px){
+    main,header{padding-left:20px;padding-right:20px;}
+    .grid2,.grid3{grid-template-columns:1fr;}
+    .stack{grid-template-columns:1fr 1fr;}
+  }
+</style>
+<style id="pw-gate-css">
+/* PW_GATE_V1 */
+html.pw-locked, body.pw-locked{overflow:hidden !important}
+#pw-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#16293F 0%,#1E2761 52%,#2E4A8F 100%);
+  font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;padding:24px}
+#pw-gate .pw-card{width:min(420px,100%);background:#fff;border-radius:14px;padding:34px 32px 28px;
+  box-shadow:0 24px 70px rgba(0,0,0,.32);text-align:center}
+#pw-gate .pw-kicker{font-size:11px;letter-spacing:2.4px;color:#8A94A8;font-weight:700}
+#pw-gate h2{font-size:20px;color:#1E2761;margin:12px 0 6px;padding-left:0;border-left:0;line-height:1.4}
+#pw-gate .pw-desc{font-size:13px;color:#5B6680;margin:0 0 20px;line-height:1.6}
+#pw-gate .pw-input{width:100%;height:44px;border:1px solid #D7DFEC;border-radius:8px;padding:0 14px;
+  font-size:15px;box-sizing:border-box;outline:none;text-align:center;letter-spacing:.5px;color:#1B2440}
+#pw-gate .pw-input:focus{border-color:#2E4A8F;box-shadow:0 0 0 3px rgba(46,74,143,.12)}
+#pw-gate .pw-btn{margin-top:12px;width:100%;height:44px;border:0;border-radius:8px;background:#1E2761;
+  color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+#pw-gate .pw-btn:hover{background:#2E4A8F}
+#pw-gate .pw-err{min-height:18px;margin-top:9px;font-size:12.5px;color:#C0392B}
+#pw-gate .pw-shake{animation:pw-shake .35s ease}
+@keyframes pw-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div class="kicker">Cardiac Rhythm Management · R&amp;D Benchmark</div>
+  <h1>传导系统起搏（CSP）四家厂商产品研发进度对标<br>与对波科研发工程师的建议</h1>
+  <div class="sub">美敦力（Vitalis）· 百多力（Amvia）· 雅培（Aveir CSP / UltiPace / UltiSynq）· 波士顿科学（INGEVITY+ / FineLine II EZ / SSPC）<br>从功能、工程与证据三个维度，回答「谁走到了哪一步、卡在哪、波科下一步做什么」。</div>
+  <div class="badges">
+    <span class="badge">数据截至 2026-12-18</span>
+    <span class="badge">公开资料 + 注册研究 + 厂商新闻稿</span>
+    <span class="badge">内部研讨用 · 非临床决策依据</span>
+  </div>
+</header>
+
+<main>
+<!-- 0 摘要 -->
+<section>
+  <h2><span class="n">01</span>执行摘要</h2>
+  <p class="lead">CSP 的竞争已从「谁有一根能拧进间隔的导线」升级为「谁把导线、鞘、起搏器算法、术后监测和 ICD / 无导线场景做成系统」。美敦力率先完成系统化，雅培用「无导线 CSP + ICD 导线 CSP」两条差异化路线抢跑但工程硬伤未解，百多力强在系统获批与材料整合，波科硬件扎实，但起搏器侧缺专用算法，CRT-D 与无导线两条产品线也没跟上；关于「LBBAP 能不能比传统 CRT 更好」的 SYNCHRONICITY 研究，临床预计 2029 年 11 月出结果。</p>
+  <div class="grid2" style="margin-top:14px;">
+    <div class="card"><div class="t">① 美敦力：把 CSP 写进起搏器</div>
+      <p>2026-10 Vitalis 五款起搏器获 CE（ReSyncra / Restoria / Refina CSP、Effectra、Confirma），配套 CSP MVP、AdaptivCSP、CSP Morphology Monitor、Allometric Pacing、RadiaSure 与 Day Zero MRI；导线 3830 与 C320LBB / 5944RL 生态成熟；ICD 侧用 OmniaSecure 布防（LEADR-LBBAP 307 例，95.4% 成功）。</p></div>
+    <div class="card"><div class="t">② 百多力：最早的系统级 CSP 获批</div>
+      <p>2024-04 全球首个 MR Conditional 完整 CSP 系统（Solia S + Selectra 3D + Amvia，Amvia 为首个获批 LBBAP 的起搏器家族）；2026 推出固定螺旋 Solia CSP S；无导线 LivIQ 走「单装置 VDD + 远场心房感知」（BIO-LivIQ 325 例），但起搏器侧 CSP 专用算法公开信息少。</p></div>
+    <div class="card"><div class="t">③ 雅培：两条差异化路线，一项工程硬伤</div>
+      <p>UltiSynq CSP ICD 导线 2026-11 获 FDA + CE（ASCEND：205 例，98.5% 植入成功，86% LBBP/likely LBBP，3 月 97.5% 无重大并发症，DFT 100%）；Aveir CSP 无导线 LBBAP 的 LEAP2 仅 1 月 68.4% 无并发症、3/18 脱位、6/18 夺获类型漂移，已 redesign。</p></div>
+    <div class="card"><div class="t">④ 波科：强在硬件，短在软件与场景</div>
+      <p>INGEVITY+（INSIGHT-LBBA 1,122 例，95.6% 成功，400M 循环零断裂）、SSPC NXT、Helix Locking Tool、OneLINK、ULTRA ICE、LATITUDE 是扎实资产，国产化 FineLine II EZ 经螺旋导电改造后可作为主推 CSP 导线；但缺 CSP 专用起搏器算法、CRT-D 的 LBBAP 方案、无导线 CSP 产品线（EMPOWER 仅 VVIR），SYNCHRONICITY（≥850 例）主要完成在 2029-11。</p></div>
+  </div>
+  <p style="margin-top:12px;font-size:13px;color:#2D3B4E;"><b>建议总览：</b>P0（0–6 月）补齐 CSP 算法和 LATITUDE 专门界面，把 OneLINK 从分线器升级为术中决策系统；P1（6–18 月）补 CRT-D 的 LBBAP 产品包、加强 INGEVITY+ 远端疲劳断裂测试和产品优化、推进 FineLine II EZ 国产化与螺旋导电改造，做成主推 CSP 导线、ULTRA ICE 引导套件、MRI / 放疗标签；P2（18–36 月）无导线 LBBAP 先做固定与可取出预研，忌仓促 FIM。</p>
+</section>
+
+<!-- 1 时间轴 -->
+<section>
+  <h2><span class="n">02</span>进度总览：2024–2029 关键里程碑</h2>
+  <figure>
+    <div class="fig-title">图 1　四家 CSP 关键产品与证据里程碑<span>横轴 2024–2029 按月份等比定位，相邻月份自动错层；仅有年份的节点按年中估算</span></div>
+    <div class="tlwrap">
+      <div class="yearrow"><div>2024</div><div>2025</div><div>2026</div><div>2027</div><div>2028</div><div>2029</div></div>
+      <div class="tl-row">
+        <div class="tl-name"><b>美敦力</b><small>Vitalis / 3830<br>OmniaSecure</small></div>
+        <div class="lane md">
+          <div class="ev" data-y="2025" data-m="5"><b>2025-05 · ICD 侧布防</b>OmniaSecure 用于 LBBAP：LEADR-LBBAP 307 例，95.4% 成功，DFT 100%</div>
+          <div class="ev" data-y="2026" data-m="10"><b>2026-10 · CE</b>Vitalis 五款起搏器：ReSyncra / Restoria / Refina CSP、Effectra、Confirma</div>
+          <div class="ev" data-y="2026" data-m="11"><b>2026-11 · 首例</b>Restoria CSP 植入（Hammersmith）；CSP MVP / AdaptivCSP / Morphology Monitor 上市</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-name"><b>百多力</b><small>Amvia / Solia<br>Selectra 3D</small></div>
+        <div class="lane bt">
+          <div class="ev" data-y="2024" data-m="4"><b>2024-04 · 全球首个</b>MR Conditional 完整 CSP 系统 CE：Solia S + Selectra 3D + Amvia</div>
+          <div class="ev" data-y="2026" data-m="3"><b>2026-03 · 无导线</b>LivIQ 单装置 VDD 启动 BIO-LivIQ：325 例 / 60 中心</div>
+          <div class="ev" data-y="2026" data-m="6"><b>2026 年中 · 导线迭代</b>Solia CSP S：固定螺旋 + stylet-driven</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-name"><b>雅培</b><small>Aveir CSP / Ulti<br>Pace / UltiSynq</small></div>
+        <div class="lane ab">
+          <div class="ev" data-y="2024" data-m="12"><b>2024-12 · 世界首例</b>无导线 LBBAP（Aveir CSP）完成</div>
+          <div class="ev" data-y="2025" data-m="4"><b>2025-04 · HRS</b>首个人体 10 例：5 例 LBBP，验证可行性</div>
+          <div class="ev" data-y="2026" data-m="4"><b>2026-04 · LEAP2</b>18 例，1 月无并发症 68.4%，3 例脱位；启动 redesign</div>
+          <div class="ev" data-y="2026" data-m="11"><b>2026-11 · FDA + CE</b>UltiSynq CSP ICD 导线：98.5% 植入成功，86% LBBP</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-name"><b>波士顿科学</b><small>INGEVITY+ / FineLine II EZ<br>SSPC / LATITUDE / ICE</small></div>
+        <div class="lane bs">
+          <div class="ev" data-y="2025" data-m="6"><b>2025 年中 · 真实世界</b>INSIGHT-LBBA：1,122 例，95.6% 植入成功</div>
+          <div class="ev" data-y="2026" data-m="7"><b>2026-07 · 适应症</b>SSPC NXT 与 INGEVITY+ 获 LBBA 批准（CE）</div>
+          <div class="ev" data-y="2026" data-m="11"><b>2026-11 · 本土化</b>Axis C 鞘进博会首展（与环心医疗合作）</div>
+          <div class="ev" data-y="2029" data-m="11"><b>2029-11 · 预计出结果</b>SYNCHRONICITY 主要完成：≥850 例 LBBAP vs CRT</div>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>读图：</b>2026 年下半年是分水岭——美敦力、雅培、波科在 5 个月内集中拿到关键 CE / FDA 或适应症；百多力提前两年完成系统获批，但后续算法迭代声量较小；波科的「证据决战」最晚（2029）。</figcaption>
+  </figure>
+</section>
+
+<!-- 2 对比表 -->
+<section>
+  <h2><span class="n">03</span>功能与工程维度对标</h2>
+  <table>
+    <thead><tr><th style="width:132px">维度</th><th>美敦力</th><th>百多力</th><th>雅培</th><th>波士顿科学</th></tr></thead>
+    <tbody>
+      <tr><td class="dim">CSP 平台与获批</td>
+        <td>Vitalis 五款起搏器 CE（2026-10）；ReSyncra CSP 定位「传统 CRT 无效者的双腔替代」；3830 导线 + C320LBB 鞘 + 5944RL 连接器；OmniaSecure ICD 导线可 LBBAP</td>
+        <td>2024-04 全球首个 MR Conditional 完整 CSP 系统：Solia S（首个 LBBAP 获批 SDL）+ Selectra 3D（9 种弯型）+ Amvia（首个 LBBAP 获批起搏器家族）；Solia CSP S 固定螺旋</td>
+        <td>UltiPace：FDA 获批 LBBAP 的 stylet-driven 导线（14.5 mm 无柔性区、2 mm 螺旋、400M 循环零断裂）；UltiSynq：CSP ICD 导线（2026-11 FDA+CE）；Aveir CSP：无导线 LBBAP（FIM）</td>
+        <td>主推 CSP 导线：FineLine II EZ（5.1F / 1.7 mm，共径向双股螺旋导体）国产化并完成螺旋导电改造；INGEVITY+ 6F stylet-driven 获 LBBA 适应症，作为高难度 / 深间隔选择；SSPC / SSPC NXT 递送鞘（含 B 弯用于 Bachmann 束）；Helix Locking Tool；OneLINK 分线器；Axis C 鞘（中国，2026-11 首展）</td></tr>
+      <tr><td class="dim">起搏器 CSP 算法</td>
+        <td><span class="tag b">CSP MVP</span>AAI(R)↔DDD(R) 传导系统版，优化 AV 间期；<span class="tag b">AdaptivCSP</span>仅 ReSyncra，自动调起搏时机；<span class="tag b">CSP Site</span>LBBAP / HBP 预设；<span class="tag b">Allometric Pacing</span>按身高 / EF 调低限频率</td>
+        <td>公开资料以 <span class="tag b">CLS</span> 闭环频率适应（基于右室阻抗 / 心肌收缩动力学）、aATP、MRI Guard 24/7、CRT AutoAdapt、20 个 LV 极性为主；CSP 侧体现为 LBBAP 获批、程控仪患者标识 / 预设，<b>未见 CSP 专用夺获 / 形态算法</b></td>
+        <td>无导线端 <span class="tag b">i2i</span> 植入物间通信（Aveir DR / AR2）；Aveir CSP 深部间隔主动固定；经静脉起搏器侧（Assurity 等）未见 CSP 专用算法公开信息；ICD 导线端以 <span class="tag b">真双极感知</span> 减少 P / T 波过感知</td>
+        <td>现有 Accolade / Resonate 为 RV / CRT 时代算法：RYTHMIQ（减少 RV 起搏）、SmartDelay（CRT AV 优化）、RightRate（分钟通气量）、HeartLogic（心衰多传感器）；<b>CSP 专用算法公开信息缺位</b></td></tr>
+      <tr><td class="dim">导线耐久工程</td>
+        <td>3830 4.1F 无腔固定螺旋：6,000+ 例 92.7% LBBA 成功；2,300+ 例 36 月 0 断裂；10 年模拟 99.98% 无断裂</td>
+        <td>Solia S / Solia CSP S 走 stylet-driven 路线；Selectra 3D 研究 LBBAP 成功 99%（n=157）；材料与螺旋稳定性是卖点，长期断裂数据公开有限</td>
+        <td>UltiPace 远端 14.5 mm 刚性段、无柔性区，抗磨损 / 挤压为 Tendril STS 的数倍，>12° 疲劳极限，400M 循环 / 10 年零导体断裂；UltiSynq 同平台 + 短除颤线圈</td>
+        <td>INGEVITY+ 400M 循环 / 10 年零断裂；INSIGHT-LBBA 1,122 例 95.6% 成功、97.7% 3 月无并发症、12 月零额外并发症；真实世界 207 例曾报告 1 例螺旋断裂，需持续 FA 闭环；FineLine II EZ 5.1F 细径导线国产化，改螺旋导电与头端电极后作为主推 CSP 导线</td></tr>
+      <tr><td class="dim">递送与术中工作流</td>
+        <td>C320LBB 靶向递送鞘；5944RL 可旋转连接器实现连续信号监测；Nayamed / C1 Amaze 递送平台（2023 收购）</td>
+        <td>Selectra 3D 9 种尺寸 / 形状，BIO|MASTER 研究 94% 术者正向反馈；连续电学测量经鞘内完成</td>
+        <td>CPS Locator 3D Plus 递送鞘；Helix Locking Tool（锁住已伸出螺旋，防回缩）；无导线 CSP 走右颈内静脉 + ICE 引导</td>
+        <td>SSPC NXT 多弯型、更长、更强支撑；Helix Locking Tool（终端针与导线体同步旋转）；OneLINK 同步输出至 Pacing System Analyzer 与 EP 记录仪；<b>ULTRA ICE 为独有影像资产</b></td></tr>
+      <tr><td class="dim">监测与远程</td>
+        <td><span class="tag g">强</span>CSP Morphology Monitor：EGM 形态匹配分数 + LVAT 趋势，评估夺获保持；BlueSync + CareLink SmartSync 远程；ERI 行为更新</td>
+        <td>Home Monitoring 每日静默传输；MRI Guard 24/7 自动切换；Amvia 程控仪 LBBAP 患者标记</td>
+        <td>Merlin.net 远程；Aveir DR i2i 通信数据（LEAP2 双腔 14 例 1 月稳定）；ICD 导线端有稳定性与过感知监测</td>
+        <td>LATITUDE NXT 远程 + HeartLogic 心衰预警；<b>缺少 CSP 专科指标</b>（阈值趋势、夺获形态、LVAT、夺获类型）</td></tr>
+      <tr><td class="dim">无导线 / ICD-CSP 组合</td>
+        <td>Micra VR / AV / AV2 / VR2（2026-07 FDA 补充批准；AV2 追踪 135 bpm，寿命 15.6–16.7 年）——<b>非 CSP</b>；双腔无导线仍在推进；OmniaSecure 覆盖 ICD-CSP</td>
+        <td>LivIQ 单装置 VDD（远场心房感知，VDD 模式），BIO-LivIQ 325 例 / 60 中心，2026-03 日本首批、2026-05 欧洲首批——<b>非 CSP</b></td>
+        <td><span class="tag g">双线领先</span>Aveir CSP 无导线 LBBAP（LEAP2 18 例，1 月阈值 1.3 V / R 波 1.4 mV / 阻抗 490 Ω；3 例脱位，6/18 夺获类型漂移）；UltiSynq 一根 ICD 导线兼 LBBAP + 除颤</td>
+        <td>EMPOWER 无导线（VVIR，镍钛 tines）+ EMBLEM S-ICD 的 mSYNC 模块化：MODULAR ATP 6 月 97.5% 无重大并发症、98.8% 通信、PCT 97.4% ≤2 V；<b>仍未获批，且非 CSP</b>；公开产品线中尚无无导线 LBBAP 项目</td></tr>
+      <tr><td class="dim">临床证据</td>
+        <td>3830 大量 RWE 与 Meta 分析；LEADR-LBBAP（OmniaSecure 307 例）；Vitalis 产品自身长期终点尚未读出</td>
+        <td>BIO|MASTER.Selectra 3D（n=157）；Amvia 系统获批基于既有证据；CSP 专属 RCT 少</td>
+        <td>ASCEND CSP IDE（205 例，3 月），LEAP2（n=20，1 月）；均为早期 / 单臂，长期耐久性与临床终点待补</td>
+        <td>INSIGHT-LBBA（1,122 例，真实世界）；INSIGHT 扩展 207 例多中心；LECART、LEFT-BUNDLE-CRT 为研究者发起；<b>SYNCHRONICITY（≥850 例，2029-11）是最重要的待公布结果</b></td></tr>
+    </tbody>
+  </table>
+  <p class="note" style="margin-top:6px;">注：表中「未见 / 缺位」仅代表截至 2026-12 的公开资料，不代表企业内部没有在研产品；部分产品获批地区不同（CE / FDA / 中国），不可直接横向等同。</p>
+</section>
+
+<!-- 3 能力矩阵 -->
+<section>
+  <h2><span class="n">04</span>CSP 工程能力矩阵（相对成熟度）</h2>
+  <figure>
+    <div class="fig-title">图 2　四家厂商 CSP 工程能力热力图<span>1–5 分；分析师基于公开资料的主观评分，非临床证据等级</span></div>
+    <div class="heat">
+      <div class="legend"><span>1 弱</span><i style="background:rgba(0,87,184,.10)"></i><i style="background:rgba(0,87,184,.30)"></i><i style="background:rgba(0,87,184,.50)"></i><i style="background:rgba(0,87,184,.70)"></i><i style="background:rgba(0,87,184,.90)"></i><span>5 强</span></div>
+      <table>
+        <thead><tr><th>能力维度</th><th class="c">美敦力</th><th class="c">百多力</th><th class="c">雅培</th><th class="c">波科</th></tr></thead>
+        <tbody>
+          <tr><td class="rowh">导线耐久与固定工程</td>
+            <td class="c" style="background:rgba(0,87,184,.80);color:#fff">4.5</td>
+            <td class="c" style="background:rgba(0,87,184,.68);color:#fff">4.0</td>
+            <td class="c" style="background:rgba(0,87,184,.80);color:#fff">4.5</td>
+            <td class="c" style="background:rgba(0,87,184,.80);color:#fff">4.5</td></tr>
+          <tr><td class="rowh">递送系统与术中工作流</td>
+            <td class="c" style="background:rgba(0,87,184,.80);color:#fff">4.5</td>
+            <td class="c" style="background:rgba(0,87,184,.80);color:#fff">4.5</td>
+            <td class="c" style="background:rgba(0,87,184,.68);color:#fff">4.0</td>
+            <td class="c" style="background:rgba(0,87,184,.68);color:#fff">4.0</td></tr>
+          <tr><td class="rowh">起搏器 CSP 专用算法</td>
+            <td class="c" style="background:rgba(0,87,184,.80);color:#fff">4.5</td>
+            <td class="c" style="background:rgba(0,87,184,.34);color:#0B2E66">2.5</td>
+            <td class="c" style="background:rgba(0,87,184,.46);color:#fff">3.0</td>
+            <td class="c" style="background:rgba(0,87,184,.10);color:#0B2E66">1.5</td></tr>
+          <tr><td class="rowh">监测与远程数据闭环</td>
+            <td class="c" style="background:rgba(0,87,184,.90);color:#fff">5.0</td>
+            <td class="c" style="background:rgba(0,87,184,.68);color:#fff">4.0</td>
+            <td class="c" style="background:rgba(0,87,184,.80);color:#fff">4.5</td>
+            <td class="c" style="background:rgba(0,87,184,.56);color:#fff">3.5</td></tr>
+          <tr><td class="rowh">CSP-ICD / 无导线组合</td>
+            <td class="c" style="background:rgba(0,87,184,.56);color:#fff">3.5</td>
+            <td class="c" style="background:rgba(0,87,184,.10);color:#0B2E66">1.5</td>
+            <td class="c" style="background:rgba(0,87,184,.80);color:#fff">4.5</td>
+            <td class="c" style="background:rgba(0,87,184,.10);color:#0B2E66">1.5</td></tr>
+          <tr><td class="rowh">CSP 临床证据成熟度</td>
+            <td class="c" style="background:rgba(0,87,184,.68);color:#fff">4.0</td>
+            <td class="c" style="background:rgba(0,87,184,.56);color:#fff">3.5</td>
+            <td class="c" style="background:rgba(0,87,184,.56);color:#fff">3.5</td>
+            <td class="c" style="background:rgba(0,87,184,.46);color:#fff">3.0</td></tr>
+          <tr><td class="rowh">系统标签（MRI / 放疗 / 电池）</td>
+            <td class="c" style="background:rgba(0,87,184,.90);color:#fff">5.0</td>
+            <td class="c" style="background:rgba(0,87,184,.68);color:#fff">4.0</td>
+            <td class="c" style="background:rgba(0,87,184,.68);color:#fff">4.0</td>
+            <td class="c" style="background:rgba(0,87,184,.56);color:#fff">3.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption><b>读图：</b>波科在「导线 + 递送」与第一梯队持平甚至领先，但两块低分（起搏器 CSP 算法 1.5、CSP-ICD / 无导线组合 1.5）正是美敦力与雅培的主攻方向；这两块不补，硬件优势会在采购与临床路径中被打折。</figcaption>
+  </figure>
+</section>
+
+<!-- 4 工程链路 -->
+<section>
+  <h2><span class="n">05</span>工程视角：CSP 系统五层链路与波科现状</h2>
+  <figure>
+    <div class="fig-title">图 3　CSP 价值链路拆解<span>绿色 = 已有优势；蓝色 = 中等；橙色 = 主要缺口</span></div>
+    <div class="stack">
+      <div class="layer s3"><div class="no">LAYER 1</div><div class="nm">术前规划</div><div class="st">中等 / 偏弱</div><div class="txt">室间隔厚度、板层解剖、传导束定位。波科缺与 CT / 超声融合的规划工具；竞品亦在早期。</div><div class="arrow">›</div></div>
+      <div class="layer s1"><div class="no">LAYER 2</div><div class="nm">递送与鞘</div><div class="st">强项</div><div class="txt">SSPC NXT、Axis C 鞘、Helix Locking Tool、OneLINK；ULTRA ICE 为独有影像入口。</div><div class="arrow">›</div></div>
+      <div class="layer s2"><div class="no">LAYER 3</div><div class="nm">导线—组织界面</div><div class="st">强项</div><div class="txt">INGEVITY+ 6F、400M 循环零断裂，真实世界 1,122 例 95.6%；FineLine II EZ 5.1F 细径导线国产化，改螺旋导电与头端电极后作为主推 CSP 导线。需加强远端疲劳断裂测试与深间隔抗脱位。</div><div class="arrow">›</div></div>
+      <div class="layer s4"><div class="no">LAYER 4</div><div class="nm">起搏器算法</div><div class="st">主要缺口</div><div class="txt">夺获确认、阈值管理、AV / 起搏时机优化、CSP 专用模式与预设。对标 CSP MVP、AdaptivCSP。</div><div class="arrow">›</div></div>
+      <div class="layer s5"><div class="no">LAYER 5</div><div class="nm">监测与数据</div><div class="st">平台强 / 指标缺</div><div class="txt">LATITUDE、HeartLogic 强，但缺 CSP 专门界面：阈值趋势、形态匹配、LVAT、夺获类型、PICM 预警。</div></div>
+    </div>
+    <figcaption><b>读图：</b>竞品的差距不在第 2、3 层（波科不缺工程能力），而在第 4 层与第 5 层的「软件 + 数据闭环」。工程上应把 OneLINK、Helix Locking Tool、LATITUDE 的现有数据打通，形成「深度-旋转-阻抗-阈值-形态」模型。</figcaption>
+  </figure>
+</section>
+
+<!-- 5 每家判断 -->
+<section>
+  <h2><span class="n">06</span>逐家判断：强在哪、卡在哪</h2>
+  <div class="grid2">
+    <div class="card"><div class="t">美敦力：系统定义者</div>
+      <p><b>强：</b>唯一把 CSP 做成「起搏器算法 + 形态监测 + 放疗 / MRI 标签」完整闭环的厂商；3830 的耐久证据（36 月 0 断裂、10 年模拟 99.98%）与 <b>CSP Morphology Monitor</b> 构成软硬一体壁垒；OmniaSecure 在 ICD 侧提前卡位。</p>
+      <p><b>卡：</b>Vitalis 仅覆盖起搏器，CRT-D 侧 CSP 仍靠 OmniaSecure 早期数据；3830 为 lumenless，深间隔重定位灵活性弱于 SDL；无导线 CSP 未见公开项目。</p></div>
+    <div class="card"><div class="t">百多力：系统集成派</div>
+      <p><b>强：</b>最早（2024-04）以「导线 + 鞘 + 起搏器 + MR 条件」整体获批，Selectra 3D 9 种弯型、CLS 闭环频率适应、Home Monitoring 与 MRI Guard 24/7；在不依赖算法的情况下用系统完整性取胜。</p>
+      <p><b>卡：</b>起搏器侧 CSP 专用算法（夺获监测、AV 优化）公开信息少；SDL 长期断裂数据不如 3830 / UltiPace 充分；无 CSP 无导线路线，LivIQ 仅 VDD。</p></div>
+    <div class="card"><div class="t">雅培：差异化突击者</div>
+      <p><b>强：</b>两条别人没有的路线——UltiSynq 用一根 ICD 导线同时完成 LBBAP + 除颤（ASCEND 98.5% / 86% / 97.5% / DFT 100%），直击 CRT-D 与双导线痛点；UltiPace 在 SDL 远端疲劳上树立标杆；Aveir CSP 抢占「无导线 + 生理性起搏」概念高地。</p>
+      <p><b>卡：</b>LEAP2 暴露深部间隔固定难题（3/18 脱位、1 月 68.4% 无并发症、6/18 夺获类型漂移）；无导线 CSP 需 redesign 后重启；UltiSynq 仅 3 月单臂数据，长期导线完整性未知。</p></div>
+    <div class="card"><div class="t">波科：硬件优等生，系统短板</div>
+      <p><b>强：</b>INGEVITY+（1,122 例 95.6%、零断裂）、SSPC NXT、Helix Locking Tool、OneLINK、ULTRA ICE、LATITUDE——术中与随访的「物理层」完整；S-ICD / EMPOWER 模块化路线独一无二。</p>
+      <p><b>卡：</b>没有 CSP 专用起搏器算法与监测指标；CRT-D 无 LBBAP 方案（无经静脉 ICD-CSP 导线）；EMPOWER 为 VVIR、无 LBBAP 计划；SYNCHRONICITY 2029 才完成，中间近三年缺大证据。</p></div>
+  </div>
+</section>
+
+<!-- 6 基准指标 -->
+<section>
+  <h2><span class="n">07</span>关键工程指标基准（供研发目标设定）</h2>
+  <table>
+    <thead><tr><th style="width:150px">指标</th><th>现有公开基准</th><th>来源 / 样本</th><th>对波科的含义</th></tr></thead>
+    <tbody>
+      <tr><td class="dim">LBBAP 植入成功率</td><td>美敦力 3830：92.7%（6,000+ 例）；波科 INGEVITY+：95.6%（1,122 例）；百多力 Selectra 3D：99%（157 例）；雅培 UltiSynq（ICD 导线）：98.5%（205 例）</td><td>厂商 RWE / 多中心研究</td><td>波科已达标；下一步以「深间隔 / 高难度解剖」亚组成功率为目标，而非总体均值</td></tr>
+      <tr><td class="dim">夺获电学参数</td><td>Aveir CSP（LEAP2，1 月）：阈值 1.3 V、R 波 1.4 mV、阻抗 490 Ω；EMPOWER：PCT 0.56 ± 0.49 V，97.4% ≤2 V</td><td>LEAP2 n=18；MODULAR ATP</td><td>低 R 波（≈1.4 mV）意味着感知下限、自动增益与 P 波过感知抑制必须重调；阈值 1.3 V 意味着输出与寿命模型需按 2× 安全边际重算</td></tr>
+      <tr><td class="dim">夺获稳定性</td><td>LEAP2：植入时 LBBP 9 / LVSP 5 / DSP 4；1 月时 6/18 例夺获类型改变</td><td>LEAP2</td><td>「一次定位」不够；CSP 算法必须能做连续夺获类型分类与趋势报警，否则无法支撑无导线或高阈值导线随访</td></tr>
+      <tr><td class="dim">导线疲劳 / 断裂</td><td>3830：36 月 0 断裂（2,300+ 例），10 年模拟 99.98%；INGEVITY+：400M 循环 / 10 年 0 断裂；UltiPace：400M 循环 / 10 年 0 断裂，>12° 疲劳极限；LIFE-LBBAP：SDL 断裂 0.4% vs 无腔 0.04%</td><td>厂商 bench + 多中心注册</td><td>SDL 断裂多在远端电极间段；波科应在 400M 循环上叠加 >12° 弯曲 + 深间隔侧向力复合载荷测试，并用真实世界 FA 闭环</td></tr>
+      <tr><td class="dim">无导线 CSP 固定</td><td>Aveir CSP：18 例中 3 例脱位，1 月无并发症 68.4%，redo 后重启 FIM</td><td>LEAP2</td><td>固定与可取出是硬门槛；波科若做 LBBAP 无导线，先做 6–12 月动物固定 / 取出研究，别用临床 FIM 试错</td></tr>
+      <tr><td class="dim">无导线通信</td><td>Aveir DR i2i：LEAP2 双腔 14 例 1 月稳定；EMPOWER + S-ICD mSYNC：6 月 98.8%，1 年 98.78%</td><td>LEAP2；MODULAR ATP</td><td>波科的 mSYNC 已验证，但只传 ATP 指令；若要支持 LBBAP 双腔 / CRT，需要更高带宽与时序同步（beat-to-beat AV 同步）</td></tr>
+      <tr><td class="dim">系统标签</td><td>美敦力 RadiaSure（99% 癌症放疗耐受）、Day Zero MRI；百多力 MRI Guard 24/7；波科 ImageReady（1.5T/3T）</td><td>厂商资料</td><td>LBBAP 导线位于间隔深部，MRI 加热 / 力效应与放疗耐受需单独验证并写入标签，不能直接沿用 RV 导线数据</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 7 建议路线图 -->
+<section>
+  <h2><span class="n">08</span>对波科研发工程师的建议：0–36 个月路线图</h2>
+  <figure>
+    <div class="fig-title">图 4　波科 CSP 研发路线图（P0 / P1 / P2）<span>横轴为立项后月数；条形长度表示建议周期</span></div>
+    <div class="gantt">
+      <div class="g-axis"><span style="left:0">0</span><span style="left:16.667%">6</span><span style="left:33.333%">12</span><span style="left:50%">18</span><span style="left:66.667%">24</span><span style="left:83.333%">30</span><span style="left:100%">36 月</span></div>
+      <div class="g-row"><div class="g-label"><span class="p0">P0</span>CSP 算法：夺获确认 / 形态 / AV 优化 / 专用预设</div><div class="g-track"><div class="bar p0" style="left:0%;width:16.7%">0–6 月</div></div></div>
+      <div class="g-row"><div class="g-label"><span class="p0">P0</span>OneLINK 升级为术中决策系统（深度-旋转-电学模型）</div><div class="g-track"><div class="bar p0" style="left:0%;width:20%">0–7 月</div></div></div>
+      <div class="g-row"><div class="g-label"><span class="p0">P0</span>LATITUDE CSP 专门界面 + 真实世界队列</div><div class="g-track"><div class="bar p0" style="left:0%;width:33.3%">0–12 月</div></div></div>
+      <div class="g-row"><div class="g-label"><span class="p0">P0</span>100% LBBAP 电池 / 输出寿命模型与阈值管理</div><div class="g-track"><div class="bar p0" style="left:5.6%;width:16.7%">2–8 月</div></div></div>
+      <div class="g-row"><div class="g-label"><span class="p1">P1</span>CRT-D 的 LBBAP 产品包（LBBAP-only CRT / 简化 LOT-CRT）</div><div class="g-track"><div class="bar p1" style="left:16.7%;width:33.3%">6–18 月</div></div></div>
+      <div class="g-row"><div class="g-label"><span class="p1">P1</span>加强 INGEVITY+ 远端疲劳断裂测试和产品优化（复合载荷 + FA 闭环）</div><div class="g-track"><div class="bar p1" style="left:16.7%;width:27.8%">6–16 月</div></div></div>
+      <div class="g-row"><div class="g-label"><span class="p1">P1</span>FineLine II EZ 国产化 + 螺旋导电改造：主推 CSP 导线</div><div class="g-track"><div class="bar p1" style="left:16.7%;width:33.3%">6–18 月</div></div></div>
+      <div class="g-row"><div class="g-label"><span class="p1">P1</span>ULTRA ICE 引导套件（ICE + 鞘 + 标尺 + 球囊）</div><div class="g-track"><div class="bar p1" style="left:16.7%;width:25%">6–15 月</div></div></div>
+      <div class="g-row"><div class="g-label"><span class="p1">P1</span>MRI / 放疗标签扩展（LBBAP 导线专项验证）</div><div class="g-track"><div class="bar p1" style="left:25%;width:25%">9–18 月</div></div></div>
+      <div class="g-row"><div class="g-label"><span class="p2">P2</span>无导线 LBBAP 预研：固定 / 可取出（动物 6–12 月）</div><div class="g-track"><div class="bar p2" style="left:50%;width:50%">18–36 月</div></div></div>
+    </div>
+    <figcaption><b>读图：</b>P0 全部集中在软件与数据（复用现有硬件与 LATITUDE 资产，6–12 月可见效）；P1 才是硬件 / 标签 / 场景；P2 的无导线 LBBAP 建议以「预研 + 动物」而非直接 FIM 启动。</figcaption>
+  </figure>
+
+  <h3>P0（0–6 个月）：先补软件栈与数据闭环</h3>
+  <div class="rec"><div class="hd"><span class="pl p0">P0-1</span><span class="ti">CSP 专用算法：夺获确认、形态监测、AV 优化与专用预设</span></div>
+    <div class="bd"><div class="k">做什么</div><div>① 自动阈值测试与趋势（含阳极夺获 / 极化鉴别、高输出安全边界）；② 夺获类型分类（LBBP / LVSP / DSP）与漂移报警；③ CSP 形态学指标（LVAT、V1 终末 R 波、V6 R 波峰值时间）；④ CSP 版「减少不必要起搏」逻辑（对标 CSP MVP）与 AV / 起搏时机优化（对标 AdaptivCSP）；⑤ LBBAP / HBP 程控预设。</div>
+      <div class="k">为什么</div><div>波科硬件已不弱，但竞品用算法把「导线」变成「疗效可管理」的系统；缺算法则随访只能看阈值，无法证明夺获保持与 CRT 反应。</div>
+      <div class="k">验收指标</div><div>阈值 ≤2.0 V@0.4 ms 的夺获判断灵敏度 / 特异度；夺获类型漂移检出延迟 ≤1 次随访；形态指标与术者盲审 ECG 一致率；预设使新术者 LBBAP 程控步骤减少 ≥50%。</div></div></div>
+  <div class="rec"><div class="hd"><span class="pl p0">P0-2</span><span class="ti">把 OneLINK 从「分线器」升级为「术中决策系统」</span></div>
+    <div class="bd"><div class="k">做什么</div><div>每旋进一圈同步输出：阻抗下降斜率、阈值、V6 R 波峰值时间、V1 终末 R 波、损伤电流；结合 Helix Locking Tool 的旋转圈数建立「深度-旋转-电学响应」模型，给出「继续 / 停止 / 回撤」提示。</div>
+      <div class="k">为什么</div><div>LBBAP 的学习曲线与穿孔风险集中在「深度判断」；竞品在拼鞘的弯型，波科可用「看得见 + 量得准」差异化，且硬件改动小。</div>
+      <div class="k">验收指标</div><div>模型对目标深度（损伤电流 / 阈值拐点）的预测误差；使用前后术者平均透视时间、重新定位次数、间隔穿孔率的对照变化。</div></div></div>
+  <div class="rec"><div class="hd"><span class="pl p0">P0-3</span><span class="ti">LATITUDE CSP 专门界面 + 真实世界队列</span></div>
+    <div class="bd"><div class="k">做什么</div><div>在现有 LATITUDE 上增加 CSP 专门界面：阈值趋势、感知幅度、形态匹配分数、LVAT、起搏比例、房颤负荷、心衰住院；建立术后 30 天 / 3 / 12 月预警模型（阈值升高、失夺获、脱位、PICM）。</div>
+      <div class="k">为什么</div><div>LATITUDE 是波科的存量资产，边际成本低；美敦力 CSP Morphology Monitor 已把「夺获可信度」做成卖点，波科需要用数据规模反超。</div>
+      <div class="k">验收指标</div><div>预警模型对阈值升高 / 失夺获的 AUC 与提前天数；界面使用科室的 12 月随访完成率提升；形成可发表的 5 年耐久性 / 夺获保持真实世界数据。</div></div></div>
+  <div class="rec"><div class="hd"><span class="pl p0">P0-4</span><span class="ti">按 100% LBBAP 重算电池与输出模型</span></div>
+    <div class="bd"><div class="k">做什么</div><div>以阈值 1.3–2.0 V、输出 2× 安全边际、100% 心室起搏、感知 1–1.5 mV 为假设，重算 EnduraLife 寿命曲线；据此设定自动阈值管理的最小安全输出与提示策略。</div>
+      <div class="k">为什么</div><div>LBBAP 阈值与感知显著差于 RV 起搏，沿用 RV 假设会高估寿命或导致输出过高；寿命是波科强项，应主动发布「CSP 场景寿命预测」。</div>
+      <div class="k">验收指标</div><div>多阈值 / 阻抗组合下的寿命伯德图；与加速老化 / 实际随访的偏差范围；给出「CSP 程控参数—预计寿命」对照表。</div></div></div>
+
+  <h3>P1（6–18 个月）：补场景、标签与硬件二代</h3>
+  <div class="rec"><div class="hd"><span class="pl p1">P1-1</span><span class="ti">CRT-D 的 LBBAP 产品包</span></div>
+    <div class="bd"><div class="k">做什么</div><div>a) Resonate / Vigilant CRT-D + INGEVITY+ 的「LBBAP-only CRT」或「LBBAP + 单根 CS 电极」简化 LOT-CRT 方案，配套程控预设与临床路径；b) 评估经静脉 ICD 导线的 CSP 可行性（自研或合作），与 S-ICD 路线形成分工。</div>
+      <div class="k">为什么</div><div>雅培 UltiSynq 与美敦力 OmniaSecure 都在抢「一根 ICD 导线兼 LBBAP + 除颤」；波科若无 CRT-D 的 LBBAP 答案，会在 ICD / CRT-D 转诊中失去份额。</div>
+      <div class="k">验收指标</div><div>LBBAP-only CRT 的 6 月 QRS 缩窄 / LVEF 改善与安全性；术式时间与导线数量下降；形成 SYNCHRONICITY 子研究或独立注册研究方案。</div></div></div>
+  <div class="rec"><div class="hd"><span class="pl p1">P1-2</span><span class="ti">加强 INGEVITY+ 远端疲劳断裂测试和产品优化</span></div>
+    <div class="bd"><div class="k">做什么</div><div>针对 SDL 远端电极间段断裂（LIFE-LBBAP 0.4% vs 无腔 0.04%），增加 >12° 弯曲 + 深间隔侧向力复合载荷测试；评估远端刚度分布、电极间段长度与导体结构；建立真实世界断裂事件 FA 闭环。</div>
+      <div class="k">为什么</div><div>雅培 UltiPace 以「14.5 mm 无柔性区 + 2 mm 螺旋 + 400M 循环零断裂」作核心卖点；波科虽也有 400M 零断裂，但真实世界 207 例曾报 1 例螺旋断裂，需靠测试数据定位薄弱点并做产品优化。</div>
+      <div class="k">验收指标</div><div>复合载荷下 10 年 / 400M 循环零断裂；弯曲疲劳极限 >12°；深间隔拔出 / 移位率不高于现行 INGEVITY+。</div></div></div>
+  <div class="rec"><div class="hd"><span class="pl p1">P1-3</span><span class="ti">ULTRA ICE 引导的 CSP 套件（影像 + 鞘 + 标尺 + 球囊）</span></div>
+    <div class="bd"><div class="k">做什么</div><div>将 ULTRA ICE、SSPC NXT、Axis C 鞘、深度标尺与球囊外鞘打包为「ICE-guided LBBAP」套件；做 ICE 与透视的共配准显示、间隔厚度与靶点标注、穿孔预警。</div>
+      <div class="k">为什么</div><div>ICE 是波科相对美敦力 / 雅培 / 百多力的独有资产；竞品都在拼鞘的弯型，波科可拼「看得见、量得准」，并借此缩短学习曲线、降低穿孔并发症。</div>
+      <div class="k">验收指标</div><div>ICE 引导下间隔穿孔率、重新定位次数、透视时间；新术者独立完成率；套件注册与适应证路径。</div></div></div>
+  <div class="rec"><div class="hd"><span class="pl p1">P1-4</span><span class="ti">MRI / 放疗标签扩展</span></div>
+    <div class="bd"><div class="k">做什么</div><div>针对 LBBAP 导线位置单独做 MRI 加热 / 力效应与 Day-Zero 扫描验证；评估放疗耐受标签（对标 RadiaSure 的 99% 癌症放疗剂量）。</div>
+      <div class="k">为什么</div><div>LBBAP 电极位于间隔深部，不能直接沿用 RV 导线的 MRI 数据；美敦力已用 Day Zero MRI + RadiaSure 形成标签壁垒，肿瘤合并症是起搏患者高频共病。</div>
+      <div class="k">验收指标</div><div>LBBAP 导线 + 起搏器组合的 1.5T / 3T 扫描条件与零等待标签；放疗剂量—性能曲线与标注。</div></div></div>
+
+  <div class="rec"><div class="hd"><span class="pl p1">P1-5</span><span class="ti">FineLine II EZ 国产化 + 螺旋导电改造：做成主推 CSP 导线</span></div>
+    <div class="bd"><div class="k">做什么</div><div>推进 FineLine II EZ（5.1F / 1.7 mm，共径向绕制双股螺旋导体、3 层绝缘、固定螺旋无活动部件、IROX 涂层头端）国产化：① 产线与供应链本地化；② 改变螺旋导电结构：在保留细径、甘露醇保护帽与激素释放结构的前提下，评估共径向双股绕制与镍钴合金 / 银芯导体的替代方案，看能否进一步做细或提高抗弯折；③ 头端导电设计：IROX 涂层钛电极与固定螺旋一体结构，目标急性 / 慢性阈值不高于原研、极化电位更低；④ 定位为主推 CSP 导线：国产化 + 螺旋导电改造后作为 LBBAP 首选术式导线，覆盖常规起搏、细血管入路和成本敏感市场；INGEVITY+ 保留给高难度 / 深间隔病例和既有植入习惯。</div>
+      <div class="k">为什么</div><div>FineLine II EZ 是目前最细的 SDL 之一（5.1F），头端无活动部件、涂层降阈值这些设计已经过长期验证；把它做成国产主推 CSP 导线，既能补上控费环境下的成本与供应短板，也能用 SDL 的操作手感降低新术者学习曲线；但导线是长周期植入物，改螺旋或头端设计必须用台架加长期随访数据说话。</div>
+      <div class="k">验收指标</div><div>国产化后 1.5T MRI 条件不变；急性 / 慢性阈值、阻抗、感知与原研偏差在预设范围内；>12° 弯曲 + 400M 循环疲劳测试不劣于原研；作为主推 CSP 导线，LBBAP 成功率、阈值与夺获保持不低于 INGEVITY+ 现有水平（95.6%）；国产化 BOM 成本降幅与年产能；12 个月无结构失效。</div></div></div>
+  <h3>P2（18–36 个月）：无导线 LBBAP 只做预研，不仓促 FIM</h3>
+  <div class="rec"><div class="hd"><span class="pl p2">P2-1</span><span class="ti">无导线 LBBAP 预研：固定、贴靠、可取出</span></div>
+    <div class="bd"><div class="k">做什么</div><div>动物模型（6–12 月）解决三件事：① 垂直室间隔的可控贴靠（3D 调弯 + ICE / 透视共配准）；② 固定力（螺旋 / 倒钩 / 抓取，明确拔出阈值与组织学）；③ 长期内皮化后的可取出性。同步评估 EMPOWER 下一代「模块化 + 可升级」路线：先占 S-ICD 患者的起搏升级，再视 Aveir CSP redesign 结果决定是否跟进 LBBAP 无导线。</div>
+      <div class="k">为什么</div><div>雅培 LEAP2 的教训明确：深部间隔固定是独立工程难题（3/18 脱位、1 月 68.4% 无并发症、6/18 夺获漂移）；Aveir CSP 已 redesign，窗口尚未关闭，但用临床 FIM 试错代价高。</div>
+      <div class="k">验收指标</div><div>动物 6 月无脱位；拔出阈值 ≥ 设计目标；取出成功率；夺获类型 6 月稳定；据此决定是否进入 FIM。</div></div></div>
+
+  <h3>组织与协作建议</h3>
+  <div class="grid3">
+    <div class="card"><div class="t">把 CSP 当「术式产品」立项</div><p>设跨职能 CSP 战情室：导线 / 鞘 / ICE / 起搏器算法 / 远程数据 / 市场准入，共用一套 KPI（成功率、穿孔率、夺获保持、寿命、随访完成率）。</p></div>
+    <div class="card"><div class="t">用中国速度做迭代</div><p>Axis C 鞘与环心医疗的本地化合作已起步，FineLine II EZ 国产化同步推进，改完螺旋导电和头端电极后直接作为主推 CSP 导线，靠成本和供应快速铺量；中国多中心真实世界数据则作为算法训练和标签扩展的快速证据池，反哺全球。</p></div>
+    <div class="card"><div class="t">证据节奏要前置</div><p>SYNCHRONICITY 要到 2029 年 11 月才出结果，中间三年用 INSIGHT-LBBA 扩展、LBBAP-only CRT 注册、CSP 专门界面数据、中国专家共识形成「过程证据」，避免招标与指南空窗。</p></div>
+  </div>
+</section>
+
+<!-- 8 风险与口径 -->
+<section>
+  <h2><span class="n">09</span>口径、局限与风险</h2>
+  <div class="card">
+    <p><b>数据口径：</b>本报告基于截至 2026-12-18 的厂商新闻稿、产品页、ClinicalTrials.gov 注册信息与公开会议报道；部分数据为厂商单臂研究 / 早期可行性研究（LEAP2 n=20、ASCEND 205 例 3 个月），不能等同于头对头优效证据。</p>
+    <p><b>时效风险：</b>Vitalis、UltiSynq 刚获 CE / FDA，Aveir CSP 正在 redesign，EMPOWER 仍在审评；获批时间、适应证与标签可能变化，建议每季度更新一次。</p>
+    <p><b>评分说明：</b>图 2 的能力评分为分析团队基于公开信息的主观相对评分（1–5），用于讨论优先级，不作为采购或临床决策依据。</p>
+    <p><b>地区差异：</b>CE、FDA 与中国 NMPA 的获批状态不同；部分产品（如 Axis C 鞘）为中国本地化合作项目，全球可及性待定。</p>
+  </div>
+</section>
+
+<div class="foot">
+  <b>主要公开来源（节选）：</b>
+  <ol>
+    <li>Medtronic. Medtronic receives CE Mark for next-generation portfolio of pacemakers engineered for conduction system pacing. 2026-10-19.</li>
+    <li>Medtronic. Vitalis portfolio product pages: ReSyncra CSP, Restoria CSP, Refina CSP, Confirma; SelectSecure 3830 lead.</li>
+    <li>Zenopa. Hammersmith completes world-first Medtronic Restoria CSP implant. 2026-11-27.</li>
+    <li>BIOTRONIK. World's first and only system CE approved for LBBAP; Amvia Sky / Solia CSP S / Selectra 3D product pages; BIO-LivIQ study press releases (2026-03, 2026-05).</li>
+    <li>Abbott. UltiPace pacing lead; UltiSynq defibrillation lead FDA approval &amp; CE Mark (2026-11-10); ASCEND CSP IDE results (HRS 2026); AVEIR CSP LEAP2 first-in-human chronic evaluation (HRS 2026).</li>
+    <li>Boston Scientific. Conduction System Pacing portfolio (INGEVITY+, SSPC NXT, Helix Locking Tool, OneLINK); INSIGHT-LBBA; SYNCHRONICITY trial (NCT07069738); MODULAR ATP (NCT04798768).</li>
+    <li>ClinicalTrials.gov: NCT07069738 (SYNCHRONICITY); NCT04798768 (MODULAR ATP).</li>
+    <li>Healio / MassDevice / 医谷: HRS 2026 LEAP2 与 ASCEND CSP 报道；BIOTRONIK BIO-LivIQ 报道。</li>
+  </ol>
+</div>
+</main>
+</div>
+<script>
+(function(){
+  function layout(){
+    var lanes=document.querySelectorAll('.lane');
+    for(var k=0;k<lanes.length;k++){
+      var lane=lanes[k], cards=lane.querySelectorAll('.ev');
+      if(!cards.length) continue;
+      var W=lane.clientWidth||936, CW=W<760?154:176, GAP=7, PAD=7;
+      var items=[];
+      for(var i=0;i<cards.length;i++){
+        var c=cards[i];
+        c.style.position='absolute'; c.style.width=CW+'px'; c.style.margin='0';
+        c.style.visibility='hidden'; c.classList.remove('flip');
+        var y=parseFloat(c.getAttribute('data-y')), m=parseFloat(c.getAttribute('data-m')||'6');
+        items.push({el:c, x:(((y-2024)*12+(m-0.5))/72)*W, h:c.offsetHeight});
+      }
+      items.sort(function(p,q){return p.x-q.x;});
+      var rows=[];
+      for(i=0;i<items.length;i++){
+        var it=items[i];
+        var flip=(it.x+CW+6>W)&&(it.x>CW+20);
+        it.el.classList.toggle('flip',flip);
+        it.left=Math.max(0,Math.min(W-CW,flip?it.x-CW:it.x));
+        var r;
+        for(r=0;r<rows.length;r++){
+          var ok=true, rc=rows[r].rects;
+          for(var j=0;j<rc.length;j++){
+            if(!(it.left+CW+GAP<=rc[j].l||rc[j].r+GAP<=it.left)){ok=false;break;}
+          }
+          if(ok) break;
+        }
+        if(r===rows.length) rows.push({rects:[],items:[],h:0});
+        rows[r].rects.push({l:it.left,r:it.left+CW});
+        rows[r].items.push(it);
+        rows[r].h=Math.max(rows[r].h,it.h);
+      }
+      var top=PAD;
+      for(r=0;r<rows.length;r++){
+        for(var j2=0;j2<rows[r].items.length;j2++){
+          var e=rows[r].items[j2].el;
+          e.style.left=rows[r].items[j2].left+'px';
+          e.style.top=top+'px';
+          e.style.visibility='visible';
+        }
+        top+=rows[r].h+GAP;
+      }
+      lane.style.height=(top-PAD+GAP)+'px';
+    }
+  }
+  if(document.readyState==='complete') layout(); else window.addEventListener('load',layout);
+  window.addEventListener('resize',function(){clearTimeout(window.__tlT);window.__tlT=setTimeout(layout,120);});
+  window.addEventListener('beforeprint',layout);
+})();
+</script>
+<!-- PW_GATE_V1 -->
+<div id="pw-gate" role="dialog" aria-modal="true" aria-label="访问验证">
+  <div class="pw-card" id="pw-card">
+    <div class="pw-kicker">CIED DATA DASHBOARD</div>
+    <h2>访问验证</h2>
+    <p class="pw-desc">本页为内部资料，请输入访问口令后继续观看</p>
+    <input class="pw-input" id="pw-input" type="password" placeholder="请输入访问口令" autocomplete="off">
+    <button class="pw-btn" id="pw-btn" type="button">继续观看</button>
+    <div class="pw-err" id="pw-err"></div>
+  </div>
+</div>
+
+<script id="pw-gate-js">
+/* PW_GATE_V2 - 会话级按页解锁：Cookie 存已解锁页清单，浏览器关闭即失效 */
+(function(){
+  var PW='boston', KEY='pw_gate_pages';
+  var PAGE=location.pathname.split('/').pop().split('?')[0];
+  var gate=document.getElementById('pw-gate');
+  if(!gate) return;
+  var input=document.getElementById('pw-input'), btn=document.getElementById('pw-btn'),
+      err=document.getElementById('pw-err'), card=document.getElementById('pw-card');
+  function unlockedList(){
+    var m=document.cookie.match(/(?:^|;\s*)pw_gate_pages=([^;]+)/);
+    if(!m) return [];
+    try{ return JSON.parse(decodeURIComponent(m[1])); }catch(e){ return []; }
+  }
+  function isOpen(){ return unlockedList().indexOf(PAGE)>=0; }
+  function markOpen(){
+    var a=unlockedList();
+    if(a.indexOf(PAGE)<0) a.push(PAGE);
+    document.cookie=KEY+'='+encodeURIComponent(JSON.stringify(a))+'; path=/; SameSite=Lax';
+  }
+  function show(){
+    gate.style.display='none';
+    document.documentElement.classList.remove('pw-locked');
+    document.body.classList.remove('pw-locked');
+  }
+  function unlock(){ markOpen(); show(); }
+  if(isOpen()){ show(); return; }
+  document.documentElement.classList.add('pw-locked');
+  document.body.classList.add('pw-locked');
+  function check(){
+    var v=(input.value||'').trim().toLowerCase();
+    if(v===PW.toLowerCase()){ unlock(); }
+    else{ err.textContent='口令不正确，请重试'; card.classList.remove('pw-shake'); void card.offsetWidth; card.classList.add('pw-shake'); input.value=''; input.focus(); }
+  }
+  btn.addEventListener('click',check);
+  input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); check(); } });
+  setTimeout(function(){ input.focus(); },80);
+})();
+</script>
+</body>
+</html>
