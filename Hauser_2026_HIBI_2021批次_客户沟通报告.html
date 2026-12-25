@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hauser 2026 HIBI 安全信号 — 2021 批次与 SMR6 客户沟通</title>
+<style>
+:root{
+ --navy:#003C71; --purple:#8800CC; --cyan:#00BECC;
+ --navy-pale:#EAF2F8; --purple-pale:#F5EBFB; --cyan-pale:#E6F8FA;
+ --bg:#F4F8FC; --card:#fff; --ink:#142B44; --muted:#5B6E84; --line:#CFE2EC;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6}
+.hero{background:linear-gradient(90deg,#003C71 0 33.3%,#8800CC 33.3% 66.6%,#00BECC 66.6% 100%) bottom/100% 6px no-repeat,linear-gradient(105deg,#00294F 0%,#003C71 62%,#5B1A85 100%);color:#fff;padding:30px 40px 26px}
+.hero .kicker{font-size:11.5px;letter-spacing:1.5px;opacity:.85}
+.hero h1{margin:8px 0 6px;font-size:25px;font-weight:650;line-height:1.35}
+.hero .sub{opacity:.9;font-size:12.5px;max-width:1050px}
+.hero .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.hero .tags span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:3px 11px;border-radius:20px;font-size:11.5px}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 28px 64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 24px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,59,115,.04)}
+h2{font-size:17px;color:var(--navy);margin:0 0 12px;padding-left:11px;border-left:4px solid var(--purple);line-height:1.3}
+h3{font-size:14px;color:var(--navy);margin:14px 0 6px}
+p{margin:6px 0}
+.lead{font-size:14.5px;background:var(--navy-pale);border-left:4px solid var(--purple);padding:11px 15px;border-radius:0 8px 8px 0;margin:0 0 12px}
+.lead b{color:var(--purple)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:8px;padding:12px 15px}
+.kpi .n{font-size:27px;font-weight:750;color:var(--navy);line-height:1.1}
+.kpi .l{font-size:11.5px;color:var(--muted);margin-top:4px}
+.kpi.purple{border-top-color:var(--purple);background:var(--purple-pale)} .kpi.purple .n{color:var(--purple)}
+.kpi.cyan{border-top-color:var(--cyan);background:var(--cyan-pale)} .kpi.cyan .n{color:var(--navy)}
+.chart{width:100%;overflow-x:auto;margin:10px 0}
+.chart svg{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:8px;padding:13px 16px;background:#F8FBFE}
+.box h4{margin:0 0 7px;font-size:13.5px;color:var(--navy)}
+.box.purple{background:var(--purple-pale);border-color:#DFC0EF} .box.purple h4{color:var(--purple)}
+.box.cyan{background:var(--cyan-pale);border-color:#9FE2E8} .box.cyan h4{color:var(--navy)}
+.box.navy{background:var(--navy-pale);border-color:#BFE9EE} .box.navy h4{color:var(--navy)}
+ul,ol{margin:5px 0;padding-left:19px} li{margin:3px 0}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin:8px 0}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600;font-size:11.5px;white-space:nowrap}
+td{padding:7px 10px;border-bottom:1px solid #E6F0F6;vertical-align:top}
+tr:hover td{background:var(--navy-pale)}
+.tag{display:inline-block;padding:1px 8px;border-radius:4px;font-size:11px;font-weight:650;color:#fff;white-space:nowrap}
+.t-p{background:var(--purple)} .t-n{background:var(--navy)} .t-c{background:var(--cyan);color:var(--navy)} .t-g{background:#5B6E84}
+details{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:#F8FBFE}
+details summary{cursor:pointer;padding:9px 14px;font-weight:650;font-size:13px;color:var(--navy)}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .body{padding:10px 15px}
+.qa{border:1px solid var(--line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+.qa .q{background:var(--navy-pale);padding:9px 14px;font-weight:650;color:var(--navy);font-size:13.5px;cursor:pointer}
+.qa .a{padding:10px 14px;font-size:13px;background:#fff}
+.qa .a b{color:var(--purple)}
+.small{font-size:11.5px;color:var(--muted)}
+.note{font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+footer{margin-top:20px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media print{body{background:#fff}.hero{background:linear-gradient(90deg,#003C71 0 33.3%,#8800CC 33.3% 66.6%,#00BECC 66.6% 100%) bottom/100% 6px no-repeat,var(--navy)!important;-webkit-print-color-adjust:exact}.card,.box,.qa{box-shadow:none;break-inside:avoid}}
+</style>
+<style id="pw-gate-css">
+/* PW_GATE_V1 */
+html.pw-locked, body.pw-locked{overflow:hidden !important}
+#pw-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#16293F 0%,#1E2761 52%,#2E4A8F 100%);
+  font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;padding:24px}
+#pw-gate .pw-card{width:min(420px,100%);background:#fff;border-radius:14px;padding:34px 32px 28px;
+  box-shadow:0 24px 70px rgba(0,0,0,.32);text-align:center}
+#pw-gate .pw-kicker{font-size:11px;letter-spacing:2.4px;color:#8A94A8;font-weight:700}
+#pw-gate h2{font-size:20px;color:#1E2761;margin:12px 0 6px}
+#pw-gate .pw-desc{font-size:13px;color:#5B6680;margin:0 0 20px;line-height:1.6}
+#pw-gate .pw-input{width:100%;height:44px;border:1px solid #D7DFEC;border-radius:8px;padding:0 14px;
+  font-size:15px;box-sizing:border-box;outline:none;text-align:center;letter-spacing:.5px;color:#1B2440}
+#pw-gate .pw-input:focus{border-color:#2E4A8F;box-shadow:0 0 0 3px rgba(46,74,143,.12)}
+#pw-gate .pw-btn{margin-top:12px;width:100%;height:44px;border:0;border-radius:8px;background:#1E2761;
+  color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+#pw-gate .pw-btn:hover{background:#2E4A8F}
+#pw-gate .pw-err{min-height:18px;margin-top:9px;font-size:12.5px;color:#C0392B}
+#pw-gate .pw-shake{animation:pw-shake .35s ease}
+@keyframes pw-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+</style>
+</head>
+<body>
+<!-- PW_GATE_V1 -->
+<div id="pw-gate" role="dialog" aria-modal="true" aria-label="访问验证">
+  <div class="pw-card" id="pw-card">
+    <div class="pw-kicker">CIED DATA DASHBOARD</div>
+    <h2>访问验证</h2>
+    <p class="pw-desc">本页为内部资料，请输入访问口令后继续观看</p>
+    <input class="pw-input" id="pw-input" type="password" placeholder="请输入访问口令" autocomplete="off">
+    <button class="pw-btn" id="pw-btn" type="button">继续观看</button>
+    <div class="pw-err" id="pw-err"></div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="kicker">BOSTON SCIENTIFIC · ACCOLADE / SMR6 · 文献解读与客户沟通</div>
+  <h1>2021 年生产起搏器高电池内阻（HIBI）安全信号</h1>
+  <div class="sub">Hauser RG, et al. <i>High Internal Battery Impedance in Pacemakers Built in 2021: A Safety Signal.</i> Heart Rhythm Pre-proof（2026-12-13 接收，DOI 10.1016/j.hrthm.2026.12.028，PMID 43228026）｜结合内部《ACCOLADE SMR6 FAQ（20260319）》</div>
+  <div class="tags"><span>数据截至 2026-08-31 MAUDE</span><span>47,057 份报告筛查</span><span>2026-12-26</span></div>
+</div>
+<div class="wrap">
+
+<!-- 1 执行摘要 -->
+<div class="card">
+  <h2>一、一句话结论</h2>
+  <div class="lead"><b>这是监测算法生效后被「看见」的安全信号，不是故障爆发。</b>2021/03–09 生产的 Accolade 家族在 HIBI 归因报告中显著聚集（月均 193.3 台 vs 相邻月份 ≤7 台）；上报高度集中于 2026 年（1,103 例，81.5%），与 SMR5/6 改进电池内阻监测算法、Code 1003 报警能力提升的时间窗吻合。<b>0 例死亡或严重伤害归因</b>；SMR6 已阻断无线 ZIP 诱发 Safety Mode 的关键路径，2021 批次在此之上叠加主动核查与随访。</div>
+  <div class="kpis">
+    <div class="kpi purple"><div class="n">1,353</div><div class="l">2021/03–09 产 HIBI 归因器械</div></div>
+    <div class="kpi purple"><div class="n">≈28×</div><div class="l">相对相邻月份聚集倍数</div></div>
+    <div class="kpi"><div class="n">81.5%</div><div class="l">上报落在 2026/01–08（1,103 例）</div></div>
+    <div class="kpi cyan"><div class="n">99.9%</div><div class="l">记录 Code 1003 负载电压警报</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">归因死亡或严重伤害</div></div>
+    <div class="kpi"><div class="n">49/49</div><div class="l">返厂分析无壳体内部测量</div></div>
+  </div>
+</div>
+
+<!-- 2 生产时间 -->
+<div class="card">
+  <h2>二、生产时间：2021 年 3–9 月高度聚集</h2>
+  <div class="chart">
+  <svg viewBox="0 0 1080 250" width="100%" style="min-width:760px" role="img" aria-label="按生产时段统计的HIBI归因器械数量">
+    <text x="62" y="20" font-size="12" font-weight="650" fill="#003C71">各生产时段 HIBI 归因器械数（台）｜紫色 = 2021/03–09 聚集窗口，深蓝 = 其他时段</text>
+    <g transform="translate(62,10)"><rect x="0" y="-8" width="13" height="8" fill="#003C71"/><text x="17" y="-1" font-size="9" fill="#5B6E84">其他时段</text><rect x="86" y="-8" width="13" height="8" fill="#8800CC"/><text x="103" y="-1" font-size="9" fill="#8800CC">2021/03–09 聚集窗口</text></g>
+    <line x1="62" y1="205" x2="1060" y2="205" stroke="#7CCBD6" stroke-width="1.5"/>
+    <line x1="62" y1="158" x2="1060" y2="158" stroke="#DCECF3"/>
+    <line x1="62" y1="111" x2="1060" y2="111" stroke="#DCECF3"/>
+    <line x1="62" y1="64" x2="1060" y2="64" stroke="#DCECF3"/>
+    <text x="54" y="209" text-anchor="end" font-size="10.5" fill="#5B6E84">0</text>
+    <text x="54" y="162" text-anchor="end" font-size="10.5" fill="#5B6E84">100</text>
+    <text x="54" y="115" text-anchor="end" font-size="10.5" fill="#5B6E84">200</text>
+    <text x="54" y="68" text-anchor="end" font-size="10.5" fill="#5B6E84">300</text>
+    <g fill="#003C71"><rect x="72" y="201.8" width="38" height="3.2"/><rect x="126" y="200.3" width="38" height="4.7"/><rect x="180" y="201.8" width="38" height="3.2"/><rect x="234" y="203.4" width="38" height="1.6"/><rect x="288" y="202.2" width="38" height="2.8"/><rect x="342" y="202.7" width="38" height="2.3"/><rect x="396" y="201.7" width="38" height="3.3"/></g>
+    <g fill="#8800CC"><rect x="450" y="164.3" width="38" height="40.7"/><rect x="504" y="77.3" width="38" height="127.7"/><rect x="558" y="83.1" width="38" height="121.9"/><rect x="612" y="55.8" width="38" height="149.2"/><rect x="666" y="131.5" width="38" height="73.5"/><rect x="720" y="132.4" width="38" height="72.6"/><rect x="774" y="162.2" width="38" height="42.8"/></g>
+    <g fill="#003C71"><rect x="828" y="202.2" width="38" height="2.8"/><rect x="882" y="201.1" width="38" height="3.9"/><rect x="936" y="203.4" width="38" height="1.6"/><rect x="990" y="203.6" width="38" height="1.4"/></g>
+    <g font-size="10.5" fill="#142B44" text-anchor="middle">
+      <text x="91" y="197">6.7</text><text x="145" y="196">10.0</text><text x="199" y="197">6.8</text><text x="253" y="199">3.3</text><text x="307" y="198">6.0</text><text x="361" y="198">5.0</text><text x="415" y="197">7.0</text>
+      <text x="469" y="158" fill="#8800CC" font-weight="700">86</text><text x="523" y="71" fill="#8800CC" font-weight="700">275</text><text x="577" y="77" fill="#8800CC" font-weight="700">263</text><text x="631" y="50" fill="#8800CC" font-weight="700">322</text><text x="685" y="126" fill="#8800CC" font-weight="700">159</text><text x="739" y="127" fill="#8800CC" font-weight="700">157</text><text x="793" y="156" fill="#8800CC" font-weight="700">91</text>
+      <text x="847" y="198">6.0</text><text x="901" y="197">8.5</text><text x="955" y="199">2.3</text><text x="1009" y="199">0</text>
+    </g>
+    <g font-size="9.8" fill="#5B6E84" text-anchor="middle">
+      <text x="91" y="222">18Q4</text><text x="145" y="222">19H1</text><text x="199" y="222">19H2</text><text x="253" y="222">20H1</text><text x="307" y="222">20H2</text><text x="361" y="222">21/01</text><text x="415" y="222">21/02</text>
+      <text x="469" y="222" fill="#8800CC" font-weight="700">03</text><text x="523" y="222" fill="#8800CC" font-weight="700">04</text><text x="577" y="222" fill="#8800CC" font-weight="700">05</text><text x="631" y="222" fill="#8800CC" font-weight="700">06</text><text x="685" y="222" fill="#8800CC" font-weight="700">07</text><text x="739" y="222" fill="#8800CC" font-weight="700">08</text><text x="793" y="222" fill="#8800CC" font-weight="700">09</text>
+      <text x="847" y="222">10</text><text x="901" y="222">11-12</text><text x="955" y="222">22H1</text><text x="1009" y="222">22H2</text>
+    </g>
+    <rect x="448" y="232" width="368" height="2.5" fill="#8800CC"/>
+    <text x="632" y="246" text-anchor="middle" font-size="10.5" fill="#8800CC" font-weight="650">2021/03–09：1,353 台 · 月均 193.3 台 · 4–6 月占 64%</text>
+  </svg>
+  </div>
+  <div class="grid3">
+    <div class="box purple"><h4>聚集窗口</h4><div>7 个月 1,353 台，月均 <b>193.3</b> 台；6 月峰值 322 台</div></div>
+    <div class="box navy"><h4>相邻基线</h4><div>2021/01、02、10 仅 <b>5 / 7 / 6</b> 台；其余各期 ≤10 台/月</div></div>
+    <div class="box cyan"><h4>产量检验</h4><div>若仅用产量解释，需约为相邻月产量 <b>28 倍</b>；2019/20 产器械检测机会相同</div></div>
+  </div>
+  <details><summary>展开文献 Table 1 全量数据（18 个生产时段）</summary><div class="body">
+  <table><thead><tr><th>生产时段</th><th class="num">月数</th><th class="num">HIBI 归因器械</th><th class="num">月均</th></tr></thead><tbody>
+  <tr><td>2018/10–12</td><td class="num">3</td><td class="num">20</td><td class="num">6.7</td></tr>
+  <tr><td>2019/01–06</td><td class="num">6</td><td class="num">60</td><td class="num">10.0</td></tr>
+  <tr><td>2019/07–12</td><td class="num">6</td><td class="num">41</td><td class="num">6.8</td></tr>
+  <tr><td>2020/01–06</td><td class="num">6</td><td class="num">20</td><td class="num">3.3</td></tr>
+  <tr><td>2020/07–12</td><td class="num">6</td><td class="num">36</td><td class="num">6.0</td></tr>
+  <tr><td>2021/01</td><td class="num">1</td><td class="num">5</td><td class="num">5.0</td></tr>
+  <tr><td>2021/02</td><td class="num">1</td><td class="num">7</td><td class="num">7.0</td></tr>
+  <tr style="background:#F5EBFB;color:#8800CC;font-weight:650"><td>2021/03</td><td class="num">1</td><td class="num">86</td><td class="num">86.0</td></tr>
+  <tr style="background:#F5EBFB;color:#8800CC;font-weight:650"><td>2021/04</td><td class="num">1</td><td class="num">275</td><td class="num">275.0</td></tr>
+  <tr style="background:#F5EBFB;color:#8800CC;font-weight:650"><td>2021/05</td><td class="num">1</td><td class="num">263</td><td class="num">263.0</td></tr>
+  <tr style="background:#F5EBFB;color:#8800CC;font-weight:650"><td>2021/06</td><td class="num">1</td><td class="num">322</td><td class="num">322.0</td></tr>
+  <tr style="background:#F5EBFB;color:#8800CC;font-weight:650"><td>2021/07</td><td class="num">1</td><td class="num">159</td><td class="num">159.0</td></tr>
+  <tr style="background:#F5EBFB;color:#8800CC;font-weight:650"><td>2021/08</td><td class="num">1</td><td class="num">157</td><td class="num">157.0</td></tr>
+  <tr style="background:#F5EBFB;color:#8800CC;font-weight:650"><td>2021/09</td><td class="num">1</td><td class="num">91</td><td class="num">91.0</td></tr>
+  <tr><td>2021/10</td><td class="num">1</td><td class="num">6</td><td class="num">6.0</td></tr>
+  <tr><td>2021/11–12</td><td class="num">2</td><td class="num">17</td><td class="num">8.5</td></tr>
+  <tr><td>2022/01–06</td><td class="num">6</td><td class="num">14</td><td class="num">2.3</td></tr>
+  <tr><td>2022/07–12</td><td class="num">6</td><td class="num">0</td><td class="num">0</td></tr>
+  <tr style="background:#F5EBFB;color:#8800CC;font-weight:700"><td><b>2021/03–09 合计</b></td><td class="num"><b>7</b></td><td class="num"><b>1,353</b></td><td class="num"><b>193.3</b></td></tr>
+  </tbody></table>
+  </div></details>
+</div>
+
+<!-- 3 上报时间：核心论点 -->
+<div class="card">
+  <h2>三、上报时间：为何 2026 年占绝大多数</h2>
+  <div class="lead"><b>核心解读：</b>1,103/1,353（<b>81.5%</b>）事件日期落在 2026/01–08，除 1 例（2024-09）外均始于 2025 年；99.9% 报告含 <b>Code 1003</b>（负载电压警报）。这一时间分布与 <b>SMR5（2025-08 启动）→ SMR6（2026-03 启动）改进电池内阻监测算法</b>的推送窗口高度吻合——<b>Code 1003 报警案例数的上升，主要反映监测与检出能力提升，而非电池故障在 2026 年突然爆发</b>。这也从侧面印证 SMR5/6 阻抗监测算法有效。</div>
+  <div class="chart">
+  <svg viewBox="0 0 1080 265" width="100%" style="min-width:760px" role="img" aria-label="生产窗口、SMR5/6算法推送与上报时间对齐图">
+    <text x="20" y="20" font-size="12" font-weight="650" fill="#003C71">生产窗口 · 算法推送 · 上报集中期：时间对齐</text>
+    <line x1="230" y1="46" x2="1076" y2="46" stroke="#CFE2EC" stroke-width="1.5"/>
+    <g font-size="10" fill="#5B6E84" text-anchor="middle">
+      <text x="277" y="38">2018</text><text x="371" y="38">2019</text><text x="465" y="38">2020</text><text x="559" y="38">2021</text><text x="653" y="38">2022</text><text x="747" y="38">2023</text><text x="841" y="38">2024</text><text x="935" y="38">2025</text><text x="1029" y="38">2026</text>
+    </g>
+    <!-- 泳道1 生产 -->
+    <text x="20" y="82" font-size="11.5" font-weight="650" fill="#003C71">生产</text>
+    <rect x="230" y="66" width="846" height="24" rx="4" fill="#EAF2F8"/>
+    <rect x="528" y="66" width="55" height="24" rx="3" fill="#8800CC"/>
+    <text x="595" y="82" font-size="10.5" fill="#8800CC" font-weight="650">2021/03–09：1,353 台 · 月均 193.3 台</text>
+    <!-- 泳道2 算法/监管 -->
+    <text x="20" y="130" font-size="11.5" font-weight="650" fill="#003C71">算法</text>
+    <rect x="230" y="114" width="846" height="24" rx="4" fill="#EAF2F8"/>
+    <rect x="880" y="114" width="8" height="24" fill="#003C71"/>
+    <rect x="943" y="114" width="55" height="24" rx="3" fill="#003C71"/>
+    <rect x="998" y="114" width="78" height="24" rx="3" fill="#00BECC"/>
+    <text x="970" y="130" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">SMR5</text>
+    <text x="1037" y="130" text-anchor="middle" font-size="9.5" font-weight="700" fill="#003C71">SMR6</text>
+    <text x="600" y="130" font-size="10" fill="#5B6E84">2024-12 FDA I 类召回 → 电池内阻监测算法改进</text>
+    <!-- 泳道3 上报 -->
+    <text x="20" y="178" font-size="11.5" font-weight="650" fill="#003C71">上报</text>
+    <rect x="230" y="162" width="846" height="24" rx="4" fill="#EAF2F8"/>
+    <rect x="888" y="162" width="94" height="24" rx="3" fill="#003C71"/>
+    <rect x="982" y="162" width="63" height="24" rx="3" fill="#8800CC"/>
+    <text x="935" y="178" text-anchor="middle" font-size="9.5" font-weight="650" fill="#fff">250 例</text>
+    <text x="1013" y="178" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">1,103</text>
+    <text x="560" y="178" font-size="10" fill="#5B6E84">2025 年起（仅 1 例 2024-09）→ 2026/01–08 上报激增</text>
+    <!-- 对齐标注 -->
+    <path d="M998 138 L998 160" stroke="#00BECC" stroke-width="2" stroke-dasharray="3 2"/>
+    <path d="M943 138 L943 160" stroke="#003C71" stroke-width="2" stroke-dasharray="3 2"/>
+    <rect x="20" y="208" width="1056" height="44" rx="6" fill="#F5EBFB" stroke="#DFC0EF"/>
+    <text x="36" y="226" font-size="11.5" font-weight="700" fill="#8800CC">时间对齐解读：SMR5/6 算法上线（2025-08 / 2026-03）→ Code 1003 检出增加 → 2026 年上报占 81.5%</text>
+    <text x="36" y="243" font-size="10.5" fill="#5B6E84">生产至事件中位 4.8 年（IQR 4.6–4.9）主要由检测窗口决定；MAUDE 为被动报告，不能计算或推断发生率。</text>
+  </svg>
+  </div>
+  <div class="grid2">
+    <div class="chart">
+    <svg viewBox="0 0 520 150" width="100%" role="img" aria-label="上报年份占比">
+      <text x="10" y="18" font-size="12" font-weight="650" fill="#003C71">上报时间分布（1,353 台去重）</text>
+      <rect x="10" y="40" width="500" height="34" rx="5" fill="#EAF2F8"/>
+      <rect x="10" y="40" width="408" height="34" rx="5" fill="#8800CC"/>
+      <text x="214" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2026/01–08 · 1,103 例 · 81.5%</text>
+      <text x="470" y="62" text-anchor="middle" font-size="10.5" font-weight="650" fill="#003C71">250 例</text>
+      <text x="10" y="94" font-size="10.5" fill="#5B6E84">2025 年及 2024-09（1 例）：剩余 250 例，18.5%</text>
+      <text x="10" y="118" font-size="10.5" fill="#5B6E84">警报代码：Code 1003 记录于 1,352/1,353 份（99.9%）</text>
+      <text x="10" y="138" font-size="10.5" fill="#003C71" font-weight="650">算法有效性的直接体现：内阻异常被提前、主动捕获</text>
+    </svg>
+    </div>
+    <div class="box cyan"><h4>为什么不是「2026 年故障突然增多」</h4>
+      <ul><li>聚集发生在<b>生产端</b>（2021/03–09），不是 2026 年新批次；</li><li>SMR5/6 算法改进后，<b>负载电压警报（Code 1003）</b>被系统性记录；</li><li>临床结局中 <b>0 例死亡/严重伤害归因</b>，3 例 Safety Mode、7 例 ZIP 停用。</li></ul>
+    </div>
+  </div>
+</div>
+
+<!-- 4 器械类型与临床结局 -->
+<div class="card">
+  <h2>四、器械类型与临床结局</h2>
+  <div class="grid2">
+    <div class="chart">
+    <svg viewBox="0 0 520 175" width="100%" role="img" aria-label="器械类型分布">
+      <text x="10" y="18" font-size="12" font-weight="650" fill="#003C71">器械类型（1,353 台）</text>
+      <text x="10" y="50" font-size="11" fill="#142B44">双腔 DR</text>
+      <rect x="100" y="38" width="340" height="20" rx="3" fill="#EAF2F8"/><rect x="100" y="38" width="275" height="20" rx="3" fill="#003C71"/>
+      <text x="385" y="53" font-size="11" font-weight="650" fill="#003C71">80.8% · 1,093（标准 1,031 / 长寿命 62）</text>
+      <text x="10" y="92" font-size="11" fill="#142B44">CRT-P</text>
+      <rect x="100" y="80" width="340" height="20" rx="3" fill="#EAF2F8"/><rect x="100" y="80" width="56" height="20" rx="3" fill="#8800CC"/>
+      <text x="166" y="95" font-size="11" font-weight="650" fill="#8800CC">16.5% · 223</text>
+      <text x="10" y="134" font-size="11" fill="#142B44">单腔 SR</text>
+      <rect x="100" y="122" width="340" height="20" rx="3" fill="#EAF2F8"/><rect x="100" y="122" width="9" height="20" rx="2" fill="#00BECC"/>
+      <text x="118" y="137" font-size="11" font-weight="650" fill="#003C71">2.7% · 37</text>
+      <text x="10" y="166" font-size="10.5" fill="#5B6E84">DR-EL 与 CRT-P 正是 SMR6 因 7.6% 提前更换风险扩大的核心人群</text>
+    </svg>
+    </div>
+    <div class="chart">
+    <svg viewBox="0 0 520 175" width="100%" role="img" aria-label="临床结局与处置">
+      <text x="10" y="18" font-size="12" font-weight="650" fill="#003C71">临床结局与处置</text>
+      <g font-size="11" fill="#142B44">
+        <text x="10" y="48">已更换 PG</text><rect x="112" y="36" width="290" height="18" rx="3" fill="#003C71"/><text x="410" y="50" font-weight="650" fill="#003C71">385 · 28.5%</text>
+        <text x="10" y="78">已建议更换</text><rect x="112" y="66" width="142" height="18" rx="3" fill="#8800CC"/><text x="262" y="80" font-weight="650" fill="#8800CC">188 · 13.9%</text>
+        <text x="10" y="108">继续监测中</text><rect x="112" y="96" width="290" height="18" rx="3" fill="#EAF2F8"/><text x="410" y="110" font-weight="650" fill="#5B6E84">780 · 57.6%</text>
+      </g>
+      <rect x="10" y="128" width="500" height="38" rx="5" fill="#E6F8FA" stroke="#9FE2E8"/>
+      <text x="22" y="145" font-size="11" font-weight="700" fill="#003C71">Safety Mode 3 台 · ZIP 停用 7 台 · 死亡/严重伤害归因 0 例</text>
+      <text x="22" y="160" font-size="10" fill="#5B6E84">2 份死亡报告声明与起搏器无关；MAUDE 无法回答 Code 1003 进展为临床功能障碍的比例</text>
+    </svg>
+    </div>
+  </div>
+</div>
+
+<!-- 5 目前分析 -->
+<div class="card">
+  <h2>五、目前的分析：识别充分，根因透明度不足</h2>
+  <div class="grid3">
+    <div class="box navy"><h4>98.1% / 1,327 份</h4><div>厂商通过器械数据分析识别 HIBI</div></div>
+    <div class="box navy"><h4>99.9% / 1,351 份</h4><div>编码为「电池提前耗竭 code 1057」</div></div>
+    <div class="box purple"><h4>49 / 49 例</h4><div>返厂实验室分析<b>均无</b>壳体内部电压 / 阻抗 / 电流或阴极测量</div></div>
+  </div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="box purple"><h4>矛盾点与未披露机制</h4>
+      <ul><li>结案称「无过程不合规、报废或返工可解释」，但多份报告结论代码标为 <b>manufacturing deficiency</b>；</li><li>厂商未披露 2018-09 后生产器械的 HIBI 机制；FDA Z-1770-2026 原因代码为「Nonconforming Material/Component」。</li></ul>
+    </div>
+    <div class="box cyan"><h4>结论边界（守住三条线）</h4>
+      <ul><li><b>安全信号 ≠ 故障率</b>：不能由 MAUDE 计算或推断发生率；阴性未系统复核，1,353 为最低估计；</li><li><b>过度代表 ≠ 因果定论</b>：需与同期产量比较，原因应由厂商解释；</li><li><b>不是预防性换机指征</b>：作者要求披露根因、明确随访、未升级者尽快升级。</li></ul>
+    </div>
+  </div>
+</div>
+
+<!-- 6 后续动作 -->
+<div class="card">
+  <h2>六、后续动作：Code 1003 三档处置与现场闭环</h2>
+  <div class="chart">
+  <svg viewBox="0 0 1080 170" width="100%" style="min-width:760px" role="img" aria-label="Code 1003 三档处置决策流">
+    <text x="20" y="20" font-size="12" font-weight="650" fill="#003C71">Code 1003 警报处置路径</text>
+    <rect x="20" y="48" width="180" height="60" rx="7" fill="#003C71"/>
+    <text x="110" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Code 1003</text>
+    <text x="110" y="94" text-anchor="middle" font-size="10" fill="#CFE9F7">负载电压警报 · 99.9%</text>
+    <path d="M200 78 L260 78" stroke="#003C71" stroke-width="2"/><polygon points="260,78 252,74 252,82" fill="#003C71"/>
+    <rect x="265" y="34" width="240" height="46" rx="6" fill="#EAF2F8" stroke="#9FE2E8"/>
+    <text x="280" y="54" font-size="11.5" font-weight="700" fill="#003C71">① 多数：继续监测</text><text x="280" y="70" font-size="10" fill="#5B6E84">常规远程随访</text>
+    <rect x="265" y="88" width="240" height="46" rx="6" fill="#EAF2F8" stroke="#9FE2E8"/>
+    <text x="280" y="108" font-size="11.5" font-weight="700" fill="#003C71">② ELEVATED→HIGH 过渡</text><text x="280" y="124" font-size="10" fill="#5B6E84">技术服务部给出更换间隔</text>
+    <rect x="565" y="58" width="235" height="60" rx="6" fill="#F5EBFB" stroke="#8800CC" stroke-width="1.5"/>
+    <text x="580" y="82" font-size="12" font-weight="700" fill="#8800CC">③ ZIP 已停用 → 必须更换</text>
+    <text x="580" y="100" font-size="10" fill="#5B6E84">不等 ERI；停用至可能进入 Safety Mode 约 2 个月</text>
+    <path d="M505 78 L560 78" stroke="#8800CC" stroke-width="2"/><polygon points="560,78 552,74 552,82" fill="#8800CC"/>
+    <rect x="825" y="48" width="235" height="80" rx="6" fill="#E6F8FA" stroke="#00BECC" stroke-width="1.5"/>
+    <text x="840" y="70" font-size="11.5" font-weight="700" fill="#003C71">叠加规则（2021 批次 / SMR6）</text>
+    <text x="840" y="90" font-size="10" fill="#142B44">• 2021/03–09 清单核查与加强随访</text>
+    <text x="840" y="107" font-size="10" fill="#142B44">• 非远程监测、依赖起搏 CRT-P/DR-EL</text>
+    <text x="840" y="122" font-size="10" fill="#142B44">　剩余寿命 &lt;3 年 → 6 个月随访</text>
+  </svg>
+  </div>
+  <table><thead><tr><th style="width:155px">场景</th><th>动作（精简）</th><th style="width:165px">依据</th></tr></thead><tbody>
+  <tr><td><span class="tag t-p">2021/03–09 批次</span></td><td>如有可能导出植入清单，逐台确认 SMR6 与远程监测状态；已升级者纳入加强随访与复核清单（Code 1003 / ZIP / ERI），必要时确认阻抗趋势；ZIP 停用立即更换</td><td>Hauser 信号 + FAQ 三档处置</td></tr>
+  <tr><td><span class="tag t-n">仍为 SMR5 / 未升级</span></td><td>尽快升级 SMR6；存在 Safety Mode 伤害风险且剩余寿命 &lt;4 年者优先升级</td><td>FAQ / FDA Z-1770-2026</td></tr>
+  <tr><td><span class="tag t-c">已升级 SMR6 且正常</span></td><td>远程监测者维持常规随访；非远程监测的起搏器依赖 CRT-P/DR-EL 剩余寿命 &lt;3 年改 6 个月随访</td><td>FAQ – 建议与随访</td></tr>
+  <tr><td><span class="tag t-g">流程与厂商</span></td><td>升级程控仪（截止 2026-06-19）；阻抗警报与更换按投诉流程报技术服务部；跟进 2021 批次根因、49 例分析缺口与随访建议</td><td>FAQ + Hauser 2026</td></tr>
+  </tbody></table>
+  <p class="small"><b>原则：</b>除非技术服务部确认高电池阻抗或 ZIP 已停用，否则不建议单纯因 2021 批次做预防性更换。</p>
+</div>
+
+<!-- 7 客户解释 -->
+<div class="card">
+  <h2>七、结合「我们已有 SMR6」的客户解释</h2>
+  <div class="lead"><b>推荐核心句式：</b>「SMR6 已经就位并阻断可能的危害路径；2021/03–09 批次需要的是在 SMR6 之上多做一步核查与随访。」</div>
+  <div class="chart">
+  <svg viewBox="0 0 1080 195" width="100%" style="min-width:760px" role="img" aria-label="风险链与SMR6防护链">
+    <text x="20" y="20" font-size="12" font-weight="650" fill="#8800CC">风险链（SMR6 出现之前）</text>
+    <g font-size="11" text-anchor="middle">
+      <rect x="20" y="34" width="175" height="42" rx="6" fill="#F5EBFB" stroke="#8800CC"/><text x="107" y="59" fill="#8800CC" font-weight="650">Li/CFx 电池 HIBI</text>
+      <rect x="235" y="34" width="190" height="42" rx="6" fill="#F5EBFB" stroke="#8800CC"/><text x="330" y="59" fill="#8800CC" font-weight="650">高功率 ZIP 电压跌落</text>
+      <rect x="465" y="34" width="170" height="42" rx="6" fill="#F5EBFB" stroke="#8800CC"/><text x="550" y="59" fill="#8800CC" font-weight="650">器件反复复位</text>
+      <rect x="675" y="34" width="210" height="42" rx="6" fill="#8800CC"/><text x="780" y="59" fill="#fff" font-weight="700">不可程控 Safety Mode</text>
+    </g>
+    <g stroke="#8800CC" stroke-width="2" fill="#8800CC"><path d="M195 55 L230 55"/><polygon points="230,55 222,51 222,59"/><path d="M425 55 L460 55"/><polygon points="460,55 452,51 452,59"/><path d="M635 55 L670 55"/><polygon points="670,55 662,51 662,59"/></g>
+    <text x="920" y="59" font-size="11" font-weight="700" fill="#8800CC">0 例归因死亡</text>
+    <text x="20" y="112" font-size="12" font-weight="650" fill="#003C71">防护链（SMR6 已就位）</text>
+    <g font-size="11" text-anchor="middle">
+      <rect x="20" y="126" width="210" height="42" rx="6" fill="#EAF2F8" stroke="#003C71"/><text x="125" y="151" fill="#003C71" font-weight="650">每日带负载测电池电压</text>
+      <rect x="270" y="126" width="215" height="42" rx="6" fill="#EAF2F8" stroke="#003C71"/><text x="377" y="151" fill="#003C71" font-weight="650">5 天中 4 天低 → ELEVATED</text>
+      <rect x="525" y="126" width="225" height="42" rx="6" fill="#00BECC"/><text x="637" y="151" fill="#003C71" font-weight="700">单次 &lt;2.1 V → HIGH 停用 ZIP</text>
+      <rect x="790" y="126" width="270" height="42" rx="6" fill="#E6F8FA" stroke="#00BECC" stroke-width="1.5"/><text x="925" y="151" fill="#003C71" font-weight="700">阻断无线诱发 Safety Mode</text>
+    </g>
+    <g stroke="#003C71" stroke-width="2" fill="#003C71"><path d="M230 147 L265 147"/><polygon points="265,147 257,143 257,151"/><path d="M485 147 L520 147"/><polygon points="520,147 512,143 512,151"/><path d="M750 147 L785 147"/><polygon points="785,147 777,143 777,151"/></g>
+    <text x="20" y="188" font-size="10.5" fill="#5B6E84">边界：SMR6 不改变电池内阻本身；ZIP 停用后仍有约 2 个月有线遥测诱发窗口 → ZIP 停用及时更换、不适用一周后回院规则</text>
+  </svg>
+  </div>
+  <div class="chart">
+  <svg viewBox="0 0 1080 105" width="100%" style="min-width:760px" role="img" aria-label="SMR6 寿命权衡">
+    <text x="20" y="20" font-size="12" font-weight="650" fill="#003C71">SMR6 已知权衡（CRT-P / DR-EL）</text>
+    <rect x="20" y="36" width="800" height="32" rx="4" fill="#00BECC"/><text x="420" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#003C71">92.4% 不受影响</text>
+    <rect x="820" y="36" width="66" height="32" rx="3" fill="#8800CC"/><text x="853" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">7.6%</text>
+    <text x="900" y="50" font-size="10.5" fill="#142B44">提前停用 ZIP</text>
+    <text x="900" y="65" font-size="10.5" fill="#8800CC" font-weight="650">平均寿命 −11%</text>
+    <text x="20" y="92" font-size="10.5" fill="#5B6E84">加权整体寿命影响约 1%；换取把不可见、可能致晕厥/死亡的 Safety Mode 风险，转化为可见、可量化、可处置的风险。SMR7 预计 2027 H1 提交监管。</text>
+  </svg>
+  </div>
+  <h3>客户常见问题（点击展开）</h3>
+  <details class="qa"><summary>Q1｜我植入的起搏器是不是有严重缺陷？</summary><div class="a">这是基于 FDA MAUDE 公开数据的<b>「安全信号」</b>，不是故障率，也没有归因任何死亡或严重伤害。2026 年案例增多反映 SMR5/6 内阻监测算法改进后 Code 1003 检出更充分。已完成 SMR6 升级者针对最关键危害路径已处于当前最完善防护之下；我们只需把 2021 批次单独列出来多做一次核对确认。</div></details>
+  <details class="qa"><summary>Q2｜既然已有 SMR6，为什么还要额外随访？</summary><div class="a">不是失效，而是<b>分工不同</b>。SMR6 提前停用无线 ZIP，阻止居家环境突发进入不可程控 Safety Mode，但<b>不改变电池内阻</b>。ZIP 停用后仍有约 2 个月窗口可能因有线程控进入 Safety Mode，因此配套规则为「ZIP 停用→及时更换；起搏器依赖且非远程监测的 CRT-P/DR-EL 剩余寿命 &lt;3 年→6 个月随访」。2021 批次只是这些规则执行时的结果。</div></details>
+  <details class="qa"><summary>Q3｜是否要把所有 2021 年 Accolade 都预防性换掉？</summary><div class="a"><b>没有。</b>作者明确 MAUDE 不能计算发生率，只提出安全信号，要求披露根因、明确随访、未升级者尽快升级 SMR5/SMR6。我们的口径一致：<b>除非技术服务部确认高电池阻抗或 ZIP 已停用，否则不建议单纯因批次而预防性更换</b>；按 Code 1003 三档处置。</div></details>
+  <details class="qa"><summary>Q4｜49 例返厂「无内部发现」却结论为制造缺陷，怎么解释？</summary><div class="a">如实说明这是当前的<b>透明度缺口</b>，不替厂商下结论：49 例未报告壳体内部电压/阻抗/电流或阴极测量，但多份结案报告结论代码标为 manufacturing deficiency。这也是 Hauser 呼吁厂商公开 2018-09 后 HIBI 机制的原因；客户关切按投诉流程反馈 BSC 技术服务部，并跟进正式说明与 SMR7。</div></details>
+  <details class="qa"><summary>Q5｜患者仍在 SMR5 或未升级，怎么办？</summary><div class="a">SMR5 未按设计完全禁用自动 ZIP 唤醒，仍存在环境中诱发 Safety Mode 的残留风险，应<b>尽快升级 SMR6</b>。对存在 Safety Mode 伤害风险且剩余寿命不足 4 年者，建议程控升级前先到诊所做带负载电池阻抗测试。</div></details>
+  <details class="qa"><summary>Q6｜7.6% 提前更换和 1% 寿命缩短怎么交代？</summary><div class="a">这是 SMR6 已写入 FAQ 的权衡：7.6% 的 CRT-P/DR-EL 因阻抗测试过早停用 ZIP，平均缩短约 11% 寿命；92.4% 不受影响，加权整体约 1%。换来的是把<b>不可见、可能致晕厥/死亡的安全模式风险</b>，转化为<b>可见、可量化、可通过随访与及时更换处置的风险</b>。ZIP 停用后不要继续等到 ERI。</div></details>
+</div>
+
+<!-- 8 来源 -->
+<div class="card">
+  <h2>八、来源与边界</h2>
+  <div class="small">
+    1. Hauser RG, Kapphahn-Bergs M, Witt D, Sengupta JD. <i>High Internal Battery Impedance in Pacemakers Built in 2021: A Safety Signal.</i> Heart Rhythm, Journal Pre-proof, DOI 10.1016/j.hrthm.2026.12.028, PII S1547-5271(26)03108-5, PMID 43228026；收稿 2026-09-15，接收 12-13；无资助、无利益冲突。<br>
+    2. FDA 记录：Z-0822~0827-2025（初次召回，2024-12-12 启动 / 2025-01-10 公示）；Z-0079~0105-2026（SMR5，2025-08 启动 / 2025-10-10 公示）；Z-1770/1771-2026（SMR6，2026-03-19 启动 / 2026-04-24 公示）。<br>
+    3. 内部材料：《20260319_AccoladeHiBatt_FAQ_SMR6postSMR5-CN_中文翻译.docx》及 accolade-smr6-faq-overview；Hauser RG, et al. Heart Rhythm O2 2025;6:1053–1059（Safety Mode 临床后果）。
+  </div>
+  <p class="note"><b>使用边界：</b>「2026 年上报集中反映 SMR5/6 算法有效性」为基于时间窗吻合的解读，文献原文表述为生产至事件中位 4.8 年「主要由检测窗口决定」；MAUDE 不能计算或推断发生率。具体患者处置以药监正式通知、技术服务部个案评估及当地法规为准。<b>一句话收尾：</b>SMR6 已把不可见的 Safety Mode 风险变成可见、可管理；2021/03–09 批次再叠一层主动确认即可。</p>
+</div>
+
+<footer>内部沟通材料 · 三色 logo 配色（#003C71 / #8800CC / #00BECC）· 2026-12-26</footer>
+</div>
+
+<script id="pw-gate-js">
+/* PW_GATE_V2 - 会话级按页解锁：Cookie 存已解锁页清单，浏览器关闭即失效 */
+(function(){
+  var PW='boston', KEY='pw_gate_pages';
+  var PAGE=location.pathname.split('/').pop().split('?')[0];
+  var gate=document.getElementById('pw-gate');
+  if(!gate) return;
+  var input=document.getElementById('pw-input'), btn=document.getElementById('pw-btn'),
+      err=document.getElementById('pw-err'), card=document.getElementById('pw-card');
+  function unlockedList(){
+    var m=document.cookie.match(/(?:^|;\s*)pw_gate_pages=([^;]+)/);
+    if(!m) return [];
+    try{ return JSON.parse(decodeURIComponent(m[1])); }catch(e){ return []; }
+  }
+  function isOpen(){ return unlockedList().indexOf(PAGE)>=0; }
+  function markOpen(){
+    var a=unlockedList();
+    if(a.indexOf(PAGE)<0) a.push(PAGE);
+    document.cookie=KEY+'='+encodeURIComponent(JSON.stringify(a))+'; path=/; SameSite=Lax';
+  }
+  function show(){
+    gate.style.display='none';
+    document.documentElement.classList.remove('pw-locked');
+    document.body.classList.remove('pw-locked');
+  }
+  function unlock(){ markOpen(); show(); }
+  if(isOpen()){ show(); return; }
+  document.documentElement.classList.add('pw-locked');
+  document.body.classList.add('pw-locked');
+  function check(){
+    var v=(input.value||'').trim().toLowerCase();
+    if(v===PW.toLowerCase()){ unlock(); }
+    else{ err.textContent='口令不正确，请重试'; card.classList.remove('pw-shake'); void card.offsetWidth; card.classList.add('pw-shake'); input.value=''; input.focus(); }
+  }
+  btn.addEventListener('click',check);
+  input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); check(); } });
+  setTimeout(function(){ input.focus(); },80);
+})();
+</script>
+</body>
+</html>
